@@ -543,6 +543,7 @@ function step(dg){
  babyStep(dg);
  for(const k of TASKS){const st=S.t[k.id];if(S.stage<k.st)continue;
   if(st.nextAt==null)st.nextAt=S.min+5;
+  {const nap=S.bnap>S.min,zz=nap?["play","talk","sleep"]:isNight(S.min)?["play","talk"]:[];if(zz.includes(k.id)&&!(game.A&&game.A.task===k.id)&&!(game.B&&game.B.task===k.id)){if(st.open!==null)st.open=null;if(st.nextAt<=S.min)st.nextAt=nap?S.bnap+10:morning(S.min)+30;continue}}
   if(st.open===null){if(S.min>=st.nextAt){st.open=0;st.warned=st.stealN=st.rem=st.mc=0;st.sitAt=0;notify(st.owner,"nOpen",{task:k.id})}}
   if(st.open!==null&&k.id!=="talk"&&atWork(st.owner)){const o=other(st.owner);
    if(!atWork(o)&&!S.p[o].nap){const w=st.owner;st.owner=o;notify(o,"nHandOver",{task:k.id,from:w})}
@@ -809,13 +810,26 @@ function eyes(m){const open=(x)=>`<g transform="translate(${x} 0)"><ellipse rx="
  return open(-17)+open(17)+brow(-1)}
 function mouth(m){return{happy:'<path d="M-9 22q9 10 18 0q-9 3-18 0z" fill="#c95b67"/><path d="M-6 24q6 3 12 0" stroke="#fff" stroke-width="1.4" opacity=".6"/>',sleep:'<path d="M-4 25q4 2 8 0" stroke="#b5636c" stroke-width="2" fill="none" stroke-linecap="round"/>',
  fussy:'<path d="M-7 28q7-6 14 0" stroke="#b5636c" stroke-width="2.6" fill="none" stroke-linecap="round"/>',cry:'<ellipse cy="27" rx="9" ry="7.5" fill="#7d2b37"/><ellipse cy="31" rx="5" ry="2.6" fill="#e0707e"/>',sick:'<path d="M-8 27q4-3 8 0t8 0" stroke="#b5636c" stroke-width="2" fill="none"/>'}[m]}
+const LITE=c=>/^#/.test(c)?lerpHex(c,"#ffffff",.28):"#fff";
+function scal(pts,bulge,cx,cy,start){const f=v=>v.toFixed(1);let d=start?`M${f(pts[0][0])} ${f(pts[0][1])}`:"";for(let i=0;i<pts.length-1;i++){const[x0,y0]=pts[i],[x1,y1]=pts[i+1],mx=(x0+x1)/2,my=(y0+y1)/2;let nx=mx-cx,ny=my-cy;const L=Math.hypot(nx,ny)||1;d+=`Q${f(mx+nx/L*bulge*2)} ${f(my+ny/L*bulge*2)} ${f(x1)} ${f(y1)}`}return d}
+function arcs(list,col,w,op){return list.map(([x,y,r,rot])=>`<path d="M${x-r} ${y}a${r} ${r*.9} 0 0 1 ${r*1.7} ${-r*.2}" transform="rotate(${rot} ${x} ${y})" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" opacity="${op}"/>`).join("")}
+function curlyCap(H,HD){const out=[],n=14;for(let i=0;i<=n;i++){const a=Math.PI*(1.06-1.12*i/n);out.push([Math.cos(a)*54,-8-Math.sin(a)*58])}
+ const hl=[[47,8],[40,-14],[30,-28],[15,-33],[0,-31],[-15,-33],[-30,-28],[-40,-14],[-47,8]];
+ const d=scal(out,4.2,0,-8,1)+scal([out[n],...hl.slice(0,1)],0,0,-8)+scal(hl,3.2,0,-75)+scal([hl[hl.length-1],out[0]],0,0,-8)+"Z";
+ const tex=[[-34,-38,5,-30],[-14,-50,5,-10],[8,-52,5,10],[28,-44,5,30],[42,-26,4.5,60],[-44,-22,4.5,-60],[-22,-42,4,-20],[18,-44,4,15],[0,-42,4,0],[-46,-4,4,-80],[46,-6,4,80]];
+ const hi=[[-24,-52,4,-20],[2,-58,4.5,0],[24,-52,4,25]];
+ return`<path d="${d}" fill="${H}"/><path d="${d}" fill="none" stroke="${HD}" stroke-width="1.2" opacity=".35"/>`+arcs(tex,HD,2,.55)+arcs(hi,LITE(H),2,.6)}
+function curlySide(sd,ew,H,HD){const o=[[ew-6,-6],[ew+6,4],[ew+10,20],[ew+12,36],[ew+10,52],[ew+4,64],[ew-6,60],[ew-10,44],[ew-9,24],[ew-8,6]].map(([x,y])=>[sd*x,y]);
+ const d=scal(o,3,sd*(ew-2),28,1)+"Z";return`<path d="${d}" fill="${H}"/><path d="${d}" fill="none" stroke="${HD}" stroke-width="1.2" opacity=".35"/>`+arcs([[sd*(ew+3),12,4,sd*70],[sd*(ew+4),30,4,sd*80],[sd*(ew+2),48,4,sd*90]],HD,2,.5)}
+function curlyBun(H,HD){const o=[];for(let i=0;i<=10;i++){const a=Math.PI*2*i/10;o.push([Math.cos(a)*13,-66-Math.sin(a)*12])}const d=scal(o,2.4,0,-66,1)+"Z";return`<path d="${d}" fill="${H}"/><path d="${d}" fill="none" stroke="${HD}" stroke-width="1.2" opacity=".4"/>`+arcs([[-4,-68,3.5,-20],[5,-63,3.5,30]],HD,1.8,.55)+arcs([[-2,-74,3.5,0]],LITE(H),1.8,.6)}
 function strands(n,R,y0,col,op,len){let o="";for(let i=0;i<n;i++){const t=i/(n-1),a=Math.PI*(.12+.76*t),x=Math.cos(a)*R,y=y0-Math.sin(a)*R,j=((i*53)%7-3)*.6,L=len*(.7+((i*31)%5)/10);o+=`M${x.toFixed(1)} ${y.toFixed(1)}q${(-x*.08+j).toFixed(1)} ${(L*.5).toFixed(1)} ${(-x*.14+j).toFixed(1)} ${L.toFixed(1)}`}return`<path d="${o}" stroke="${col}" stroke-width=".9" fill="none" stroke-linecap="round" opacity="${op}"/>`}
 function face(o){const m=o.m,ad=o.kind==="adult",bb=o.kind==="baby",tod=o.kind==="tod",H=o.hair,HD=o.hairDark,ew=ad?44:bb?49:47,ex=ad?14.5:bb?17:16,ey=ad?-2:bb?2:0,ny=ad?15:bb?15:14,my=ad?29:bb?28:27;
  const shape=ad?"M0 -54C30 -54 44 -30 44 0C44 34 26 56 0 56C-26 56 -44 34 -44 0C-44 -30 -30 -54 0 -54Z":bb?"M0 -52C31 -52 49 -31 49 -1C49 31 29 51 0 51C-29 51 -49 31 -49 -1C-49 -31 -31 -52 0 -52Z":"M0 -53C30 -53 47 -31 47 -2C47 32 27 54 0 54C-27 54 -47 32 -47 -2C-47 -31 -30 -53 0 -53Z";
- const long=ad?(o.hs===1||o.hs===4):(o.kind==="kid"&&o.girl);
+ const long=ad?o.hs===1:(o.kind==="kid"&&o.girl);
  let g=long?`<path d="M${-ew-5} -4Q${-ew-9} -60 0 -61Q${ew+9} -60 ${ew+5} -4L${ew+7} ${ad?66:58}Q${ew-4} ${ad?74:66} ${ew-12} ${ad?64:56}L${ew-9} 4H${-ew+9}L${-ew+12} ${ad?64:56}Q${-ew+4} ${ad?74:66} ${-ew-7} ${ad?66:58}Z" fill="${H}"/>`:"";
- if(ad&&(o.hs===3||o.hs===5))g+=`<circle cy="-56" r="13" fill="${H}"/>`+(o.hs===5?[-8,0,8].map(dx=>`<circle cx="${dx}" cy="${-60+Math.abs(dx)*.4}" r="7" fill="${H}"/>`).join(""):"");
- if(ad&&o.hs===4)g+=[-1,1].map(sd=>[0,14,28,42,56].map((y,i)=>`<circle cx="${sd*(ew+4+(i%2)*4)}" cy="${y}" r="9" fill="${H}"/>`).join("")).join("");
+ if(ad&&o.hs===3)g+=`<circle cy="-60" r="14" fill="${HD}"/><circle cx="-1" cy="-61" r="13" fill="${H}"/><path d="M-8 -66q8-6 16 0" stroke="#fff" stroke-opacity=".28" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M-9 -58q9 5 18 0" stroke="${HD}" stroke-width="1.5" fill="none" opacity=".5"/>`;
+ if(ad&&o.hs===5)g+=curlyBun(H,HD);
+ if(ad&&o.hs===4)g+=curlySide(-1,ew,H,HD)+curlySide(1,ew,H,HD);
  g+=`<ellipse cx="${-ew+1}" cy="4" rx="7" ry="11" fill="${o.skin}"/><ellipse cx="${ew-1}" cy="4" rx="7" ry="11" fill="${o.skin}"/><path d="M${-ew-1} 0q-3 5 0 10M${ew+1} 0q3 5 0 10" stroke="${o.ear}" stroke-width="1.6" fill="none" opacity=".6"/>`;
  g+=`<path d="${shape}" fill="${o.skin}"/><path d="${shape}" fill="url(#fsh)"/><ellipse cx="0" cy="${my+16}" rx="20" ry="5" fill="${o.ear}" opacity=".22" filter="url(#soft)"/>`;
  g+=`<ellipse cx="-24" cy="${ny+3}" rx="12" ry="7" fill="#ef8f80" opacity="${bb||tod?.3:.17}" filter="url(#soft)"/><ellipse cx="24" cy="${ny+3}" rx="12" ry="7" fill="#ef8f80" opacity="${bb||tod?.3:.17}" filter="url(#soft)"/>`;
@@ -835,15 +849,15 @@ function face(o){const m=o.m,ad=o.kind==="adult",bb=o.kind==="baby",tod=o.kind==
  const curls=(R,y0,n,rr,op)=>Array.from({length:n},(_,i)=>{const a=Math.PI*(.08+.84*i/(n-1));return`<circle cx="${(Math.cos(a)*R).toFixed(1)}" cy="${(y0-Math.sin(a)*R).toFixed(1)}" r="${rr}" fill="${H}" opacity="${op}"/>`}).join("");
  if(bb&&o.curly)g+=`<path d="M-45 -16Q-46 -52 0 -54Q46 -52 45 -16Q38 -38 0 -42Q-38 -38 -45 -16Z" fill="${H}" opacity=".4"/>`+curls(40,-12,9,7,.75)+curls(24,-30,5,6,.75);
  else if(bb)g+=`<path d="M-45 -16Q-46 -52 0 -54Q46 -52 45 -16Q38 -38 0 -42Q-38 -38 -45 -16Z" fill="${H}" opacity=".5"/>`+strands(46,46,-2,HD,.28,8);
- else if(!ad&&o.curly)g+=`<path d="M-48 -8Q-52 -56 0 -57Q52 -56 48 -8Q44 -32 0 -38Q-44 -32 -48 -8Z" fill="${H}"/>`+curls(47,-6,11,tod?10:11,1)+curls(30,-22,7,10,1)+(o.girl&&!tod?[-1,1].map(sd=>[6,20,34].map(y=>`<circle cx="${sd*52}" cy="${y}" r="9" fill="${H}"/>`).join("")).join(""):"")+(o.girl?`<circle cx="30" cy="-40" r="4" fill="#e9a0b5"/>`:"");
+ else if(!ad&&o.curly)g+=(o.girl&&!tod?curlySide(-1,ew,H,HD)+curlySide(1,ew,H,HD):"")+`<g transform="translate(0 ${tod?3:0}) scale(${tod?.98:1.02})">${curlyCap(H,HD)}</g>`+(o.girl?`<circle cx="30" cy="-40" r="4" fill="#e9a0b5"/>`:"");
  else if(tod)g+=`<path d="M-48 -8Q-52 -56 0 -57Q52 -56 48 -8Q44 -32 26 -38Q2 -30 -22 -40Q-42 -33 -48 -8Z" fill="${H}" opacity=".9"/>`+strands(40,48,-4,HD,.5,12);
  else if(!ad)g+=`<path d="M-49 -4Q-53 -59 0 -60Q53 -59 49 -4Q47 -30 30 -37Q4 -28 -22 -40Q-43 -33 -49 -4Z" fill="${H}"/>`+strands(48,50,-6,HD,.45,14)+(o.girl?`<circle cx="30" cy="-34" r="4" fill="#e9a0b5"/>`:"");
  else g+=[`<path d="M-45 -6Q-48 -58 0 -59Q48 -58 45 -6Q42 -30 26 -36Q2 -28 -22 -38Q-40 -32 -45 -6Z" fill="${H}"/>`+strands(36,46,-6,HD,.4,12),
   `<path d="M-47 8Q-50 -60 0 -61Q50 -60 47 8Q44 -26 20 -38Q-6 -30 -30 -36Q-44 -22 -47 8Z" fill="${H}"/>`+strands(40,48,-4,HD,.4,18),
-  [-34,-24,-12,0,12,24,34,-40,40].map((dx,i)=>`<circle cx="${dx}" cy="${(i>6?-14:-38)+Math.abs(dx)*.32}" r="${i>6?9:13}" fill="${H}"/>`).join(""),
+  curlyCap(H,HD),
   `<path d="M-45 -6Q-48 -58 0 -59Q48 -58 45 -6Q42 -30 26 -36Q2 -28 -22 -38Q-40 -32 -45 -6Z" fill="${H}"/>`+strands(36,46,-6,HD,.4,12),
-  [-34,-24,-12,0,12,24,34,-40,40].map((dx,i)=>`<circle cx="${dx}" cy="${(i>6?-10:-38)+Math.abs(dx)*.32}" r="${i>6?9:13}" fill="${H}"/>`).join(""),
-  [-34,-24,-12,0,12,24,34,-40,40].map((dx,i)=>`<circle cx="${dx}" cy="${(i>6?-14:-38)+Math.abs(dx)*.32}" r="${i>6?9:13}" fill="${H}"/>`).join("")][o.hs]||"";
+  curlyCap(H,HD),
+  curlyCap(H,HD)][o.hs]||"";
  return g}
 function head(x,y,r,m,age,g){const lk=kidLook();
  return`<g transform="translate(${x} ${y}) scale(${r/50})">${face({m,kind:age===0?"baby":age<3?"tod":"kid",skin:"url(#sk)",ear:lk.skin[2],hair:"url(#hr)",hairDark:lk.hair[1],girl:g==="f",iris:lk.iris,curly:lk.cu})}
