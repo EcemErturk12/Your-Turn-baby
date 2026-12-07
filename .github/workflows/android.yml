@@ -21,6 +21,13 @@ jobs:
         env:
           KS: ${{ secrets.YTB_KEYSTORE_B64 }}
         run: if [ -n "$KS" ]; then echo "$KS" | base64 -d > $RUNNER_TEMP/upload.jks; fi
+      - name: Check signing secrets (no values printed)
+        env:
+          P: ${{ secrets.YTB_STORE_PASS }}
+        run: |
+          echo "keystore sha256: $(sha256sum $RUNNER_TEMP/upload.jks 2>/dev/null | cut -c1-16) size: $(stat -c%s $RUNNER_TEMP/upload.jks 2>/dev/null)"
+          echo "password length: ${#P}"
+          keytool -list -keystore $RUNNER_TEMP/upload.jks -storepass "$P" >/dev/null 2>&1 && echo "PASSWORD OK" || echo "PASSWORD WRONG"
       - name: Build release bundle (.aab) and test APK
         working-directory: android
         env:
