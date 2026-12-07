@@ -227,7 +227,7 @@ body.appm.solo #swp{display:none}
 .dk .cgs{background:#ffffff10}
 .cgp{height:8px;border-radius:4px;background:#0000001a;margin:12px 0 10px;overflow:hidden}.cgp i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9f0a,#34c759);transition:width .2s}
 .cgq{align-self:center;background:none;color:#8e8e93;font-weight:600;font-size:14px;padding:6px 12px}
-.cgok{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;background:#ffffffb3;backdrop-filter:blur(4px);animation:cgin .2s}.cgok div{width:88px;height:88px;border-radius:50%;background:#34c759;color:#fff;font:800 48px/88px Inter;text-align:center;animation:pop .4s}.cgok b{font:800 24px Inter;margin-top:12px;color:#1c1c1e}
+.cgok{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;background:#ffffffb3;backdrop-filter:blur(4px);animation:cgin .2s}.cgok b{font:800 24px Inter;margin-top:12px;color:#1c1c1e}
 @keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}}
 .cgsub{position:absolute;top:12px;width:100%;text-align:center;font-size:13px;color:#8e8e93}
 .cgbot{position:absolute;width:80px;height:190px;transition:transform .08s;filter:drop-shadow(0 8px 10px #0002)}.cgbot.near{filter:drop-shadow(0 0 14px #34c759)}
@@ -259,6 +259,44 @@ body.appm.solo #swp{display:none}
 .tutc p{font-size:15px;line-height:1.4;margin:8px 0 12px}
 .tutn{display:flex;gap:5px}.tutn i{width:7px;height:7px;border-radius:50%;background:#d1d1d6}.tutn i.on{background:var(--acc,#3f6f8a);width:18px;border-radius:4px}
 .tutb{display:flex;justify-content:flex-end;gap:8px}.tutb button{border-radius:20px;padding:9px 16px;font-weight:700;font-size:14px}.tuts{background:#f2f2f7;color:#6c6c70}.tutx{background:var(--acc,#3f6f8a);color:#fff}
+.cgh .cgm{margin-left:auto;margin-right:10px;font-size:12px;font-weight:700;color:#ff3b30}
+.cgi.flash{animation:cgflash .4s}@keyframes cgflash{from{transform:scale(1.06);color:var(--acc,#3f6f8a)}}
+.cgs.shake{animation:cgshake .35s}@keyframes cgshake{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.cgfx{position:absolute;inset:0;pointer-events:none;z-index:9}
+.cgpop{position:absolute;transform:translate(-50%,-50%);font:800 18px Inter,system-ui;white-space:nowrap;animation:cgpop 1.1s forwards;text-shadow:0 2px 0 #fff}.cgpop.bad{color:#ff3b30}.cgpop.good{color:#34c759}
+@keyframes cgpop{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-150%)}}
+.cgpart{position:absolute;font-style:normal;font-size:18px;animation:cgpart .9s ease-out forwards}@keyframes cgpart{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+.cgstars{display:flex;gap:6px}.cgstars span{font-size:52px;color:#d1d1d6;animation:pop .5s both}.cgstars span.on{color:#ffcc00;text-shadow:0 2px 8px #ffcc0080}
+.cgok small{font-weight:800;color:#34c759;font-size:16px;margin-top:4px}
+.cghearts{position:absolute;inset:0;pointer-events:none;overflow:hidden}.cghearts i{position:absolute;bottom:-30px;font-style:normal;font-size:22px;animation:cgrise 1.6s ease-out forwards}@keyframes cgrise{to{transform:translateY(-700px) rotate(30deg);opacity:0}}
+.cgbaby{position:absolute;left:50%;top:6px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.cgsb{background:#fff;border-radius:14px;padding:4px 10px;font-weight:700;font-size:13px;box-shadow:0 2px 8px #0002;margin-top:-6px;color:#1c1c1e}
+.cgtherm{position:absolute;left:8%;right:8%;top:46%;height:26px;border-radius:13px;background:linear-gradient(90deg,#7fc8ff,#a7e3ff 40%,#5fd38a 42%,#5fd38a 58%,#ffb36b 60%,#ff5f4a);display:none;box-shadow:inset 0 0 0 2px #fff}.cgtherm.on{display:block}
+.cgtherm span{position:absolute;top:-28px;font-size:20px}.cgtherm span:first-of-type{left:-4px}.cgtherm span:last-of-type{right:-4px}
+.cgneedle{position:absolute;top:-8px;width:6px;height:42px;margin-left:-3px;border-radius:3px;background:#1c1c1e;box-shadow:0 0 0 2px #fff}
+.cgring{position:absolute;left:50%;top:52%;width:150px;height:150px;margin:-75px 0 0 -75px;display:none}.cgring.on{display:block}
+.cgring b{position:absolute;inset:50px;border-radius:50%;background:#34c75933;box-shadow:inset 0 0 0 3px #34c759}.cgring i{position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 5px #ff9f0a}
+.cgdface{position:absolute;left:50%;top:16px;transform:translateX(-50%);z-index:2}
+.cgdsvg{position:absolute;left:0;top:70px;width:100%;height:calc(100% - 70px)}
+.cgleg{transform-box:fill-box;transform-origin:50% 0}.kicking .cgll{animation:kickL .32s infinite alternate}.kicking .cglr{animation:kickR .32s .16s infinite alternate}
+@keyframes kickL{to{transform:rotate(14deg) translateY(-14px)}}@keyframes kickR{to{transform:rotate(-14deg) translateY(-14px)}}
+.cgwipe{position:absolute;left:60%;top:70%;font-size:44px;pointer-events:none;filter:drop-shadow(0 4px 6px #0003)}
+.cgkick{position:absolute;right:14px;top:80px;font-size:30px;opacity:0;transition:opacity .2s}.cgkick.on{opacity:1;animation:cgnudge .3s infinite}
+.cgduck{position:absolute;font-size:40px;transform:translateX(-50%);z-index:3;cursor:pointer;transition:transform .3s}.cgduck.hit{transform:translateX(-50%) rotate(-20deg) scale(1.2)}
+.cghead{position:absolute;left:50%;top:18%;transform:translateX(-50%)}
+.cgshw{z-index:4}
+.cgpeek{position:absolute;left:50%;top:-62px;transform:translateX(-50%)}
+.cgcur{top:66px;height:52%}
+.cgcomb{position:absolute;inset:0;display:none}.cgcomb.on{display:block}.cgkid{position:absolute;left:50%;top:6%;transform:translateX(-50%)}
+.cgknots i{position:absolute;margin:-16px 0 0 -18px;font-style:normal;font-size:30px;font-weight:900;color:#fff;text-shadow:0 0 3px #000,0 0 6px #000a;transition:opacity .2s}
+.tutc h4{margin:6px 0 0;font:800 18px Inter,system-ui}
+.tutn{align-items:center}.tutn span{font-size:12px;font-weight:700;color:#8e8e93;margin-right:4px}.tutn i.was{background:#a1a1a6}
+.tuthl{animation:tutglow 1.2s infinite}@keyframes tutglow{50%{box-shadow:0 0 0 2000px #000a,0 0 0 6px #ffd60a,0 0 24px 8px #ffd60a}}
+.tutarr{position:absolute;font-size:40px;display:flex;flex-direction:column;align-items:center;pointer-events:none;animation:tutb .8s infinite alternate}.tutarr small{font-size:12px;font-weight:800;color:#1c1c1e;background:#ffd60a;border-radius:10px;padding:2px 8px;white-space:nowrap}
+.tutarr.b{flex-direction:column}.tutarr.t{flex-direction:column-reverse}
+@keyframes tutb{to{transform:translateY(-8px)}}.tutarr.b{animation-name:tutbb}@keyframes tutbb{from{transform:translateY(8px)}}
+.tutp{background:#f2f2f7;color:#1c1c1e;margin-right:auto}
+.tutc.up{top:56px}.tutc.down{bottom:96px}
 </style>
 </head>
 <body data-th="bulut">
@@ -1283,7 +1321,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b
  if(b.id==="mic"){startMic();return}
  if(b.id==="snd"){snd=!snd;localStorage.setItem("ytb-snd",snd?"1":"0");if(snd)actx();chrome();return}
  if(b.dataset.a&&ev.detail===0)fire(b)});
-function fire(b){const pid=b.dataset.p||b.closest(".phone").dataset.p,a=b.dataset.a,t=b.dataset.t,k=cgKind(a,t);if(k&&!cg[pid]){cgOpen(pid,k,()=>act(pid,a,t));return}act(pid,a,t)}
+function fire(b){const pid=b.dataset.p||b.closest(".phone").dataset.p,a=b.dataset.a,t=b.dataset.t,k=cgKind(a,t);if(k&&!cg[pid]){cgOpen(pid,k,()=>act(pid,a,t));return}act(pid,a,t);if(a==="do"||a==="sep"||a==="lull")try{sfx("ding")}catch(e){}}
 document.addEventListener("pointerdown",ev=>{const b=ev.target.closest("button[data-a]");if(!b||b.disabled||ev.button!==0)return;ev.preventDefault();fire(b)});
 document.addEventListener("keydown",ev=>{const i=ev.target.closest&&ev.target.closest(".speakp .typ input");if(i&&ev.key==="Enter"){const v=i.value;i.value="";hear(v,true)}});
 load();chrome();if(!S.started)openSetup();else render();
@@ -1297,13 +1335,25 @@ setInterval(()=>{const now=performance.now();if(setupOpen||bd||vid.A||vid.B){las
  while(acc>=1){step(1);acc-=1}if(acc>0){step(acc);acc=0}render();soundTick();if(++ticks%8===0)save()},250);
 /* ===== care mini-games + tutorial ===== */
 var CGL={
-tr:{close:"Kapat",quick:"Hızlıca yap",great:"Harika!",fT:"Mama hazırla",f1:"Biberonu sağa sola salla 🍼",f1b:"Telefonu da sallayabilirsin",f2:"Şimdi biberonu {baby}'in ağzına götür ve tut",f3:"Afiyet olsun! 😋",dT:"Bez değiştir",d1:"Bezin ön kısmını yukarı kaydır",d2:"Sol bandı sağa çekip yapıştır",d3:"Sağ bandı sola çekip yapıştır",bT:"Banyo zamanı",b1:"Parmağınla {baby}'in başını köpükle 🫧",b2:"Şimdi durula: parmağını başın üstünde gezdir 🚿",b3:"Mis gibi oldu! ✨",sT:"Duş zamanı",s1:"{baby} kendi başına yıkanıyor. Havluyu perdeye uzat 🧺",s2:"Ne giysin? Doğru kıyafeti seç",sNo:"Şimdi bunu giyemem ki 😄",sOk:"Teşekkürler! 💛",cPj:"Pijama",cOut:"Günlük kıyafet",cSwim:"Mayo",kSay1:"Havlu verir misin?",kSay2:"Ne giyeyim?",
+tr:{close:"Kapat",quick:"Hızlıca yap",great:"Harika!",ok2:"İyi iş!",ok1:"Oldu sayılır",bonus:"+{n} puan",miss:"Hata: {n}",
+ fT:"Mama zamanı",f1:"Biberonu sağa sola salla, topaklar erisin 🍼",f1b:"Telefonu da sallayabilirsin",f2:"Sıcaklık yeşil bölgedeyken dokun! 🌡️",fHot:"Çok sıcak! 🔥",fCold:"Çok soğuk! ❄️",fGood:"Tam kıvamında!",f3:"{baby} kıpırdıyor! Biberonu ağzında tut",fLost:"Kaçırdın!",f4:"Gazını çıkar: halka küçülünce tam ortada dokun",fBurp:"Gıııık! 😆",fTap:"Pat!",bSay1:"Acıktım! 😭",bSay2:"Mmm 😋",
+ dT:"Bez değiştir",d0:"Islak mendille temizle 🧻",d1:"Bezin ön kısmını yukarı kaydır",d2:"Sol bandı sağa çekip yapıştır",d3:"Sağ bandı sola çekip yapıştır",dKick:"Hop! Tekme attı 😄 Bacaklar durunca dene",dWarn:"Dikkat, tekme geliyor!",
+ bT:"Banyo zamanı",b1:"Saçını köpükle 🫧 Gözlerine kaçırma!",b2:"Şimdi durula 🚿 Gözlerden uzak tut",b3:"Mis gibi oldu! ✨",bEye:"Gözüne kaçtı! 😣",bDuck:"Vak vak! 🦆",
+ sT:"Duş zamanı",s1:"{baby} kendi başına yıkanıyor. Havluyu perdeye uzat 🧺",s2:"Ne giysin? Saate uygun kıyafeti seç",s3:"Saçını tara: düğümleri yavaşça aşağı doğru çöz 🪮",sNo:"Şimdi bunu giyemem ki 😄",sOk:"Teşekkürler! 💛",sOuch:"Ay! Yavaş! 😖",cPj:"Pijama",cOut:"Günlük kıyafet",cSwim:"Mayo",kSay1:"Havlu verir misin?",kSay2:"Ne giyeyim?",kSay3:"Saçım karıştı!",
  tutSkip:"Geç",tutNext:"İleri",tutDone:"Başla",tutAgain:"Rehber",
  t1:"Hoş geldin! 👋 Burada {baby}'e partnerinle sırayla bakıyorsunuz. Kısaca nerede ne yapacağını göstereyim.",t2:"Burası {baby}'in odası. Kamerada onu canlı görürsün: ağlıyor mu, uyuyor mu, buradan anlarsın.",t3:"Durum kutuları burada. %50'nin altına düşen Tokluk, Uyku ya da Hijyen kutusuna dokununca hemen besler, uyutur ya da yıkarsın.",t4:"Görevler burada. Sıra kimdeyse onda 'Yap' butonu çıkar. Partnerin 30 dakika gecikirse görevi onun yerine yapıp puanı kapabilirsin.",t5:"Bakım yaptıkça yorulursun. Dinlenmen biterse uyuklarsın; kahve ve partnerinin yardımı iyi gelir.",t6:"Mağaza, Arkadaşlar ve Mesajlar aşağıda. Kırmızı nokta yeni bir şey olduğunu gösterir.",t7:"Hazırsın! {baby} büyüdükçe okul, kurslar ve arkadaşlıklar açılacak. İyi eğlenceler 💛"},
-en:{close:"Close",quick:"Do it quickly",great:"Great!",fT:"Make a bottle",f1:"Shake the bottle left and right 🍼",f1b:"You can shake your phone too",f2:"Now bring the bottle to {baby}'s mouth and hold it",f3:"Enjoy! 😋",dT:"Diaper change",d1:"Slide the front of the diaper up",d2:"Pull the left tab to the right and stick it",d3:"Pull the right tab to the left and stick it",bT:"Bath time",b1:"Lather {baby}'s hair with your finger 🫧",b2:"Now rinse: move your finger over the head 🚿",b3:"Squeaky clean! ✨",sT:"Shower time",s1:"{baby} is showering alone. Hand the towel to the curtain 🧺",s2:"What to wear? Pick the right clothes",sNo:"I can't wear that now 😄",sOk:"Thanks! 💛",cPj:"Pajamas",cOut:"Day clothes",cSwim:"Swimsuit",kSay1:"Can you pass me a towel?",kSay2:"What should I wear?",
+en:{close:"Close",quick:"Do it quickly",great:"Perfect!",ok2:"Nice job!",ok1:"Good enough",bonus:"+{n} pts",miss:"Mistakes: {n}",
+ fT:"Feeding time",f1:"Shake the bottle so the lumps dissolve 🍼",f1b:"You can shake your phone too",f2:"Tap when the temperature is in the green! 🌡️",fHot:"Too hot! 🔥",fCold:"Too cold! ❄️",fGood:"Just right!",f3:"{baby} is wriggling! Keep the bottle in their mouth",fLost:"Missed!",f4:"Burp time: tap when the ring hits the middle",fBurp:"Buuurp! 😆",fTap:"Pat!",bSay1:"I'm hungry! 😭",bSay2:"Mmm 😋",
+ dT:"Diaper change",d0:"Clean up with a wet wipe 🧻",d1:"Slide the front of the diaper up",d2:"Pull the left tab right and stick it",d3:"Pull the right tab left and stick it",dKick:"Oops! A kick 😄 Wait for the legs to stop",dWarn:"Careful, kick incoming!",
+ bT:"Bath time",b1:"Lather the hair 🫧 Keep it out of the eyes!",b2:"Now rinse 🚿 Stay away from the eyes",b3:"Squeaky clean! ✨",bEye:"In the eyes! 😣",bDuck:"Quack! 🦆",
+ sT:"Shower time",s1:"{baby} is showering alone. Hand the towel to the curtain 🧺",s2:"What to wear? Pick clothes for the time of day",s3:"Comb the hair: gently pull the knots downward 🪮",sNo:"I can't wear that now 😄",sOk:"Thanks! 💛",sOuch:"Ouch! Gently! 😖",cPj:"Pajamas",cOut:"Day clothes",cSwim:"Swimsuit",kSay1:"Can you pass me a towel?",kSay2:"What should I wear?",kSay3:"My hair is all tangled!",
  tutSkip:"Skip",tutNext:"Next",tutDone:"Let's go",tutAgain:"Guide",
  t1:"Welcome! 👋 Here you take turns caring for {baby} with your partner. Let me quickly show you around.",t2:"This is {baby}'s room. The camera shows them live, so you can see if they're crying or sleeping.",t3:"Your stats are here. Tap Fullness, Sleep or Hygiene when it drops below 50% to feed, settle or wash right away.",t4:"Tasks live here. Whoever's turn it is gets the 'Do it' button. If your partner is 30 minutes late, you can step in and take the points.",t5:"Caring makes you tired. When your rest runs out you doze off; coffee and your partner's help make it better.",t6:"Shop, Friends and Messages are down here. A red dot means something new.",t7:"You're ready! As {baby} grows, school, courses and friends unlock. Have fun 💛"},
-de:{close:"Schließen",quick:"Schnell erledigen",great:"Super!",fT:"Fläschchen machen",f1:"Schüttle das Fläschchen hin und her 🍼",f1b:"Du kannst auch dein Handy schütteln",f2:"Jetzt das Fläschchen an {baby}s Mund halten",f3:"Guten Appetit! 😋",dT:"Wickeln",d1:"Schieb das Vorderteil der Windel nach oben",d2:"Zieh den linken Klebestreifen nach rechts",d3:"Zieh den rechten Klebestreifen nach links",bT:"Badezeit",b1:"Schäum {baby}s Haare mit dem Finger ein 🫧",b2:"Jetzt ausspülen: fahr mit dem Finger über den Kopf 🚿",b3:"Blitzsauber! ✨",sT:"Duschzeit",s1:"{baby} duscht allein. Reich das Handtuch zum Vorhang 🧺",s2:"Was anziehen? Wähl die richtige Kleidung",sNo:"Das kann ich jetzt nicht anziehen 😄",sOk:"Danke! 💛",cPj:"Schlafanzug",cOut:"Tageskleidung",cSwim:"Badeanzug",kSay1:"Gibst du mir ein Handtuch?",kSay2:"Was soll ich anziehen?",
+de:{close:"Schließen",quick:"Schnell erledigen",great:"Perfekt!",ok2:"Gut gemacht!",ok1:"Geht so",bonus:"+{n} Pkt.",miss:"Fehler: {n}",
+ fT:"Fütterzeit",f1:"Schüttle das Fläschchen, bis die Klümpchen weg sind 🍼",f1b:"Du kannst auch dein Handy schütteln",f2:"Tippe, wenn die Temperatur im grünen Bereich ist! 🌡️",fHot:"Zu heiß! 🔥",fCold:"Zu kalt! ❄️",fGood:"Genau richtig!",f3:"{baby} zappelt! Halt das Fläschchen am Mund",fLost:"Verloren!",f4:"Bäuerchen: tippe, wenn der Ring die Mitte trifft",fBurp:"Rüüülps! 😆",fTap:"Klopf!",bSay1:"Hunger! 😭",bSay2:"Mmm 😋",
+ dT:"Wickeln",d0:"Mit dem Feuchttuch sauber machen 🧻",d1:"Schieb das Vorderteil der Windel nach oben",d2:"Zieh den linken Streifen nach rechts",d3:"Zieh den rechten Streifen nach links",dKick:"Hoppla, ein Tritt 😄 Warte, bis die Beine stillhalten",dWarn:"Achtung, gleich wird getreten!",
+ bT:"Badezeit",b1:"Haare einschäumen 🫧 Nicht in die Augen!",b2:"Jetzt ausspülen 🚿 Weg von den Augen",b3:"Blitzsauber! ✨",bEye:"In die Augen! 😣",bDuck:"Quak! 🦆",
+ sT:"Duschzeit",s1:"{baby} duscht allein. Reich das Handtuch zum Vorhang 🧺",s2:"Was anziehen? Passend zur Tageszeit wählen",s3:"Haare kämmen: Knoten sanft nach unten lösen 🪮",sNo:"Das kann ich jetzt nicht anziehen 😄",sOk:"Danke! 💛",sOuch:"Au! Vorsichtig! 😖",cPj:"Schlafanzug",cOut:"Tageskleidung",cSwim:"Badeanzug",kSay1:"Gibst du mir ein Handtuch?",kSay2:"Was soll ich anziehen?",kSay3:"Meine Haare sind verknotet!",
  tutSkip:"Überspringen",tutNext:"Weiter",tutDone:"Los geht's",tutAgain:"Anleitung",
  t1:"Willkommen! 👋 Hier kümmerst du dich abwechselnd mit deinem Partner um {baby}. Ich zeig dir kurz alles.",t2:"Das ist {baby}s Zimmer. Die Kamera zeigt {baby} live, so siehst du, ob geweint oder geschlafen wird.",t3:"Hier sind die Werte. Tipp auf Sättigung, Schlaf oder Hygiene, wenn sie unter 50 % fallen, um sofort zu füttern, hinzulegen oder zu waschen.",t4:"Hier sind die Aufgaben. Wer dran ist, bekommt den Button. Ist dein Partner 30 Minuten zu spät, kannst du einspringen und die Punkte holen.",t5:"Pflege macht müde. Ist deine Erholung leer, nickst du ein; Kaffee und Hilfe vom Partner tun gut.",t6:"Shop, Freunde und Nachrichten sind unten. Ein roter Punkt heißt: etwas Neues.",t7:"Fertig! Wenn {baby} wächst, kommen Schule, Kurse und Freunde dazu. Viel Spaß 💛"}};
 function CT(k,v={}){if(!CGL)return k==="tutAgain"?"Rehber":k;return((CGL[lang]||CGL.tr)[k]||CGL.tr[k]||k).replace(/\{(\w+)\}/g,(m,x)=>x==="baby"?S.cfg.baby:v[x]??m)}
@@ -1313,100 +1363,166 @@ function cgKind(a,t){if(!S||!S.started)return null;
  if(a==="do"&&t==="diaper")return "diaper";
  if(a==="bath"||(a==="stat"&&t==="bath"))return S.stage<3?"bath":"shower";
  return null}
-function cgSkin(){try{return kidLook().skin}catch(e){return["#f6d2b8","#eab896","#d89c78"]}}
+let cgUid=0;
+function miniFace(m,sz,kind){let lk;try{lk=kidLook()}catch(e){lk={skin:["#f6d2b8","#eab896","#d89c78"],hair:["#8a5a3c","#5b3a26"],iris:"#4a3020",cu:false}}
+ const id="cg"+(++cgUid),k=kind||(S.stage===0?"baby":S.stage<3?"tod":"kid");
+ const f=face({m,kind:k,skin:lk.skin[1],ear:lk.skin[2],hair:lk.hair[0],hairDark:lk.hair[1],girl:S.cfg.g==="f",iris:lk.iris,curly:lk.cu}).replace(/#fsh\)/g,`#${id}f)`).replace(/#soft\)/g,`#${id}s)`);
+ return`<svg viewBox="-62 -66 124 124" width="${sz}" height="${sz}" aria-hidden="true"><defs><radialGradient id="${id}f" cx="50%" cy="42%" r="58%"><stop offset=".62" stop-color="#7a3d26" stop-opacity="0"/><stop offset="1" stop-color="#7a3d26" stop-opacity=".3"/></radialGradient><filter id="${id}s" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>${f}</svg>`}
 function cgOpen(pid,kind,done){const ph=document.querySelector(`.phone[data-p=${pid}] .screen`);if(!ph)return done();
  let w=ph.querySelector(".cgw");if(!w){w=document.createElement("div");w.className="cgw";ph.appendChild(w)}
- const st={kind,done,pid,fin:false};cg[pid]=st;
+ const st={kind,done,pid,fin:false,miss:0,t0:performance.now(),bonus:0,timers:[]};cg[pid]=st;
  const ttl={feed:"fT",diaper:"dT",bath:"bT",shower:"sT"}[kind];
- w.innerHTML=`<div class="cg cg-${kind}"><div class="cgh"><b>${esc(CT(ttl))}</b><button class="cgx" aria-label="${esc(CT("close"))}">✕</button></div><div class="cgi"></div><div class="cgs"></div><div class="cgp"><i></i></div><button class="cgq">${esc(CT("quick"))}</button></div>`;
- const root=w.firstChild,stage=root.querySelector(".cgs");st.root=root;st.stage=stage;
+ w.innerHTML=`<div class="cg cg-${kind}"><div class="cgh"><b>${esc(CT(ttl))}</b><span class="cgm"></span><button class="cgx" aria-label="${esc(CT("close"))}">✕</button></div><div class="cgi"></div><div class="cgs"><div class="cgfx"></div></div><div class="cgp"><i></i></div><button class="cgq">${esc(CT("quick"))}</button></div>`;
+ const root=w.firstChild,stage=root.querySelector(".cgs");st.root=root;st.stage=stage;st.fx=stage.querySelector(".cgfx");
  root.querySelector(".cgx").onclick=()=>cgClose(pid);
  root.querySelector(".cgq").onclick=()=>cgWin(pid,true);
  ({feed:cgFeed,diaper:cgDiaper,bath:cgBath,shower:cgShower})[kind](st)}
-function cgSay(st,k,v){st.root.querySelector(".cgi").textContent=CT(k,v)}
+const cgLater=(st,fn,ms)=>{const t=setTimeout(()=>{if(!st.fin)fn()},ms);st.timers.push(t)};
+function cgSay(st,k,v){const el=st.root.querySelector(".cgi");el.textContent=CT(k,v);el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}
 function cgProg(st,p){st.root.querySelector(".cgp i").style.width=Math.round(Math.max(0,Math.min(1,p))*100)+"%"}
-function cgClose(pid){const st=cg[pid];if(!st)return;st.fin=true;if(st.off)st.off();const w=st.root&&st.root.parentNode;if(w)w.innerHTML="";cg[pid]=null}
-function cgWin(pid,quick){const st=cg[pid];if(!st||st.fin)return;st.fin=true;if(st.off)st.off();
+function cgPop(st,x,y,txt,cls){const e=document.createElement("b");e.className="cgpop "+(cls||"");e.textContent=txt;e.style.left=x+"px";e.style.top=y+"px";st.fx.appendChild(e);setTimeout(()=>e.remove(),1100)}
+function cgBurst(st,x,y,chars,n=8){for(let i=0;i<n;i++){const e=document.createElement("i");e.className="cgpart";e.textContent=chars[i%chars.length];const a=Math.PI*2*i/n+Math.random()*.5,d=50+Math.random()*40;e.style.left=x+"px";e.style.top=y+"px";e.style.setProperty("--dx",Math.cos(a)*d+"px");e.style.setProperty("--dy",Math.sin(a)*d+"px");st.fx.appendChild(e);setTimeout(()=>e.remove(),900)}}
+function cgMiss(st,x,y,k){try{sfx("bad")}catch(e){}st.miss++;st.root.querySelector(".cgm").textContent=CT("miss",{n:st.miss});st.stage.classList.remove("shake");void st.stage.offsetWidth;st.stage.classList.add("shake");try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}if(k)cgPop(st,x,y,CT(k),"bad");if(st.mood)st.mood("cry",900)}
+function cgGood(st,x,y,k){try{sfx("ding")}catch(e){}try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}cgBurst(st,x,y,["✨","💛","⭐"],7);if(k)cgPop(st,x,y-20,CT(k),"good")}
+function faceCtl(st,el,base,sz,kind){let cur=null,tmp=0;const set=m=>{if(m!==cur){cur=m;el.innerHTML=miniFace(m,sz,kind)}};set(base);
+ st.mood=(m,ms)=>{set(m);clearTimeout(tmp);if(ms)tmp=setTimeout(()=>{if(!st.fin)set(st.base||base)},ms)};st.base=base;st.setBase=m=>{st.base=m;set(m)}}
+function sfx(k){const c=actx();if(!c)return;const t=c.currentTime+.01,out=c.createGain();out.gain.value=.22;out.connect(c.destination);
+ const tn=(st,d,f,ty,v)=>{const o=c.createOscillator(),g=c.createGain();o.type=ty||"sine";o.frequency.setValueAtTime(f,st);g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(v||1,st+.01);g.gain.exponentialRampToValueAtTime(.001,st+d);o.connect(g);g.connect(out);o.start(st);o.stop(st+d+.05)};
+ const nz=(st,d,fr,v)=>{const n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n)*(i%180<120?1:.25);const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type="highpass";f.frequency.value=fr;const g=c.createGain();g.gain.value=v||1;s.connect(f);f.connect(g);g.connect(out);s.start(st)};
+ if(k==="ding")[[0,1318.5],[.09,1975.5]].forEach(([o,f])=>{tn(t+o,.5,f,"sine",.8);tn(t+o,.3,f*2,"sine",.15)});
+ if(k==="win")[523.3,659.3,784,1046.5].forEach((f,i)=>{tn(t+i*.08,.45,f,"triangle",.7)});
+ if(k==="rip")nz(t,.22,1800,1.4);
+ if(k==="tap")tn(t,.12,180,"sine",.9);
+ if(k==="bad")tn(t,.25,220,"square",.25);
+ if(k==="quack"){const o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();o.type="sawtooth";o.frequency.setValueAtTime(520,t);o.frequency.exponentialRampToValueAtTime(330,t+.18);f.type="bandpass";f.frequency.value=900;f.Q.value=3;g.gain.setValueAtTime(.8,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(f);f.connect(g);g.connect(out);o.start(t);o.stop(t+.25)}}
+function cgClose(pid){const st=cg[pid];if(!st)return;st.fin=true;st.timers.forEach(clearTimeout);if(st.off)st.off();const w=st.root&&st.root.parentNode;if(w)w.innerHTML="";cg[pid]=null}
+function cgWin(pid,quick){const st=cg[pid];if(!st||st.fin)return;st.fin=true;st.timers.forEach(clearTimeout);if(st.off)st.off();
  if(quick){cgClose(pid);st.done();render();save();return}
- st.root.insertAdjacentHTML("beforeend",`<div class="cgok"><div>✓</div><b>${esc(CT("great"))}</b></div>`);try{playFile("giggle",.5,1)}catch(e){}
- setTimeout(()=>{cgClose(pid);st.done();render();save()},900)}
+ const secs=(performance.now()-st.t0)/1000,stars=Math.max(1,Math.min(3,3-st.miss-(secs>(st.par||40)?1:0)+st.bonus)),pts=stars;
+ if(st.mood)st.setBase("happy");try{sfx("win")}catch(e){}
+ st.root.insertAdjacentHTML("beforeend",`<div class="cgok"><div class="cgstars">${[1,2,3].map(i=>`<span class="${i<=stars?"on":""}" style="animation-delay:${i*.15}s">★</span>`).join("")}</div><b>${esc(CT(stars===3?"great":stars===2?"ok2":"ok1"))}</b><small>${esc(CT("bonus",{n:pts}))}</small><div class="cghearts">${Array.from({length:14},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:${(i%7)*.12}s">${["💛","💖","✨","⭐"][i%4]}</i>`).join("")}</div></div>`);
+ setTimeout(()=>{cgClose(pid);st.done();try{addPts(pid,pts)}catch(e){}render();save()},1700)}
 function rel(st,e){const r=st.stage.getBoundingClientRect(),sc=r.width/st.stage.offsetWidth||1;return{x:(e.clientX-r.left)/sc,y:(e.clientY-r.top)/sc,w:st.stage.offsetWidth,h:st.stage.offsetHeight}}
-function babyFace(sz,mouth){const k=cgSkin();return`<svg viewBox="-60 -60 120 120" width="${sz}" height="${sz}"><circle r="52" fill="${k[1]}"/><circle r="52" fill="url(#cgsh)" opacity=".5"/><ellipse cx="-47" cy="4" rx="8" ry="11" fill="${k[1]}"/><ellipse cx="47" cy="4" rx="8" ry="11" fill="${k[1]}"/><path d="M-26 -2q7 5 14 0M12 -2q7 5 14 0" stroke="#3b2618" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="-26" cy="14" rx="9" ry="5" fill="#ef8f80" opacity=".35"/><ellipse cx="26" cy="14" rx="9" ry="5" fill="#ef8f80" opacity=".35"/>${mouth?`<ellipse cy="26" rx="7" ry="6" fill="#a8434f"/>`:`<path d="M-7 25q7 6 14 0" stroke="#a5524f" stroke-width="2.4" fill="none" stroke-linecap="round"/>`}<defs><radialGradient id="cgsh" cx="40%" cy="35%" r="70%"><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="${k[2]}"/></radialGradient></defs></svg>`}
-/* --- feeding: shake the bottle, then feed --- */
-function cgFeed(st){const s=st.stage;cgSay(st,"f1");
- s.innerHTML=`<div class="cgsub">${esc(CT("f1b"))}</div><div class="cgbaby" style="opacity:.0">${babyFace(150,true)}</div><div class="cgbot"><svg viewBox="0 0 80 190" width="80" height="190"><path d="M30 6q10-8 20 0l3 26H27z" fill="#f4c27a"/><rect x="20" y="30" width="40" height="14" rx="4" fill="#7fb6e8"/><path d="M18 44h44v124q0 16-16 16H34q-16 0-16-16z" fill="#ffffffcc" stroke="#cfe0f0" stroke-width="2"/><clipPath id="cgmc"><path d="M18 44h44v124q0 16-16 16H34q-16 0-16-16z"/></clipPath><g clip-path="url(#cgmc)"><rect class="cgmilk" x="10" y="70" width="60" height="130" fill="#fff6df"/><g class="cgpow">${Array.from({length:14},(_,i)=>`<circle cx="${24+(i*13)%34}" cy="${150+(i*7)%30}" r="${2+i%3}" fill="#e9d3a4"/>`).join("")}</g></g>${[80,100,120,140].map(y=>`<path d="M22 ${y}h8" stroke="#9db7cf" stroke-width="1.5"/>`).join("")}</svg></div>`;
- const bot=s.querySelector(".cgbot"),milk=s.querySelector(".cgmilk"),pow=s.querySelector(".cgpow"),baby=s.querySelector(".cgbaby");
- let phase=1,shakes=0,down=false,sx=0,lx=0,dir=0,accum=0,fill=1,raf=0,lastT=0,near=false;
+function relEl(st,el){const r=el.getBoundingClientRect(),sr=st.stage.getBoundingClientRect(),sc=sr.width/st.stage.offsetWidth||1;return{x:(r.left-sr.left)/sc,y:(r.top-sr.top)/sc,w:r.width/sc,h:r.height/sc}}
+function onPtr(st,el,pd,pm,pu){el.addEventListener("pointerdown",e=>{if(st.fin)return;el.setPointerCapture&&el.setPointerCapture(e.pointerId);pd&&pd(rel(st,e),e)});el.addEventListener("pointermove",e=>{if(st.fin)return;pm&&pm(rel(st,e),e)});const up=e=>{if(st.fin)return;pu&&pu(rel(st,e),e)};el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up)}
+/* --- FEED: shake, temperature timing, follow the wriggling mouth, burp rhythm --- */
+function cgFeed(st){const s=st.stage;st.par=45;cgSay(st,"f1");
+ s.insertAdjacentHTML("afterbegin",`<div class="cgsub">${esc(CT("f1b"))}</div><div class="cgbaby"><div class="cgfc"></div><div class="cgsb">${esc(CT("bSay1"))}</div></div><div class="cgtherm"><div class="cgzone"></div><div class="cgneedle"></div><span>❄️</span><span>🔥</span></div><div class="cgring"><i></i><b></b></div><div class="cgbot"><svg viewBox="0 0 80 190" width="80" height="190"><path d="M30 6q10-8 20 0l3 26H27z" fill="#f4c27a"/><rect x="20" y="30" width="40" height="14" rx="4" fill="#7fb6e8"/><path d="M18 44h44v124q0 16-16 16H34q-16 0-16-16z" fill="#ffffffcc" stroke="#cfe0f0" stroke-width="2"/><clipPath id="cgmc${st.pid}"><path d="M18 44h44v124q0 16-16 16H34q-16 0-16-16z"/></clipPath><g clip-path="url(#cgmc${st.pid})"><rect class="cgmilk" x="10" y="70" width="60" height="130" fill="#fff6df"/><g class="cgpow">${Array.from({length:16},(_,i)=>`<circle cx="${24+(i*13)%34}" cy="${90+(i*17)%90}" r="${2+i%3}" fill="#e2c48a"/>`).join("")}</g></g>${[80,100,120,140].map(y=>`<path d="M22 ${y}h8" stroke="#9db7cf" stroke-width="1.5"/>`).join("")}</svg></div>`);
+ const bot=s.querySelector(".cgbot"),milk=s.querySelector(".cgmilk"),pow=s.querySelector(".cgpow"),baby=s.querySelector(".cgbaby"),sb=s.querySelector(".cgsb"),th=s.querySelector(".cgtherm"),needle=s.querySelector(".cgneedle"),ring=s.querySelector(".cgring");
+ faceCtl(st,s.querySelector(".cgfc"),"cry",150,"baby");
+ let phase=1,shakes=0,down=false,sx=0,lx=0,dir=0,accum=0,fill=1,raf=0,lastT=0,near=false,tp=0,tdir=1,tspd=.55,away=0,bx=0,lostShown=0,burps=0,rr=1;
+ const W=()=>s.offsetWidth,H=()=>s.offsetHeight;
  const place=(x,y,rot)=>{bot.style.left=(x-40)+"px";bot.style.top=(y-95)+"px";bot.style.transform=`rotate(${rot}deg)`};
- const home=()=>{const W=s.offsetWidth,H=s.offsetHeight;place(W/2,H*.58,0)};home();
- const shake=()=>{shakes++;pow.style.opacity=Math.max(0,1-shakes/10);cgProg(st,shakes/10*.5);if(shakes>=10&&phase===1){phase=2;cgSay(st,"f2");s.querySelector(".cgsub").textContent="";baby.style.opacity=1;baby.classList.add("in");place(s.offsetWidth/2,s.offsetHeight*.72,0)}};
- const pd=e=>{down=true;const p=rel(st,e);sx=lx=p.x;accum=0;s.setPointerCapture&&s.setPointerCapture(e.pointerId)};
- const pm=e=>{if(!down||st.fin)return;const p=rel(st,e);
+ place(W()/2,H()*.62,0);
+ const shake=()=>{if(phase!==1)return;shakes++;pow.style.opacity=Math.max(0,1-shakes/12);cgProg(st,shakes/12*.25);if(shakes%3===0)cgBurst(st,W()/2,H()*.55,["💧","✨"],4);
+  if(shakes>=12){phase=2;cgSay(st,"f2");s.querySelector(".cgsub").textContent="";th.classList.add("on");bot.style.transform="";place(W()/2,H()*.68,0)}};
+ const tempTap=()=>{const x=W()*.5,y=H()*.42;if(tp>=.42&&tp<=.58){cgGood(st,x,y,"fGood");phase=3;th.classList.remove("on");cgSay(st,"f3");cgProg(st,.4);baby.classList.add("mv");st.mood("fussy")}
+  else{cgMiss(st,x,y,tp>.58?"fHot":"fCold");tspd=Math.min(1.2,tspd+.1)}};
+ const burpTap=()=>{const x=W()/2,y=H()*.5;if(rr<.32&&rr>.12){burps++;cgGood(st,x,y,"fTap");cgProg(st,.85+burps*.05);if(burps>=3){cgPop(st,x,y-60,CT("fBurp"),"good");st.mood("happy");cgLater(st,()=>cgWin(st.pid),700)}}else cgMiss(st,x,y,null);rr=1};
+ onPtr(st,s,p=>{down=true;sx=lx=p.x;accum=0;if(phase===2)tempTap();else if(phase===4)burpTap()},p=>{if(!down)return;
   if(phase===1){const dx=p.x-lx;lx=p.x;const sg=Math.sign(dx);if(sg&&sg!==dir){if(Math.abs(accum)>18)shake();dir=sg;accum=0}accum+=dx;const off=Math.max(-70,Math.min(70,p.x-sx));bot.style.transform=`translateX(${off}px) rotate(${off/2.5}deg)`}
-  else if(phase===2){const r=baby.getBoundingClientRect(),sr=s.getBoundingClientRect(),mx=(r.left-sr.left)+r.width/2,my=(r.top-sr.top)+r.height*.72;place(p.x,p.y,-28);
-   const tx=p.x-19,ty=p.y-88;near=Math.hypot(tx-mx,ty-my)<55;bot.classList.toggle("near",near)}};
- const pu=()=>{down=false;if(phase===1)bot.style.transform="";near=false;bot.classList.remove("near")};
- const tick=t=>{if(st.fin)return;const dt=lastT?t-lastT:0;lastT=t;if(phase===2&&near&&down){fill=Math.max(0,fill-dt/2600);milk.setAttribute("y",70+(1-fill)*130);cgProg(st,.5+(1-fill)*.5);if(fill<=0){phase=3;cgSay(st,"f3");cgWin(st.pid)}}raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);
- let lastM=0;const dm=e=>{const a=e.accelerationIncludingGravity||e.acceleration;if(!a||phase!==1)return;const m=Math.hypot(a.x||0,a.y||0,a.z||0);const n=performance.now();if(m>17&&n-lastM>220){lastM=n;shake();bot.animate([{transform:"rotate(-18deg)"},{transform:"rotate(18deg)"},{transform:"rotate(0)"}],{duration:220})}};
- s.addEventListener("pointerdown",pd);s.addEventListener("pointermove",pm);s.addEventListener("pointerup",pu);s.addEventListener("pointercancel",pu);addEventListener("devicemotion",dm);
- st.off=()=>{cancelAnimationFrame(raf);removeEventListener("devicemotion",dm)};
- st.test=()=>{for(let i=0;i<10;i++)shake();fill=0;phase=2;near=true;down=true}}
-/* --- diaper: fold the front up, stick both tabs --- */
-function cgDiaper(st){const s=st.stage,k=cgSkin();cgSay(st,"d1");
- s.innerHTML=`<svg class="cgdsvg" viewBox="0 0 240 300"><ellipse cx="120" cy="70" rx="70" ry="62" fill="${k[1]}"/><ellipse cx="120" cy="60" rx="44" ry="30" fill="#fff" opacity=".12"/><circle cx="120" cy="96" r="3" fill="${k[2]}"/>
- <path d="M64 150q-20 70-6 140h40q2-60 22-100" fill="${k[1]}"/><path d="M176 150q20 70 6 140h-40q-2-60-22-100" fill="${k[1]}"/>
- <path d="M50 110h140l-10 60H60z" fill="#fff" stroke="#d9e6f2" stroke-width="2"/>${[70,100,130,160].map(x=>`<circle cx="${x}" cy="135" r="4" fill="#bfe0ff"/>`).join("")}
- <g class="cgflap" data-step="1"><path d="M75 165h90l-14 90q-31 14-62 0z" fill="#fff" stroke="#d9e6f2" stroke-width="2"/>${[100,120,140].map(x=>`<circle cx="${x}" cy="205" r="4" fill="#ffd1e0"/>`).join("")}<path d="M100 240l20 12 20-12" stroke="#9db7cf" stroke-width="3" fill="none" stroke-linecap="round" class="cgar"/></g>
- <g class="cgtab cgtl" data-step="2"><rect x="22" y="118" width="40" height="24" rx="8" fill="#7fb6e8"/><path d="M32 130h18m-6-6 6 6-6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" class="cgar"/></g>
- <g class="cgtab cgtr" data-step="3"><rect x="178" y="118" width="40" height="24" rx="8" fill="#7fb6e8"/><path d="M208 130h-18m6-6-6 6 6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" class="cgar"/></g></svg>`;
- let step=1,sx=0,sy=0,tgt=null;const svg=s.querySelector("svg");
- const mark=()=>{for(const g of svg.querySelectorAll("[data-step]"))g.classList.toggle("cur",+g.dataset.step===step)};mark();
- const adv=()=>{const g=svg.querySelector(`[data-step="${step}"]`);g.classList.add("done");g.classList.remove("cur");try{playFile("page",.4,1)}catch(e){}step++;cgProg(st,(step-1)/3);if(step>3)return cgWin(st.pid);cgSay(st,"d"+step);mark()};
- const pd=e=>{const g=e.target.closest("[data-step]");tgt=g&&+g.dataset.step===step?g:null;const p=rel(st,e);sx=p.x;sy=p.y;s.setPointerCapture&&s.setPointerCapture(e.pointerId)};
- const pm=e=>{if(!tgt)return;const p=rel(st,e),dx=p.x-sx,dy=p.y-sy;
-  if(step===1)tgt.style.transform=`translateY(${Math.min(0,dy)*.5}px)`;else tgt.style.transform=`translateX(${step===2?Math.max(0,dx)*.6:Math.min(0,dx)*.6}px)`;
-  if((step===1&&dy<-45)||(step===2&&dx>45)||(step===3&&dx<-45)){tgt.style.transform="";tgt=null;adv()}};
- const pu=()=>{if(tgt){tgt.style.transform="";tgt=null}};
- s.addEventListener("pointerdown",pd);s.addEventListener("pointermove",pm);s.addEventListener("pointerup",pu);s.addEventListener("pointercancel",pu);
- st.test=()=>{adv();adv();adv()}}
-/* --- baby bath: lather then rinse --- */
-function cgBath(st){const s=st.stage;cgSay(st,"b1");
- s.innerHTML=`<div class="cgtub"></div><div class="cghead">${babyFace(200,false)}</div><div class="cgfoam"></div><div class="cgshw">🚿</div><div class="cgdrops"></div>`;
- const head=s.querySelector(".cghead"),foam=s.querySelector(".cgfoam"),drops=s.querySelector(".cgdrops"),shw=s.querySelector(".cgshw");
- let phase=1,down=false,cells=new Set(),bubbles=[],last=0;
- const hc=()=>{const r=head.getBoundingClientRect(),sr=s.getBoundingClientRect(),sc=sr.width/s.offsetWidth||1;return{x:(r.left-sr.left)/sc+r.width/sc/2,y:(r.top-sr.top)/sc+r.height/sc/2,r:r.width/sc/2}};
- const add=(x,y)=>{if(bubbles.length>90)return;const b=document.createElement("i");const z=10+Math.random()*16;b.style.cssText=`left:${x-z/2}px;top:${y-z/2}px;width:${z}px;height:${z}px`;foam.appendChild(b);bubbles.push({el:b,x,y})};
- const pm=e=>{if(!down||st.fin)return;const p=rel(st,e),c=hc();const dx=p.x-c.x,dy=p.y-c.y;
-  if(phase===1){if(Math.hypot(dx,dy)<c.r*1.05&&dy<c.r*.15){const cell=Math.floor((dx+c.r)/(c.r/2))+"_"+Math.floor((dy+c.r)/(c.r/2.5));cells.add(cell);const n=performance.now();if(n-last>40){last=n;add(p.x+(Math.random()*16-8),p.y+(Math.random()*16-8))}cgProg(st,Math.min(1,cells.size/9)*.5);
-    if(cells.size>=9&&bubbles.length>=25){phase=2;cgSay(st,"b2");shw.classList.add("on")}}}
-  else if(phase===2){shw.style.left=(p.x-26)+"px";const dr=document.createElement("i");dr.style.left=(p.x+Math.random()*20-10)+"px";dr.style.top=(p.y-20)+"px";drops.appendChild(dr);setTimeout(()=>dr.remove(),500);
-   bubbles=bubbles.filter(b=>{if(Math.hypot(b.x-p.x,b.y-p.y)<38){b.el.classList.add("pop");setTimeout(()=>b.el.remove(),300);return false}return true});
-   cgProg(st,.5+.5*(1-bubbles.length/Math.max(25,st.max||25)));if(bubbles.length<=3){phase=3;for(const b of bubbles)b.el.remove();bubbles=[];cgSay(st,"b3");cgWin(st.pid)}}};
- const pd=e=>{down=true;if(phase===2)st.max=st.max||bubbles.length;s.setPointerCapture&&s.setPointerCapture(e.pointerId);pm(e)},pu=()=>{down=false};
- s.addEventListener("pointerdown",pd);s.addEventListener("pointermove",pm);s.addEventListener("pointerup",pu);s.addEventListener("pointercancel",pu);
- st.test=()=>{phase=3;cgWin(st.pid)}}
-/* --- kid shower: towel + right clothes --- */
-function cgShower(st){const s=st.stage,h=Math.floor(S.min/60)%24,eve=h>=18||h<7,good=eve?"pj":"out";cgSay(st,"s1");
- s.innerHTML=`<div class="cgcur"><div class="cgsteam"><i></i><i></i><i></i></div><div class="cgnotes">♪ ♫</div><div class="cgbub">${esc(CT("kSay1"))}</div></div><div class="cgtowel">🧺</div><div class="cgclo">${[["pj","🛌",CT("cPj")],["out","👕",CT("cOut")],["swim","🩱",CT("cSwim")]].map(([k,e,l])=>`<button data-c="${k}"><span>${e}</span>${esc(l)}</button>`).join("")}</div>`;
- const tw=s.querySelector(".cgtowel"),cur=s.querySelector(".cgcur"),bub=s.querySelector(".cgbub"),clo=s.querySelector(".cgclo");let drag=false,phase=1;
+  else if(phase===3){place(p.x,p.y,-28);const b=relEl(st,baby),mx=b.x+b.w/2,my=b.y+b.h*.7;near=Math.hypot(p.x-19-mx,p.y-88-my)<42;bot.classList.toggle("near",near)}},
+  ()=>{down=false;if(phase===1)bot.style.transform="";near=false;bot.classList.remove("near")});
+ const tick=t=>{if(st.fin)return;const dt=lastT?Math.min(50,t-lastT):0;lastT=t;
+  if(phase===2){tp+=tdir*tspd*dt/1000;if(tp>1){tp=1;tdir=-1}if(tp<0){tp=0;tdir=1}needle.style.left=(tp*100)+"%"}
+  if(phase===3){bx=Math.sin(t/650)*W()*.22+Math.sin(t/310)*W()*.06;baby.style.transform=`translateX(calc(-50% + ${bx}px)) rotate(${bx/8}deg)`;
+   if(near&&down){fill=Math.max(0,fill-dt/4200);milk.setAttribute("y",70+(1-fill)*130);cgProg(st,.4+(1-fill)*.45);if(st.base!=="happy"){st.setBase("happy");sb.textContent=CT("bSay2")}away=0;
+    if(fill<=0){phase=4;baby.classList.remove("mv");baby.style.transform="";bot.style.display="none";ring.classList.add("on");cgSay(st,"f4");st.setBase("fussy")}}
+   else if(fill<1){away+=dt;if(st.base!=="fussy")st.setBase("fussy");if(away>1600&&t-lostShown>2500){lostShown=t;const b=relEl(st,baby);cgMiss(st,b.x+b.w/2,b.y+20,"fLost")}}}
+  if(phase===4){rr-=dt/1100;if(rr<0)rr=1;ring.querySelector("i").style.transform=`scale(${.25+rr*1.1})`;ring.querySelector("i").style.opacity=rr<.32&&rr>.12?1:.55}
+  raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);
+ let lastM=0;const dm=e=>{const a=e.accelerationIncludingGravity||e.acceleration;if(!a||phase!==1)return;const m=Math.hypot(a.x||0,a.y||0,a.z||0);const n=performance.now();if(m>17&&n-lastM>200){lastM=n;shake();bot.animate([{transform:"rotate(-18deg)"},{transform:"rotate(18deg)"},{transform:"rotate(0)"}],{duration:200})}};
+ addEventListener("devicemotion",dm);st.off=()=>{cancelAnimationFrame(raf);removeEventListener("devicemotion",dm)};
+ st.dbg={get phase(){return phase},set tp(v){tp=v},shakeAll(){for(let i=0;i<12;i++)shake()},tap(){tempTap()},feedAll(){fill=0.001;near=true;down=true},burpAll(){for(let i=0;i<3;i++){rr=.2;burpTap()}}}}
+/* --- DIAPER: wipe the dirt, then fold while dodging kicks --- */
+function cgDiaper(st){const s=st.stage,k=(()=>{try{return kidLook().skin}catch(e){return["#f6d2b8","#eab896","#d89c78"]}})();st.par=35;cgSay(st,"d0");
+ s.insertAdjacentHTML("afterbegin",`<div class="cgdface"></div><svg class="cgdsvg" viewBox="0 0 240 300"><ellipse cx="120" cy="80" rx="72" ry="60" fill="${k[1]}"/><circle cx="120" cy="100" r="3" fill="${k[2]}"/>
+ <g class="cgleg cgll"><path d="M64 160q-26 60-12 128h40q4-58 26-98" fill="${k[1]}"/><ellipse cx="72" cy="290" rx="24" ry="12" fill="${k[1]}"/></g><g class="cgleg cglr"><path d="M176 160q26 60 12 128h-40q-4-58-26-98" fill="${k[1]}"/><ellipse cx="168" cy="290" rx="24" ry="12" fill="${k[1]}"/></g>
+ <path d="M50 118h140l-10 60H60z" fill="#fff" stroke="#d9e6f2" stroke-width="2"/>${[70,100,130,160].map(x=>`<circle cx="${x}" cy="143" r="4" fill="#bfe0ff"/>`).join("")}
+ <g class="cgdirt">${[[96,180],[122,196],[144,182],[110,212],[134,220]].map(([x,y],i)=>`<ellipse data-d="${i}" cx="${x}" cy="${y}" rx="11" ry="8" fill="#b98b55" opacity=".85"/>`).join("")}</g>
+ <g class="cgflap" data-step="1"><path d="M75 172h90l-14 90q-31 14-62 0z" fill="#fff" stroke="#d9e6f2" stroke-width="2"/>${[100,120,140].map(x=>`<circle cx="${x}" cy="212" r="4" fill="#ffd1e0"/>`).join("")}<path d="M100 248l20 12 20-12" stroke="#9db7cf" stroke-width="3" fill="none" stroke-linecap="round" class="cgar"/></g>
+ <g class="cgtab cgtl" data-step="2"><rect x="22" y="126" width="40" height="24" rx="8" fill="#7fb6e8"/><path d="M32 138h18m-6-6 6 6-6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" class="cgar"/></g>
+ <g class="cgtab cgtr" data-step="3"><rect x="178" y="126" width="40" height="24" rx="8" fill="#7fb6e8"/><path d="M208 138h-18m6-6-6 6 6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" class="cgar"/></g></svg><div class="cgwipe">🧻</div><div class="cgkick">⚠️</div>`);
+ faceCtl(st,s.querySelector(".cgdface"),"fussy",110,"baby");
+ const svg=s.querySelector(".cgdsvg"),wipe=s.querySelector(".cgwipe"),warn=s.querySelector(".cgkick"),flap=svg.querySelector(".cgflap");
+ const dirt=[...svg.querySelectorAll("[data-d]")].map(e=>({e,v:1}));flap.style.opacity=".25";
+ let step=0,sx=0,sy=0,tgt=null,kick=false,nextKick=performance.now()+2600,raf=0,down=false;
+ const mark=()=>{for(const g of svg.querySelectorAll("[data-step]"))g.classList.toggle("cur",+g.dataset.step===step)};
+ const toSvg=p=>{const r=relEl(st,svg),sc=240/r.w;return{x:(p.x-r.x)*sc,y:(p.y-r.y)*(300/r.h)}};
+ const adv=()=>{const g=svg.querySelector(`[data-step="${step}"]`);g.classList.add("done");g.classList.remove("cur");try{sfx("rip")}catch(e){}const r=relEl(st,g);cgGood(st,r.x+r.w/2,r.y+r.h/2);step++;cgProg(st,.3+(step-1)/3*.7);if(step>3)return cgWin(st.pid);cgSay(st,"d"+step);mark()};
+ onPtr(st,s,(p,e)=>{down=true;sx=p.x;sy=p.y;if(step===0){wipe.style.left=(p.x-24)+"px";wipe.style.top=(p.y-24)+"px"}else{const g=e.target.closest&&e.target.closest("[data-step]");tgt=g&&+g.dataset.step===step?g:null}},
+  p=>{if(!down)return;if(step===0){wipe.style.left=(p.x-24)+"px";wipe.style.top=(p.y-24)+"px";const q=toSvg(p);let left=0;for(const d of dirt){if(d.v>0&&Math.hypot(q.x-d.e.cx.baseVal.value,q.y-d.e.cy.baseVal.value)<22){d.v=Math.max(0,d.v-.06);d.e.setAttribute("opacity",d.v*.85);if(d.v===0)cgBurst(st,p.x,p.y,["✨","🫧"],4)}left+=d.v}
+    cgProg(st,(1-left/dirt.length)*.3);if(left<=0){step=1;wipe.style.display="none";flap.style.opacity="";svg.querySelector(".cgdirt").remove();cgSay(st,"d1");mark();st.setBase("happy");st.mood("happy")}return}
+   if(!tgt)return;const dx=p.x-sx,dy=p.y-sy;
+   if(step===1)tgt.style.transform=`translateY(${Math.min(0,dy)*.5}px)`;else tgt.style.transform=`translateX(${step===2?Math.max(0,dx)*.6:Math.min(0,dx)*.6}px)`;
+   if((step===1&&dy<-45)||(step===2&&dx>45)||(step===3&&dx<-45)){tgt.style.transform="";tgt=null;if(kick){cgMiss(st,p.x,p.y,"dKick");return}adv()}},
+  ()=>{down=false;if(tgt){tgt.style.transform="";tgt=null}});
+ const tick=t=>{if(st.fin)return;if(step>=1){if(!kick&&t>nextKick-700&&t<nextKick)warn.classList.add("on");if(!kick&&t>=nextKick){kick=true;warn.classList.remove("on");svg.classList.add("kicking");st.mood("cry",1300)}
+   if(kick&&t>=nextKick+1300){kick=false;svg.classList.remove("kicking");nextKick=t+2200+Math.random()*2200}}raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);
+ st.off=()=>cancelAnimationFrame(raf);
+ st.dbg={get step(){return step},get kick(){return kick},clean(){for(const d of dirt)d.v=0;step=1;wipe.style.display="none";flap.style.opacity="";mark()},adv,forceKick(){kick=true}}}
+/* --- BATH: lather the hair (not the eyes), rinse, bonus duck --- */
+function cgBath(st){const s=st.stage;st.par=35;cgSay(st,"b1");
+ s.insertAdjacentHTML("afterbegin",`<div class="cgtub"></div><div class="cgduck">🦆</div><div class="cghead"></div><div class="cgfoam"></div><div class="cgshw">🚿</div><div class="cgdrops"></div>`);
+ const head=s.querySelector(".cghead"),foam=s.querySelector(".cgfoam"),drops=s.querySelector(".cgdrops"),shw=s.querySelector(".cgshw"),duck=s.querySelector(".cgduck");
+ faceCtl(st,head,"fussy",210,"baby");
+ let phase=1,down=false,cells=new Set(),bubbles=[],last=0,eyeCd=0,raf=0,max=0;
+ const hc=()=>{const r=relEl(st,head);return{x:r.x+r.w/2,y:r.y+r.h*.53,r:r.w*.42}};
+ const inEyes=(p,c)=>Math.abs(p.y-(c.y+c.r*.0))<c.r*.22&&Math.abs(p.x-c.x)<c.r*.75;
+ const add=(x,y)=>{if(bubbles.length>110)return;const b=document.createElement("i");const z=10+Math.random()*16;b.style.cssText=`left:${x-z/2}px;top:${y-z/2}px;width:${z}px;height:${z}px`;foam.appendChild(b);bubbles.push({el:b,x,y})};
+ const eye=p=>{const n=performance.now();if(n-eyeCd>1200){eyeCd=n;cgMiss(st,p.x,p.y-30,"bEye")}};
+ duck.addEventListener("pointerdown",e=>{e.stopPropagation();if(st.fin||duck.classList.contains("hit"))return;duck.classList.add("hit");st.bonus=Math.min(1,st.bonus+1);const r=relEl(st,duck);cgPop(st,r.x+20,r.y,CT("bDuck"),"good");st.mood("happy",1200);try{sfx("quack")}catch(e){}});
+ onPtr(st,s,p=>{down=true;if(phase===2)max=max||bubbles.length},p=>{if(!down)return;const c=hc();
+  if(inEyes(p,c)){eye(p);return}
+  if(phase===1){const dx=p.x-c.x,dy=p.y-c.y;if(Math.hypot(dx,dy)<c.r*1.15&&dy<-c.r*.25){cells.add(Math.floor((dx+c.r)/(c.r/2.2))+"_"+Math.floor((dy+c.r)/(c.r/2.5)));const n=performance.now();if(n-last>35){last=n;add(p.x+(Math.random()*16-8),p.y+(Math.random()*16-8))}cgProg(st,Math.min(1,cells.size/10)*.5);
+    if(cells.size>=10&&bubbles.length>=28){phase=2;cgSay(st,"b2");shw.classList.add("on");st.mood("happy",900)}}}
+  else if(phase===2){shw.style.left=(p.x-26)+"px";shw.style.top=Math.max(0,p.y-110)+"px";const dr=document.createElement("i");dr.style.left=(p.x+Math.random()*20-10)+"px";dr.style.top=(p.y-40)+"px";drops.appendChild(dr);setTimeout(()=>dr.remove(),500);
+   bubbles=bubbles.filter(b=>{if(Math.hypot(b.x-p.x,b.y-p.y)<36){b.el.classList.add("pop");setTimeout(()=>b.el.remove(),300);return false}return true});
+   cgProg(st,.5+.5*(1-bubbles.length/Math.max(28,max)));if(bubbles.length<=3){phase=3;for(const b of bubbles)b.el.remove();bubbles=[];cgSay(st,"b3");cgWin(st.pid)}}},()=>{down=false});
+ const tick=t=>{if(st.fin)return;duck.style.left=(50+Math.sin(t/1400)*35)+"%";duck.style.bottom=(14+Math.sin(t/500)*3)+"%";raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);st.off=()=>cancelAnimationFrame(raf);
+ st.dbg={get phase(){return phase},hc,finish(){phase=3;cgWin(st.pid)}}}
+/* --- SHOWER (kid): towel, right clothes, gentle combing --- */
+function cgShower(st){const s=st.stage,h=Math.floor(S.min/60)%24,eve=h>=18||h<7,good=eve?"pj":"out";st.par=35;cgSay(st,"s1");
+ s.insertAdjacentHTML("afterbegin",`<div class="cgcur"><div class="cgpeek"></div><div class="cgsteam"><i></i><i></i><i></i></div><div class="cgnotes">♪ ♫</div><div class="cgbub">${esc(CT("kSay1"))}</div></div><div class="cgtowel">🧺</div><div class="cgclo">${[["pj","🛌",CT("cPj")],["out","👕",CT("cOut")],["swim","🩱",CT("cSwim")]].map(([k,e,l])=>`<button data-c="${k}"><span>${e}</span>${esc(l)}</button>`).join("")}</div><div class="cgcomb"><div class="cgkid"></div><div class="cgknots"></div></div>`);
+ const tw=s.querySelector(".cgtowel"),cur=s.querySelector(".cgcur"),bub=s.querySelector(".cgbub"),clo=s.querySelector(".cgclo"),comb=s.querySelector(".cgcomb"),knots=s.querySelector(".cgknots");
+ faceCtl(st,s.querySelector(".cgpeek"),"happy",110,"kid");
+ let drag=false,phase=1,kn=[],lp=null,lt=0;
  const home=()=>{tw.style.left=(s.offsetWidth/2-36)+"px";tw.style.top=(s.offsetHeight-120)+"px"};home();
- const give=()=>{phase=2;tw.classList.add("gone");cgProg(st,.5);cgSay(st,"s2");bub.textContent=CT("kSay2");clo.classList.add("on")};
- tw.addEventListener("pointerdown",e=>{if(phase!==1)return;drag=true;tw.setPointerCapture&&tw.setPointerCapture(e.pointerId)});
- tw.addEventListener("pointermove",e=>{if(!drag)return;const p=rel(st,e);tw.style.left=(p.x-36)+"px";tw.style.top=(p.y-36)+"px";const r=cur.getBoundingClientRect(),sr=s.getBoundingClientRect();if(p.y<(r.bottom-sr.top)-20){drag=false;give()}});
+ const give=()=>{phase=2;tw.classList.add("gone");cgLater(st,()=>tw.style.display="none",300);const r=relEl(st,cur);cgGood(st,r.x+r.w/2,r.y+r.h*.5);cgProg(st,.33);cgSay(st,"s2");bub.textContent=CT("kSay2");clo.classList.add("on")};
+ const toComb=()=>{phase=3;cur.style.display="none";clo.classList.remove("on");comb.classList.add("on");faceCtl(st,comb.querySelector(".cgkid"),"fussy",220,"kid");cgSay(st,"s3");
+  cgLater(st,()=>{const r=relEl(st,comb.querySelector(".cgkid"));kn=[[-.27,-.25],[-.13,-.37],[.07,-.4],[.24,-.3],[-.02,-.26]].map(([dx,dy],i)=>{const e=document.createElement("i");e.textContent="〰";const x=r.x+r.w/2+dx*r.w,y=r.y+r.h/2+dy*r.h;e.style.left=x+"px";e.style.top=y+"px";knots.appendChild(e);return{e,x,y,v:0}})},50)};
+ tw.addEventListener("pointerdown",e=>{if(phase!==1||st.fin)return;drag=true;tw.setPointerCapture&&tw.setPointerCapture(e.pointerId)});
+ tw.addEventListener("pointermove",e=>{if(!drag)return;const p=rel(st,e);tw.style.left=(p.x-36)+"px";tw.style.top=(p.y-36)+"px";const r=relEl(st,cur);if(p.y<r.y+r.h-20){drag=false;give()}});
  tw.addEventListener("pointerup",()=>{if(drag){drag=false;home()}});
- clo.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b||phase!==2)return;if(b.dataset.c===good){bub.textContent=CT("sOk");cgProg(st,1);cgWin(st.pid)}else{bub.textContent=CT("sNo");b.animate([{transform:"translateX(-8px)"},{transform:"translateX(8px)"},{transform:"none"}],{duration:300})}});
- st.test=()=>{give();clo.querySelector(`[data-c="${good}"]`).click()}}
+ clo.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b||phase!==2||st.fin)return;const r=relEl(st,b);if(b.dataset.c===good){bub.textContent=CT("sOk");cgGood(st,r.x+r.w/2,r.y);cgProg(st,.6);cgLater(st,toComb,700)}else{bub.textContent=CT("sNo");cgMiss(st,r.x+r.w/2,r.y,null)}});
+ onPtr(st,comb,p=>{lp=p;lt=performance.now()},p=>{if(phase!==3||!lp)return;const n=performance.now(),dt=Math.max(1,n-lt),dy=p.y-lp.y,v=Math.hypot(p.x-lp.x,dy)/dt;
+   for(const k of kn){if(k.v>=1)continue;if(Math.hypot(p.x-k.x,p.y-k.y)<30){if(v>1.6){cgMiss(st,p.x,p.y-30,"sOuch");lp=null;return}if(dy>0){k.v=Math.min(1,k.v+dy/40);k.e.style.opacity=1-k.v;k.e.style.transform=`translateY(${k.v*20}px)`;if(k.v>=1){cgBurst(st,k.x,k.y,["✨"],4)}}}}
+   const done=kn.filter(k=>k.v>=1).length;cgProg(st,.6+done/5*.4);if(kn.length&&done===kn.length){phase=4;cgWin(st.pid)}lp=p;lt=n},()=>{lp=null});
+ st.dbg={get phase(){return phase},give,pick(c){clo.querySelector(`[data-c="${c}"]`).click()},get kn(){return kn},combAll(){for(const k of kn)k.v=1;phase=4;cgWin(st.pid)}}}
+
+Object.assign(CGL.tr,{h1:"Hoş geldin",h2:"Kamera",h3:"Mutluluk",h4:"Tokluk, uyku, hijyen",h5:"Dinlenme",h6:"Görevler",h7:"Dondur",h8:"Mağaza",h9:"Arkadaşlar",h10:"Mesajlar",h11:"Hazırsın",
+ u1:"Burada {baby}'e partnerinle sırayla bakıyorsunuz. Sana ekranı parça parça göstereceğim.",u2:"Bu {baby}'in odasındaki kamera. {baby} ağlıyor mu, uyuyor mu, oynuyor mu, buradan görürsün.",u3:"{baby}'in ne kadar mutlu olduğunu gösterir. Görevleri geç yaparsan düşer.",u4:"Bu kutular %50'nin altına düşünce üstünde buton çıkar. Dokununca mini oyun açılır: biberonu sallarsın, bezi katlarsın, saçını köpüklersin.",u5:"Bakım yaptıkça yorulursun. Sıfıra inerse uyuklarsın ve partnerin işleri devralır.",u6:"Sıradaki görevler burada. Sıra sendeyse 'Yap' butonu çıkar. Partnerin 30 dakika gecikirse onun yerine yapıp puanı kapabilirsin.",u7:"İşin varsa oyunu kısa süre durdurur. Hakkın sınırlı, sayısı parantezde.",u8:"Kahve, bakıcı ve diğer yardımlar burada.",u9:"Arkadaş aileleri ekle; çocuğunuzu birbirinize emanet edin, yatıya gidin.",u10:"Partnerinle buradan yazışırsın. Yeni mesaj gelince kırmızı nokta çıkar.",u11:"Hepsi bu kadar! Bu rehberi üstteki ❓ Rehber butonuyla tekrar açabilirsin. İyi eğlenceler 💛",tap:"Burası"});
+Object.assign(CGL.en,{h1:"Welcome",h2:"Camera",h3:"Happiness",h4:"Fullness, sleep, hygiene",h5:"Rest",h6:"Tasks",h7:"Freeze",h8:"Shop",h9:"Friends",h10:"Messages",h11:"You're ready",
+ u1:"Here you take turns caring for {baby} with your partner. I'll walk you through the screen piece by piece.",u2:"This is the camera in {baby}'s room. See whether they're crying, sleeping or playing.",u3:"Shows how happy {baby} is. It drops when tasks are late.",u4:"When one of these drops below 50%, a button appears on it. Tap to start a mini-game: shake the bottle, fold the diaper, lather the hair.",u5:"Caring makes you tired. At zero you doze off and your partner takes over.",u6:"Upcoming tasks are here. When it's your turn you get the 'Do it' button. If your partner is 30 minutes late you can step in and take the points.",u7:"Pauses the game briefly if you're busy. You have a limited number, shown in brackets.",u8:"Coffee, babysitter and other help.",u9:"Add friend families, look after each other's kids, plan sleepovers.",u10:"Chat with your partner here. A red dot means a new message.",u11:"That's it! Reopen this guide any time with the ❓ Guide button at the top. Have fun 💛",tap:"Here"});
+Object.assign(CGL.de,{h1:"Willkommen",h2:"Kamera",h3:"Glück",h4:"Sättigung, Schlaf, Hygiene",h5:"Erholung",h6:"Aufgaben",h7:"Einfrieren",h8:"Shop",h9:"Freunde",h10:"Nachrichten",h11:"Fertig",
+ u1:"Hier kümmerst du dich abwechselnd mit deinem Partner um {baby}. Ich zeig dir den Bildschirm Stück für Stück.",u2:"Das ist die Kamera in {baby}s Zimmer. Hier siehst du, ob geweint, geschlafen oder gespielt wird.",u3:"Zeigt, wie glücklich {baby} ist. Sinkt, wenn Aufgaben zu spät erledigt werden.",u4:"Fällt ein Wert unter 50 %, erscheint ein Button. Tippen startet ein Minispiel: Fläschchen schütteln, Windel falten, Haare einschäumen.",u5:"Pflege macht müde. Bei null nickst du ein und dein Partner übernimmt.",u6:"Hier stehen die nächsten Aufgaben. Bist du dran, bekommst du den Button. Ist dein Partner 30 Minuten zu spät, kannst du einspringen.",u7:"Pausiert das Spiel kurz, wenn du beschäftigt bist. Anzahl begrenzt, steht in Klammern.",u8:"Kaffee, Babysitter und andere Hilfe.",u9:"Füge befreundete Familien hinzu, passt gegenseitig auf die Kinder auf, plant Übernachtungen.",u10:"Hier chattest du mit deinem Partner. Ein roter Punkt heißt: neue Nachricht.",u11:"Das war's! Öffne die Anleitung jederzeit über ❓ oben. Viel Spaß 💛",tap:"Hier"});
+
 /* --- first-run guide --- */
 const tut={A:null,B:null};
-function tutSteps(){return[["t1",null],["t2",".cam"],["t3",".stats"],["t4",".list"],["t5",".stats .st:nth-child(2)"],["t6",".tabs"],["t7",null]]}
+function tutSteps(ph){const L=[[1,null],[2,".cam"],[3,".stats .st:first-child"],[4,"[data-a=stat],.stats .st:nth-child(3)"],[5,".stats .st:nth-child(2)"],[6,".sect + .list"],[7,"[data-a=frz]"],[8,".tabs [data-t=shop]"],[9,".tabs [data-t=fr]"],[10,".tabs [data-t=msg]"],[11,null]];
+ return L.filter(([n,sel])=>!sel||ph.querySelector(sel))}
 function tutOpen(pid){const ph=document.querySelector(`.phone[data-p=${pid}] .screen`);if(!ph)return;let w=ph.querySelector(".tutw");if(!w){w=document.createElement("div");w.className="tutw";ph.appendChild(w)}tut[pid]={i:0,w};tutDraw(pid)}
-function tutDraw(pid){const t=tut[pid];if(!t)return;const L=tutSteps(),[k,sel]=L[t.i],ph=t.w.parentNode,last=t.i===L.length-1;
- let el=sel?ph.querySelector(".app "+sel)||ph.querySelector(sel):null;if(el&&el.scrollIntoView){const app=ph.querySelector(".app");if(app&&app.contains(el))app.scrollTop=Math.max(0,el.offsetTop-120)}
- const pr=ph.getBoundingClientRect(),sc=pr.width/ph.offsetWidth||1;let hl="",top=true;
- if(el){const r=el.getBoundingClientRect();const x=(r.left-pr.left)/sc-6,y=(r.top-pr.top)/sc-6,w=r.width/sc+12,h=r.height/sc+12;hl=`<div class="tuthl" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`;top=y+h/2>ph.offsetHeight/2}
- t.w.innerHTML=`<div class="tut${el?"":" dim"}">${hl}<div class="tutc ${el?(top?"up":"down"):"mid"}"><div class="tutn">${L.map((_,i)=>`<i class="${i===t.i?"on":""}"></i>`).join("")}</div><p>${esc(CT(k))}</p><div class="tutb">${last?"":`<button class="tuts">${esc(CT("tutSkip"))}</button>`}<button class="tutx">${esc(CT(last?"tutDone":"tutNext"))}</button></div></div></div>`;
- const sk=t.w.querySelector(".tuts");if(sk)sk.onclick=()=>tutEnd(pid);t.w.querySelector(".tutx").onclick=()=>{if(last)return tutEnd(pid);t.i++;tutDraw(pid)}}
-function tutEnd(pid){const t=tut[pid];if(!t)return;t.w.innerHTML="";tut[pid]=null;localStorage.setItem("ytb-tut","1")}
+function tutDraw(pid){const t=tut[pid];if(!t)return;const ph=t.w.parentNode,L=tutSteps(ph),[n,sel]=L[t.i],last=t.i===L.length-1,app=ph.querySelector(".app");
+ const el=sel?ph.querySelector(sel):null;
+ if(el&&app&&app.contains(el)){const ar=app.getBoundingClientRect(),er=el.getBoundingClientRect(),sc=ar.height/app.offsetHeight||1;const y=(er.top-ar.top)/sc+app.scrollTop;app.scrollTop=Math.max(0,y-app.offsetHeight*.3)}
+ const pr=ph.getBoundingClientRect(),sc=pr.width/ph.offsetWidth||1;let hl="",pos="mid",arrow="";
+ if(el){const r=el.getBoundingClientRect();const x=(r.left-pr.left)/sc-6,y=(r.top-pr.top)/sc-6,w=r.width/sc+12,h=r.height/sc+12,H=ph.offsetHeight,below=y+h/2<H*.5;
+  hl=`<div class="tuthl" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`;pos=below?"down":"up";
+  const ax=Math.min(ph.offsetWidth-60,Math.max(10,x+w/2-22));arrow=`<div class="tutarr ${below?"b":"t"}" style="left:${ax}px;top:${below?y+h+6:y-62}px">${below?"👆":"👇"}<small>${esc(CT("tap"))}</small></div>`}
+ t.w.innerHTML=`<div class="tut${el?"":" dim"}">${hl}${arrow}<div class="tutc ${pos}"><div class="tutn"><span>${t.i+1}/${L.length}</span>${L.map((_,i)=>`<i class="${i===t.i?"on":i<t.i?"was":""}"></i>`).join("")}</div><h4>${esc(CT("h"+n))}</h4><p>${esc(CT("u"+n))}</p><div class="tutb">${t.i>0?`<button class="tutp">‹</button>`:""}${last?"":`<button class="tuts">${esc(CT("tutSkip"))}</button>`}<button class="tutx">${esc(CT(last?"tutDone":"tutNext"))}</button></div></div></div>`;
+ const sk=t.w.querySelector(".tuts");if(sk)sk.onclick=()=>tutEnd(pid);const pv=t.w.querySelector(".tutp");if(pv)pv.onclick=()=>{t.i--;tutDraw(pid)};
+ t.w.querySelector(".tutx").onclick=()=>{if(last)return tutEnd(pid);t.i++;tutDraw(pid)}}
+function tutEnd(pid){const t=tut[pid];if(!t)return;t.w.innerHTML="";tut[pid]=null;localStorage.setItem("ytb-tut","1");const app=t.w.parentNode.querySelector(".app");if(app)app.scrollTop=0}
 function tutMaybe(){if(localStorage.getItem("ytb-tut"))return;setTimeout(()=>{const pid=document.body.classList.contains("appm")?(document.body.dataset.cur||"A"):"A";tutOpen(pid)},400)}
 
 }
