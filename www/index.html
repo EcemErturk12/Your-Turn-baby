@@ -216,6 +216,49 @@ body.appm{overflow-x:hidden}
 body.appm .afab{display:flex;position:fixed;z-index:55;top:calc(env(safe-area-inset-top) + 9px);height:36px;align-items:center;gap:4px;padding:0 12px;border-radius:999px;background:#1c1c1ee6;color:#fff;font:700 13px Inter,sans-serif;box-shadow:0 4px 14px #0004}
 body.appm #swp{left:50%;translate:-50% 0}body.appm #cfgb{right:12px;padding:0 10px}
 body.appm.solo #swp{display:none}
+.cgw,.tutw{position:absolute;inset:0;z-index:45;pointer-events:none}.cgw>*,.tutw>*{pointer-events:auto}
+.cg{position:absolute;inset:0;display:flex;flex-direction:column;background:linear-gradient(180deg,#fdf6ff,#eaf4ff);color:#1c1c1e;padding:54px 18px 26px;animation:cgin .25s ease}
+.dk .cg{background:linear-gradient(180deg,#221d33,#13202e);color:#fff}
+@keyframes cgin{from{opacity:0;transform:scale(.96)}}
+.cgh{display:flex;justify-content:space-between;align-items:center}.cgh b{font:800 22px Inter,system-ui}
+.cgx{width:34px;height:34px;border-radius:50%;background:#0000000f;font-size:16px;color:inherit}
+.cgi{font:700 17px Inter,system-ui;margin:10px 0 6px;min-height:44px;line-height:1.3}
+.cgs{position:relative;flex:1;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;border-radius:24px;background:#ffffff8c;box-shadow:inset 0 0 0 1px #0000000d}
+.dk .cgs{background:#ffffff10}
+.cgp{height:8px;border-radius:4px;background:#0000001a;margin:12px 0 10px;overflow:hidden}.cgp i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9f0a,#34c759);transition:width .2s}
+.cgq{align-self:center;background:none;color:#8e8e93;font-weight:600;font-size:14px;padding:6px 12px}
+.cgok{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;background:#ffffffb3;backdrop-filter:blur(4px);animation:cgin .2s}.cgok div{width:88px;height:88px;border-radius:50%;background:#34c759;color:#fff;font:800 48px/88px Inter;text-align:center;animation:pop .4s}.cgok b{font:800 24px Inter;margin-top:12px;color:#1c1c1e}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}}
+.cgsub{position:absolute;top:12px;width:100%;text-align:center;font-size:13px;color:#8e8e93}
+.cgbot{position:absolute;width:80px;height:190px;transition:transform .08s;filter:drop-shadow(0 8px 10px #0002)}.cgbot.near{filter:drop-shadow(0 0 14px #34c759)}
+.cgpow{transition:opacity .2s}.cgbaby{position:absolute;left:50%;top:10px;transform:translateX(-50%);transition:opacity .4s}
+.cgdsvg{width:100%;height:100%}
+.cgflap,.cgtab{transform-box:fill-box;transform-origin:center top;transition:transform .35s cubic-bezier(.3,1.4,.6,1);cursor:grab}
+.cgflap.done{transform:translateY(-62px) scaleY(.72)}.cgtl.done{transform:translateX(56px)}.cgtr.done{transform:translateX(-56px)}
+[data-step].cur path:first-child,[data-step].cur rect{stroke:#ff9f0a;stroke-width:3;animation:cgpulse 1s infinite}
+.cgar{opacity:0}[data-step].cur .cgar{opacity:1;animation:cgnudge 1s infinite}
+@keyframes cgpulse{50%{stroke-opacity:.25}}@keyframes cgnudge{50%{opacity:.3}}
+.cgtub{position:absolute;left:-10%;right:-10%;bottom:-40px;height:46%;border-radius:50% 50% 0 0;background:linear-gradient(#9fd8ff,#5fb4f0);box-shadow:inset 0 10px 0 #ffffff80}
+.cghead{position:absolute;left:50%;top:22%;transform:translateX(-50%)}
+.cgfoam,.cgdrops{position:absolute;inset:0;pointer-events:none}
+.cgfoam i{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#eef6ff 60%,#cfe3f7);box-shadow:0 1px 2px #0001;animation:cgin .2s}.cgfoam i.pop{transition:.3s;opacity:0;transform:scale(1.6)}
+.cgshw{position:absolute;top:8px;left:calc(50% - 26px);font-size:44px;opacity:0;transition:opacity .3s}.cgshw.on{opacity:1}
+.cgdrops i{position:absolute;width:5px;height:12px;border-radius:3px;background:#5fb4f0;animation:cgdrop .5s linear forwards}@keyframes cgdrop{to{transform:translateY(60px);opacity:0}}
+.cgcur{position:absolute;left:12%;right:12%;top:16px;height:58%;border-radius:18px 18px 8px 8px;background:repeating-linear-gradient(90deg,#bfe3ff 0 18px,#e8f5ff 18px 36px);box-shadow:inset 0 6px 0 #9db7cf}
+.cgsteam i{position:absolute;bottom:40%;width:60px;height:60px;border-radius:50%;background:#ffffffb0;filter:blur(8px);animation:cgsteam 3s infinite}.cgsteam i:nth-child(1){left:10%}.cgsteam i:nth-child(2){left:40%;animation-delay:1s}.cgsteam i:nth-child(3){left:68%;animation-delay:2s}
+@keyframes cgsteam{0%{transform:translateY(40px);opacity:0}40%{opacity:1}100%{transform:translateY(-120px);opacity:0}}
+.cgnotes{position:absolute;right:14px;top:14px;font-size:22px;color:#5e5ce6;animation:cgnudge 1.4s infinite}
+.cgbub{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);background:#fff;color:#1c1c1e;border-radius:16px;padding:8px 12px;font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 4px 12px #0002}
+.cgtowel{position:absolute;width:72px;height:72px;font-size:56px;display:grid;place-items:center;cursor:grab;animation:cgnudge 1.4s infinite}.cgtowel.gone{transition:.3s;opacity:0;transform:scale(.4)}
+.cgclo{position:absolute;left:10px;right:10px;bottom:14px;display:none;grid-template-columns:repeat(3,1fr);gap:8px}.cgclo.on{display:grid}
+.cgclo button{background:#fff;border-radius:16px;padding:10px 4px;font-weight:700;font-size:13px;color:#1c1c1e;box-shadow:0 2px 8px #0001}.cgclo span{display:block;font-size:34px}
+.tut{position:absolute;inset:0}.tut.dim{background:#000a}
+.tuthl{position:absolute;border-radius:18px;box-shadow:0 0 0 2000px #000a,0 0 0 3px #ffd60a;transition:all .3s;pointer-events:none}
+.tutc{position:absolute;left:16px;right:16px;background:#fff;color:#1c1c1e;border-radius:22px;padding:16px;box-shadow:0 12px 30px #0004;animation:cgin .25s}
+.tutc.up{top:60px}.tutc.down{bottom:96px}.tutc.mid{top:50%;transform:translateY(-50%)}
+.tutc p{font-size:15px;line-height:1.4;margin:8px 0 12px}
+.tutn{display:flex;gap:5px}.tutn i{width:7px;height:7px;border-radius:50%;background:#d1d1d6}.tutn i.on{background:var(--acc,#3f6f8a);width:18px;border-radius:4px}
+.tutb{display:flex;justify-content:flex-end;gap:8px}.tutb button{border-radius:20px;padding:9px 16px;font-weight:700;font-size:14px}.tuts{background:#f2f2f7;color:#6c6c70}.tutx{background:var(--acc,#3f6f8a);color:#fff}
 </style>
 </head>
 <body data-th="bulut">
@@ -229,6 +272,7 @@ body.appm.solo #swp{display:none}
     <button class="tb" id="skipd" data-i="skipd"></button>
     <button class="tb hi" id="school"></button>
     <button class="tb" id="set" data-i="settings"></button>
+    <button class="tb" id="tutb">Rehber</button>
     <button class="tb" id="reset" data-i="reset"></button>
     <button class="tb" id="snd"></button>
   </div>
@@ -1152,8 +1196,8 @@ function speakBox(pid){if(!S.speak||S.speak.pid!==pid)return"";if(S.t.talk.open=
  return`<div class="speakp"><div class="s">${T("speakT")}</div><div class="word">${esc(target())}</div>${dict?`<button class="mic${listening?" on":""}" id="mic">${T(listening?"listening":"mic")}</button>`:`<div class="s w">${T("noMic")}</div>`}
  ${(()=>{const h=S.speak.heard;if(!h)return`<div class="heard"></div>`;if(h.nm)return`<div class="heard w">${T("noMic")}</div>`;return`<div class="heard${h.w?" w":""}">${h.w?esc(T("wrong"))+" · ":""}${h.t?esc(T("heard",{t:h.t})):""}</div>`})()}<div class="s">${T("typeAlt")}</div><div class="typ"><input aria-label="${esc(T("typeAlt"))}"><button class="pill" data-a="say">${T("okB")}</button></div><button class="pill alt" data-a="cancel" style="margin-top:8px">${T("cancel")}</button></div>`}
 /* render */
-const put=(el,h)=>{if(el._h!==h){const y=el.scrollTop,ae=document.activeElement,key=i=>i.id||i.className||i.getAttribute("aria-label")||"in",keep=[...el.querySelectorAll("input")].map((i,n)=>({k:key(i),n,v:i.value,f:i===ae,s:i.selectionStart,e:i.selectionEnd}));
- el.innerHTML=h;el._h=h;el.scrollTop=y;if(keep.length){const ins=[...el.querySelectorAll("input")];for(const o of keep){const t=ins[o.n];if(!t||key(t)!==o.k)continue;if(o.v&&!t.value)t.value=o.v;if(o.f){t.focus({preventScroll:true});try{t.setSelectionRange(o.s,o.e)}catch(e){}}}}}};
+const put=(el,h)=>{if(el._h!==h){const sc=[...el.querySelectorAll(".modal,.modal>div,.sheet,.msgs")].map((x,i)=>[x.className,x.scrollTop]),y=el.scrollTop,ae=document.activeElement,key=i=>i.id||i.className||i.getAttribute("aria-label")||"in",keep=[...el.querySelectorAll("input")].map((i,n)=>({k:key(i),n,v:i.value,f:i===ae,s:i.selectionStart,e:i.selectionEnd}));
+ el.innerHTML=h;el._h=h;el.scrollTop=y;if(sc.some(z=>z[1])){const nw=[...el.querySelectorAll(".modal,.modal>div,.sheet,.msgs")];sc.forEach(([c,t],i)=>{if(t&&nw[i]&&nw[i].className===c)nw[i].scrollTop=t})}if(keep.length){const ins=[...el.querySelectorAll("input")];for(const o of keep){const t=ins[o.n];if(!t||key(t)!==o.k)continue;if(o.v&&!t.value)t.value=o.v;if(o.f){t.focus({preventScroll:true});try{t.setSelectionRange(o.s,o.e)}catch(e){}}}}}};
 function hostHTML(){const h=S.sch.host;if(!h)return"";const f=frById(h.fr.f);return`<div class="card" style="box-shadow:inset 0 0 0 2px #34c759"><div class="t">${esc(Math.floor(h.from/1440)>today()?T("hostCardF",{fr:h.fr.n,when:T("wh"+Math.min(2,Math.floor(h.from/1440)-today()))}):T("hostCard",{fr:h.fr.n}))}</div><div class="s">${esc(T("hostInfo",{fam:famN(f),t:fmt(h.to)}))}</div></div>`}
 function sleepHTML(){const z=S.sch.sleep;if(!z)return outHTML()+hostHTML();const f=z.fr&&frById(z.fr.f);return`<div class="card" style="box-shadow:inset 0 0 0 2px #5e5ce6"><div class="t">${Math.floor(z.from/1440)>today()?esc(T("sleepCardF",{baby:S.cfg.baby,when:T("wh"+Math.min(2,Math.floor(z.from/1440)-today())),t:fmt(z.from)})):"🏠 "+esc(T("sleepCard",{baby:S.cfg.baby,t:fmt(z.from)}))}</div>${z.fr?`<div class="s" style="font-weight:600">🏡 ${esc(T("hostL",{fr:z.fr.n}))} · ${esc(f?T("hostFam",{fam:famN(f)}):T("hostRnd"))}</div>`:""}${z.called?`<div class="s w">📞 ${esc(T("callT",{baby:S.cfg.baby}))} ${esc(T("callS"))}</div><div class="btns"><button class="pill" data-a="fetch">${T("fetchBtn")}</button></div>`:`<div class="s">${esc(T("sleepInfo"))}</div>`}</div>`}
 function talkHTML(pid){const t=S.sch.talk;if(!t)return"";const opts=evL(t.i,t.fr)[1],o=other(pid);
@@ -1217,7 +1261,7 @@ function chrome(){document.documentElement.lang=lang;for(const el of document.qu
  document.getElementById("lang").innerHTML=["tr","en","de"].map(l=>`<button data-l="${l}" aria-pressed="${l===lang}">${l.toUpperCase()}</button>`).join("");
  document.getElementById("mode").innerHTML=["l","d","a"].map(m=>`<button data-m="${m}" aria-pressed="${mode===m}" title="${T("modeL")}">${T("mode_"+m)}</button>`).join("");
  document.getElementById("speed").innerHTML=SPEEDS.map((v,i)=>`<button data-s="${i}" aria-pressed="${S.speed===v}">${T("sp"+i)}</button>`).join("");
- for(const el of document.querySelectorAll(".sic"))el.innerHTML=SIC;document.getElementById("snd").textContent=T(snd?"sndOn":"sndOff")}
+ for(const el of document.querySelectorAll(".sic"))el.innerHTML=SIC;document.getElementById("snd").textContent=T(snd?"sndOn":"sndOff");document.getElementById("tutb").textContent="❓ "+CT("tutAgain")}
 function syncDraft(){const g=id=>document.getElementById(id);if(draft&&g("sbaby")){draft.baby=g("sbaby").value;draft.A=g("spA").value;draft.B=g("spB").value}}
 document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||b.disabled)return;if(b.dataset.m){mode=b.dataset.m;localStorage.setItem("ytb-mode",mode);chrome();render();return}
  if(b.dataset.sep!=null){syncDraft();draft.sep=b.dataset.sep==="1";render();return}
@@ -1227,18 +1271,19 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b
   if(k==="join"){const v=(document.getElementById("pjoin")?.value||"").toUpperCase().replace(/[^A-Z0-9]/g,"");if(v.length===6){S.fam.paired=true;S.fam.code=v.slice(0,3)+"-"+v.slice(3)}else draft.perr=1}render();save();return}
  if(b.dataset.pl){syncDraft();const[pid,k,v]=b.dataset.pl.split("|"),lk=draft.look[pid];if(k==="len"||k==="cu"){const hs=lk.hs|0,len=k==="len"?+v:HSLEN[hs],cu=k==="cu"?+v:HSCU[hs];lk.hs=HSOF[len][cu]}else lk[k]=k==="r"?v:+v;render();return}
  if(b.dataset.g||b.dataset.th){syncDraft();if(b.dataset.g)draft.g=b.dataset.g;else draft.th=b.dataset.th;render();return}
- if(b.id==="go"){syncDraft();S.cfg={baby:draft.baby.trim()||"Minik",g:draft.g,th:draft.th};S.p.A.name=draft.A.trim()||"A";S.p.B.name=draft.B.trim()||"B";S.p.A.look=draft.look.A;S.p.B.look=draft.look.B;S.solo=!!draft.solo;if(S.solo){S.p.B.name=T("helperN");S.p.B.look={...draft.look.A}}setSolo();if(S.started&&!S.solo){if(draft.sep&&!(S.sep&&S.sep.apart!==false))startSep();else if(!draft.sep&&S.sep){S.sep.apart=false;S.sep.heal=100}}S.started=true;setupOpen=false;chrome();render();save();return}
+ if(b.id==="go"){syncDraft();S.cfg={baby:draft.baby.trim()||"Minik",g:draft.g,th:draft.th};S.p.A.name=draft.A.trim()||"A";S.p.B.name=draft.B.trim()||"B";S.p.A.look=draft.look.A;S.p.B.look=draft.look.B;S.solo=!!draft.solo;if(S.solo){S.p.B.name=T("helperN");S.p.B.look={...draft.look.A}}const first=!S.started;setTimeout(()=>{if(first)tutMaybe()},0);setSolo();if(S.started&&!S.solo){if(draft.sep&&!(S.sep&&S.sep.apart!==false))startSep();else if(!draft.sep&&S.sep){S.sep.apart=false;S.sep.heal=100}}S.started=true;setupOpen=false;chrome();render();save();return}
  if(b.dataset.l){syncDraft();lang=b.dataset.l;chrome();render();save();return}
  if(b.dataset.s){S.speed=SPEEDS[+b.dataset.s];chrome();save();return}
  if(b.id==="skip"){for(let i=0;i<30;i++)step(1);render();save();return}
  if(b.id==="skipd"){for(let i=0;i<1440;i++)step(1);render();save();return}
  if(b.id==="school"){if(S.stage===3){S.stage=2;S.sch=null;S.born=S.min-2*YEAR-60;S.age=2;S.gift=null;for(const k of TASKS)S.t[k.id].nextAt=S.min+10}else enterSchool();tab={A:"care",B:"care"};game={A:null,B:null};render();save();return}
  if(b.id==="set"){openSetup();return}
+ if(b.id==="tutb"){tutOpen(document.body.classList.contains("appm")?(document.body.dataset.cur||"A"):"A");return}
  if(b.id==="reset"){S=fresh();tab={A:"care",B:"care"};game={A:null,B:null};bd=null;chrome();openSetup();save();return}
  if(b.id==="mic"){startMic();return}
  if(b.id==="snd"){snd=!snd;localStorage.setItem("ytb-snd",snd?"1":"0");if(snd)actx();chrome();return}
  if(b.dataset.a&&ev.detail===0)fire(b)});
-function fire(b){const pid=b.dataset.p||b.closest(".phone").dataset.p;act(pid,b.dataset.a,b.dataset.t)}
+function fire(b){const pid=b.dataset.p||b.closest(".phone").dataset.p,a=b.dataset.a,t=b.dataset.t,k=cgKind(a,t);if(k&&!cg[pid]){cgOpen(pid,k,()=>act(pid,a,t));return}act(pid,a,t)}
 document.addEventListener("pointerdown",ev=>{const b=ev.target.closest("button[data-a]");if(!b||b.disabled||ev.button!==0)return;ev.preventDefault();fire(b)});
 document.addEventListener("keydown",ev=>{const i=ev.target.closest&&ev.target.closest(".speakp .typ input");if(i&&ev.key==="Enter"){const v=i.value;i.value="";hear(v,true)}});
 load();chrome();if(!S.started)openSetup();else render();
@@ -1250,6 +1295,120 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList&&
 let last=performance.now(),acc=0,ticks=0;
 setInterval(()=>{const now=performance.now();if(setupOpen||bd||vid.A||vid.B){last=now;render();return}acc+=(now-last)/1000*S.speed;last=now;
  while(acc>=1){step(1);acc-=1}if(acc>0){step(acc);acc=0}render();soundTick();if(++ticks%8===0)save()},250);
+/* ===== care mini-games + tutorial ===== */
+var CGL={
+tr:{close:"Kapat",quick:"Hızlıca yap",great:"Harika!",fT:"Mama hazırla",f1:"Biberonu sağa sola salla 🍼",f1b:"Telefonu da sallayabilirsin",f2:"Şimdi biberonu {baby}'in ağzına götür ve tut",f3:"Afiyet olsun! 😋",dT:"Bez değiştir",d1:"Bezin ön kısmını yukarı kaydır",d2:"Sol bandı sağa çekip yapıştır",d3:"Sağ bandı sola çekip yapıştır",bT:"Banyo zamanı",b1:"Parmağınla {baby}'in başını köpükle 🫧",b2:"Şimdi durula: parmağını başın üstünde gezdir 🚿",b3:"Mis gibi oldu! ✨",sT:"Duş zamanı",s1:"{baby} kendi başına yıkanıyor. Havluyu perdeye uzat 🧺",s2:"Ne giysin? Doğru kıyafeti seç",sNo:"Şimdi bunu giyemem ki 😄",sOk:"Teşekkürler! 💛",cPj:"Pijama",cOut:"Günlük kıyafet",cSwim:"Mayo",kSay1:"Havlu verir misin?",kSay2:"Ne giyeyim?",
+ tutSkip:"Geç",tutNext:"İleri",tutDone:"Başla",tutAgain:"Rehber",
+ t1:"Hoş geldin! 👋 Burada {baby}'e partnerinle sırayla bakıyorsunuz. Kısaca nerede ne yapacağını göstereyim.",t2:"Burası {baby}'in odası. Kamerada onu canlı görürsün: ağlıyor mu, uyuyor mu, buradan anlarsın.",t3:"Durum kutuları burada. %50'nin altına düşen Tokluk, Uyku ya da Hijyen kutusuna dokununca hemen besler, uyutur ya da yıkarsın.",t4:"Görevler burada. Sıra kimdeyse onda 'Yap' butonu çıkar. Partnerin 30 dakika gecikirse görevi onun yerine yapıp puanı kapabilirsin.",t5:"Bakım yaptıkça yorulursun. Dinlenmen biterse uyuklarsın; kahve ve partnerinin yardımı iyi gelir.",t6:"Mağaza, Arkadaşlar ve Mesajlar aşağıda. Kırmızı nokta yeni bir şey olduğunu gösterir.",t7:"Hazırsın! {baby} büyüdükçe okul, kurslar ve arkadaşlıklar açılacak. İyi eğlenceler 💛"},
+en:{close:"Close",quick:"Do it quickly",great:"Great!",fT:"Make a bottle",f1:"Shake the bottle left and right 🍼",f1b:"You can shake your phone too",f2:"Now bring the bottle to {baby}'s mouth and hold it",f3:"Enjoy! 😋",dT:"Diaper change",d1:"Slide the front of the diaper up",d2:"Pull the left tab to the right and stick it",d3:"Pull the right tab to the left and stick it",bT:"Bath time",b1:"Lather {baby}'s hair with your finger 🫧",b2:"Now rinse: move your finger over the head 🚿",b3:"Squeaky clean! ✨",sT:"Shower time",s1:"{baby} is showering alone. Hand the towel to the curtain 🧺",s2:"What to wear? Pick the right clothes",sNo:"I can't wear that now 😄",sOk:"Thanks! 💛",cPj:"Pajamas",cOut:"Day clothes",cSwim:"Swimsuit",kSay1:"Can you pass me a towel?",kSay2:"What should I wear?",
+ tutSkip:"Skip",tutNext:"Next",tutDone:"Let's go",tutAgain:"Guide",
+ t1:"Welcome! 👋 Here you take turns caring for {baby} with your partner. Let me quickly show you around.",t2:"This is {baby}'s room. The camera shows them live, so you can see if they're crying or sleeping.",t3:"Your stats are here. Tap Fullness, Sleep or Hygiene when it drops below 50% to feed, settle or wash right away.",t4:"Tasks live here. Whoever's turn it is gets the 'Do it' button. If your partner is 30 minutes late, you can step in and take the points.",t5:"Caring makes you tired. When your rest runs out you doze off; coffee and your partner's help make it better.",t6:"Shop, Friends and Messages are down here. A red dot means something new.",t7:"You're ready! As {baby} grows, school, courses and friends unlock. Have fun 💛"},
+de:{close:"Schließen",quick:"Schnell erledigen",great:"Super!",fT:"Fläschchen machen",f1:"Schüttle das Fläschchen hin und her 🍼",f1b:"Du kannst auch dein Handy schütteln",f2:"Jetzt das Fläschchen an {baby}s Mund halten",f3:"Guten Appetit! 😋",dT:"Wickeln",d1:"Schieb das Vorderteil der Windel nach oben",d2:"Zieh den linken Klebestreifen nach rechts",d3:"Zieh den rechten Klebestreifen nach links",bT:"Badezeit",b1:"Schäum {baby}s Haare mit dem Finger ein 🫧",b2:"Jetzt ausspülen: fahr mit dem Finger über den Kopf 🚿",b3:"Blitzsauber! ✨",sT:"Duschzeit",s1:"{baby} duscht allein. Reich das Handtuch zum Vorhang 🧺",s2:"Was anziehen? Wähl die richtige Kleidung",sNo:"Das kann ich jetzt nicht anziehen 😄",sOk:"Danke! 💛",cPj:"Schlafanzug",cOut:"Tageskleidung",cSwim:"Badeanzug",kSay1:"Gibst du mir ein Handtuch?",kSay2:"Was soll ich anziehen?",
+ tutSkip:"Überspringen",tutNext:"Weiter",tutDone:"Los geht's",tutAgain:"Anleitung",
+ t1:"Willkommen! 👋 Hier kümmerst du dich abwechselnd mit deinem Partner um {baby}. Ich zeig dir kurz alles.",t2:"Das ist {baby}s Zimmer. Die Kamera zeigt {baby} live, so siehst du, ob geweint oder geschlafen wird.",t3:"Hier sind die Werte. Tipp auf Sättigung, Schlaf oder Hygiene, wenn sie unter 50 % fallen, um sofort zu füttern, hinzulegen oder zu waschen.",t4:"Hier sind die Aufgaben. Wer dran ist, bekommt den Button. Ist dein Partner 30 Minuten zu spät, kannst du einspringen und die Punkte holen.",t5:"Pflege macht müde. Ist deine Erholung leer, nickst du ein; Kaffee und Hilfe vom Partner tun gut.",t6:"Shop, Freunde und Nachrichten sind unten. Ein roter Punkt heißt: etwas Neues.",t7:"Fertig! Wenn {baby} wächst, kommen Schule, Kurse und Freunde dazu. Viel Spaß 💛"}};
+function CT(k,v={}){if(!CGL)return k==="tutAgain"?"Rehber":k;return((CGL[lang]||CGL.tr)[k]||CGL.tr[k]||k).replace(/\{(\w+)\}/g,(m,x)=>x==="baby"?S.cfg.baby:v[x]??m)}
+const cg={A:null,B:null};
+function cgKind(a,t){if(!S||!S.started)return null;
+ if((a==="do"&&t==="feed")||a==="feedx"||(a==="stat"&&t==="feed"))return S.stage<3?"feed":null;
+ if(a==="do"&&t==="diaper")return "diaper";
+ if(a==="bath"||(a==="stat"&&t==="bath"))return S.stage<3?"bath":"shower";
+ return null}
+function cgSkin(){try{return kidLook().skin}catch(e){return["#f6d2b8","#eab896","#d89c78"]}}
+function cgOpen(pid,kind,done){const ph=document.querySelector(`.phone[data-p=${pid}] .screen`);if(!ph)return done();
+ let w=ph.querySelector(".cgw");if(!w){w=document.createElement("div");w.className="cgw";ph.appendChild(w)}
+ const st={kind,done,pid,fin:false};cg[pid]=st;
+ const ttl={feed:"fT",diaper:"dT",bath:"bT",shower:"sT"}[kind];
+ w.innerHTML=`<div class="cg cg-${kind}"><div class="cgh"><b>${esc(CT(ttl))}</b><button class="cgx" aria-label="${esc(CT("close"))}">✕</button></div><div class="cgi"></div><div class="cgs"></div><div class="cgp"><i></i></div><button class="cgq">${esc(CT("quick"))}</button></div>`;
+ const root=w.firstChild,stage=root.querySelector(".cgs");st.root=root;st.stage=stage;
+ root.querySelector(".cgx").onclick=()=>cgClose(pid);
+ root.querySelector(".cgq").onclick=()=>cgWin(pid,true);
+ ({feed:cgFeed,diaper:cgDiaper,bath:cgBath,shower:cgShower})[kind](st)}
+function cgSay(st,k,v){st.root.querySelector(".cgi").textContent=CT(k,v)}
+function cgProg(st,p){st.root.querySelector(".cgp i").style.width=Math.round(Math.max(0,Math.min(1,p))*100)+"%"}
+function cgClose(pid){const st=cg[pid];if(!st)return;st.fin=true;if(st.off)st.off();const w=st.root&&st.root.parentNode;if(w)w.innerHTML="";cg[pid]=null}
+function cgWin(pid,quick){const st=cg[pid];if(!st||st.fin)return;st.fin=true;if(st.off)st.off();
+ if(quick){cgClose(pid);st.done();render();save();return}
+ st.root.insertAdjacentHTML("beforeend",`<div class="cgok"><div>✓</div><b>${esc(CT("great"))}</b></div>`);try{playFile("giggle",.5,1)}catch(e){}
+ setTimeout(()=>{cgClose(pid);st.done();render();save()},900)}
+function rel(st,e){const r=st.stage.getBoundingClientRect(),sc=r.width/st.stage.offsetWidth||1;return{x:(e.clientX-r.left)/sc,y:(e.clientY-r.top)/sc,w:st.stage.offsetWidth,h:st.stage.offsetHeight}}
+function babyFace(sz,mouth){const k=cgSkin();return`<svg viewBox="-60 -60 120 120" width="${sz}" height="${sz}"><circle r="52" fill="${k[1]}"/><circle r="52" fill="url(#cgsh)" opacity=".5"/><ellipse cx="-47" cy="4" rx="8" ry="11" fill="${k[1]}"/><ellipse cx="47" cy="4" rx="8" ry="11" fill="${k[1]}"/><path d="M-26 -2q7 5 14 0M12 -2q7 5 14 0" stroke="#3b2618" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="-26" cy="14" rx="9" ry="5" fill="#ef8f80" opacity=".35"/><ellipse cx="26" cy="14" rx="9" ry="5" fill="#ef8f80" opacity=".35"/>${mouth?`<ellipse cy="26" rx="7" ry="6" fill="#a8434f"/>`:`<path d="M-7 25q7 6 14 0" stroke="#a5524f" stroke-width="2.4" fill="none" stroke-linecap="round"/>`}<defs><radialGradient id="cgsh" cx="40%" cy="35%" r="70%"><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="${k[2]}"/></radialGradient></defs></svg>`}
+/* --- feeding: shake the bottle, then feed --- */
+function cgFeed(st){const s=st.stage;cgSay(st,"f1");
+ s.innerHTML=`<div class="cgsub">${esc(CT("f1b"))}</div><div class="cgbaby" style="opacity:.0">${babyFace(150,true)}</div><div class="cgbot"><svg viewBox="0 0 80 190" width="80" height="190"><path d="M30 6q10-8 20 0l3 26H27z" fill="#f4c27a"/><rect x="20" y="30" width="40" height="14" rx="4" fill="#7fb6e8"/><path d="M18 44h44v124q0 16-16 16H34q-16 0-16-16z" fill="#ffffffcc" stroke="#cfe0f0" stroke-width="2"/><clipPath id="cgmc"><path d="M18 44h44v124q0 16-16 16H34q-16 0-16-16z"/></clipPath><g clip-path="url(#cgmc)"><rect class="cgmilk" x="10" y="70" width="60" height="130" fill="#fff6df"/><g class="cgpow">${Array.from({length:14},(_,i)=>`<circle cx="${24+(i*13)%34}" cy="${150+(i*7)%30}" r="${2+i%3}" fill="#e9d3a4"/>`).join("")}</g></g>${[80,100,120,140].map(y=>`<path d="M22 ${y}h8" stroke="#9db7cf" stroke-width="1.5"/>`).join("")}</svg></div>`;
+ const bot=s.querySelector(".cgbot"),milk=s.querySelector(".cgmilk"),pow=s.querySelector(".cgpow"),baby=s.querySelector(".cgbaby");
+ let phase=1,shakes=0,down=false,sx=0,lx=0,dir=0,accum=0,fill=1,raf=0,lastT=0,near=false;
+ const place=(x,y,rot)=>{bot.style.left=(x-40)+"px";bot.style.top=(y-95)+"px";bot.style.transform=`rotate(${rot}deg)`};
+ const home=()=>{const W=s.offsetWidth,H=s.offsetHeight;place(W/2,H*.58,0)};home();
+ const shake=()=>{shakes++;pow.style.opacity=Math.max(0,1-shakes/10);cgProg(st,shakes/10*.5);if(shakes>=10&&phase===1){phase=2;cgSay(st,"f2");s.querySelector(".cgsub").textContent="";baby.style.opacity=1;baby.classList.add("in");place(s.offsetWidth/2,s.offsetHeight*.72,0)}};
+ const pd=e=>{down=true;const p=rel(st,e);sx=lx=p.x;accum=0;s.setPointerCapture&&s.setPointerCapture(e.pointerId)};
+ const pm=e=>{if(!down||st.fin)return;const p=rel(st,e);
+  if(phase===1){const dx=p.x-lx;lx=p.x;const sg=Math.sign(dx);if(sg&&sg!==dir){if(Math.abs(accum)>18)shake();dir=sg;accum=0}accum+=dx;const off=Math.max(-70,Math.min(70,p.x-sx));bot.style.transform=`translateX(${off}px) rotate(${off/2.5}deg)`}
+  else if(phase===2){const r=baby.getBoundingClientRect(),sr=s.getBoundingClientRect(),mx=(r.left-sr.left)+r.width/2,my=(r.top-sr.top)+r.height*.72;place(p.x,p.y,-28);
+   const tx=p.x-19,ty=p.y-88;near=Math.hypot(tx-mx,ty-my)<55;bot.classList.toggle("near",near)}};
+ const pu=()=>{down=false;if(phase===1)bot.style.transform="";near=false;bot.classList.remove("near")};
+ const tick=t=>{if(st.fin)return;const dt=lastT?t-lastT:0;lastT=t;if(phase===2&&near&&down){fill=Math.max(0,fill-dt/2600);milk.setAttribute("y",70+(1-fill)*130);cgProg(st,.5+(1-fill)*.5);if(fill<=0){phase=3;cgSay(st,"f3");cgWin(st.pid)}}raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);
+ let lastM=0;const dm=e=>{const a=e.accelerationIncludingGravity||e.acceleration;if(!a||phase!==1)return;const m=Math.hypot(a.x||0,a.y||0,a.z||0);const n=performance.now();if(m>17&&n-lastM>220){lastM=n;shake();bot.animate([{transform:"rotate(-18deg)"},{transform:"rotate(18deg)"},{transform:"rotate(0)"}],{duration:220})}};
+ s.addEventListener("pointerdown",pd);s.addEventListener("pointermove",pm);s.addEventListener("pointerup",pu);s.addEventListener("pointercancel",pu);addEventListener("devicemotion",dm);
+ st.off=()=>{cancelAnimationFrame(raf);removeEventListener("devicemotion",dm)};
+ st.test=()=>{for(let i=0;i<10;i++)shake();fill=0;phase=2;near=true;down=true}}
+/* --- diaper: fold the front up, stick both tabs --- */
+function cgDiaper(st){const s=st.stage,k=cgSkin();cgSay(st,"d1");
+ s.innerHTML=`<svg class="cgdsvg" viewBox="0 0 240 300"><ellipse cx="120" cy="70" rx="70" ry="62" fill="${k[1]}"/><ellipse cx="120" cy="60" rx="44" ry="30" fill="#fff" opacity=".12"/><circle cx="120" cy="96" r="3" fill="${k[2]}"/>
+ <path d="M64 150q-20 70-6 140h40q2-60 22-100" fill="${k[1]}"/><path d="M176 150q20 70 6 140h-40q-2-60-22-100" fill="${k[1]}"/>
+ <path d="M50 110h140l-10 60H60z" fill="#fff" stroke="#d9e6f2" stroke-width="2"/>${[70,100,130,160].map(x=>`<circle cx="${x}" cy="135" r="4" fill="#bfe0ff"/>`).join("")}
+ <g class="cgflap" data-step="1"><path d="M75 165h90l-14 90q-31 14-62 0z" fill="#fff" stroke="#d9e6f2" stroke-width="2"/>${[100,120,140].map(x=>`<circle cx="${x}" cy="205" r="4" fill="#ffd1e0"/>`).join("")}<path d="M100 240l20 12 20-12" stroke="#9db7cf" stroke-width="3" fill="none" stroke-linecap="round" class="cgar"/></g>
+ <g class="cgtab cgtl" data-step="2"><rect x="22" y="118" width="40" height="24" rx="8" fill="#7fb6e8"/><path d="M32 130h18m-6-6 6 6-6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" class="cgar"/></g>
+ <g class="cgtab cgtr" data-step="3"><rect x="178" y="118" width="40" height="24" rx="8" fill="#7fb6e8"/><path d="M208 130h-18m6-6-6 6 6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" class="cgar"/></g></svg>`;
+ let step=1,sx=0,sy=0,tgt=null;const svg=s.querySelector("svg");
+ const mark=()=>{for(const g of svg.querySelectorAll("[data-step]"))g.classList.toggle("cur",+g.dataset.step===step)};mark();
+ const adv=()=>{const g=svg.querySelector(`[data-step="${step}"]`);g.classList.add("done");g.classList.remove("cur");try{playFile("page",.4,1)}catch(e){}step++;cgProg(st,(step-1)/3);if(step>3)return cgWin(st.pid);cgSay(st,"d"+step);mark()};
+ const pd=e=>{const g=e.target.closest("[data-step]");tgt=g&&+g.dataset.step===step?g:null;const p=rel(st,e);sx=p.x;sy=p.y;s.setPointerCapture&&s.setPointerCapture(e.pointerId)};
+ const pm=e=>{if(!tgt)return;const p=rel(st,e),dx=p.x-sx,dy=p.y-sy;
+  if(step===1)tgt.style.transform=`translateY(${Math.min(0,dy)*.5}px)`;else tgt.style.transform=`translateX(${step===2?Math.max(0,dx)*.6:Math.min(0,dx)*.6}px)`;
+  if((step===1&&dy<-45)||(step===2&&dx>45)||(step===3&&dx<-45)){tgt.style.transform="";tgt=null;adv()}};
+ const pu=()=>{if(tgt){tgt.style.transform="";tgt=null}};
+ s.addEventListener("pointerdown",pd);s.addEventListener("pointermove",pm);s.addEventListener("pointerup",pu);s.addEventListener("pointercancel",pu);
+ st.test=()=>{adv();adv();adv()}}
+/* --- baby bath: lather then rinse --- */
+function cgBath(st){const s=st.stage;cgSay(st,"b1");
+ s.innerHTML=`<div class="cgtub"></div><div class="cghead">${babyFace(200,false)}</div><div class="cgfoam"></div><div class="cgshw">🚿</div><div class="cgdrops"></div>`;
+ const head=s.querySelector(".cghead"),foam=s.querySelector(".cgfoam"),drops=s.querySelector(".cgdrops"),shw=s.querySelector(".cgshw");
+ let phase=1,down=false,cells=new Set(),bubbles=[],last=0;
+ const hc=()=>{const r=head.getBoundingClientRect(),sr=s.getBoundingClientRect(),sc=sr.width/s.offsetWidth||1;return{x:(r.left-sr.left)/sc+r.width/sc/2,y:(r.top-sr.top)/sc+r.height/sc/2,r:r.width/sc/2}};
+ const add=(x,y)=>{if(bubbles.length>90)return;const b=document.createElement("i");const z=10+Math.random()*16;b.style.cssText=`left:${x-z/2}px;top:${y-z/2}px;width:${z}px;height:${z}px`;foam.appendChild(b);bubbles.push({el:b,x,y})};
+ const pm=e=>{if(!down||st.fin)return;const p=rel(st,e),c=hc();const dx=p.x-c.x,dy=p.y-c.y;
+  if(phase===1){if(Math.hypot(dx,dy)<c.r*1.05&&dy<c.r*.15){const cell=Math.floor((dx+c.r)/(c.r/2))+"_"+Math.floor((dy+c.r)/(c.r/2.5));cells.add(cell);const n=performance.now();if(n-last>40){last=n;add(p.x+(Math.random()*16-8),p.y+(Math.random()*16-8))}cgProg(st,Math.min(1,cells.size/9)*.5);
+    if(cells.size>=9&&bubbles.length>=25){phase=2;cgSay(st,"b2");shw.classList.add("on")}}}
+  else if(phase===2){shw.style.left=(p.x-26)+"px";const dr=document.createElement("i");dr.style.left=(p.x+Math.random()*20-10)+"px";dr.style.top=(p.y-20)+"px";drops.appendChild(dr);setTimeout(()=>dr.remove(),500);
+   bubbles=bubbles.filter(b=>{if(Math.hypot(b.x-p.x,b.y-p.y)<38){b.el.classList.add("pop");setTimeout(()=>b.el.remove(),300);return false}return true});
+   cgProg(st,.5+.5*(1-bubbles.length/Math.max(25,st.max||25)));if(bubbles.length<=3){phase=3;for(const b of bubbles)b.el.remove();bubbles=[];cgSay(st,"b3");cgWin(st.pid)}}};
+ const pd=e=>{down=true;if(phase===2)st.max=st.max||bubbles.length;s.setPointerCapture&&s.setPointerCapture(e.pointerId);pm(e)},pu=()=>{down=false};
+ s.addEventListener("pointerdown",pd);s.addEventListener("pointermove",pm);s.addEventListener("pointerup",pu);s.addEventListener("pointercancel",pu);
+ st.test=()=>{phase=3;cgWin(st.pid)}}
+/* --- kid shower: towel + right clothes --- */
+function cgShower(st){const s=st.stage,h=Math.floor(S.min/60)%24,eve=h>=18||h<7,good=eve?"pj":"out";cgSay(st,"s1");
+ s.innerHTML=`<div class="cgcur"><div class="cgsteam"><i></i><i></i><i></i></div><div class="cgnotes">♪ ♫</div><div class="cgbub">${esc(CT("kSay1"))}</div></div><div class="cgtowel">🧺</div><div class="cgclo">${[["pj","🛌",CT("cPj")],["out","👕",CT("cOut")],["swim","🩱",CT("cSwim")]].map(([k,e,l])=>`<button data-c="${k}"><span>${e}</span>${esc(l)}</button>`).join("")}</div>`;
+ const tw=s.querySelector(".cgtowel"),cur=s.querySelector(".cgcur"),bub=s.querySelector(".cgbub"),clo=s.querySelector(".cgclo");let drag=false,phase=1;
+ const home=()=>{tw.style.left=(s.offsetWidth/2-36)+"px";tw.style.top=(s.offsetHeight-120)+"px"};home();
+ const give=()=>{phase=2;tw.classList.add("gone");cgProg(st,.5);cgSay(st,"s2");bub.textContent=CT("kSay2");clo.classList.add("on")};
+ tw.addEventListener("pointerdown",e=>{if(phase!==1)return;drag=true;tw.setPointerCapture&&tw.setPointerCapture(e.pointerId)});
+ tw.addEventListener("pointermove",e=>{if(!drag)return;const p=rel(st,e);tw.style.left=(p.x-36)+"px";tw.style.top=(p.y-36)+"px";const r=cur.getBoundingClientRect(),sr=s.getBoundingClientRect();if(p.y<(r.bottom-sr.top)-20){drag=false;give()}});
+ tw.addEventListener("pointerup",()=>{if(drag){drag=false;home()}});
+ clo.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b||phase!==2)return;if(b.dataset.c===good){bub.textContent=CT("sOk");cgProg(st,1);cgWin(st.pid)}else{bub.textContent=CT("sNo");b.animate([{transform:"translateX(-8px)"},{transform:"translateX(8px)"},{transform:"none"}],{duration:300})}});
+ st.test=()=>{give();clo.querySelector(`[data-c="${good}"]`).click()}}
+/* --- first-run guide --- */
+const tut={A:null,B:null};
+function tutSteps(){return[["t1",null],["t2",".cam"],["t3",".stats"],["t4",".list"],["t5",".stats .st:nth-child(2)"],["t6",".tabs"],["t7",null]]}
+function tutOpen(pid){const ph=document.querySelector(`.phone[data-p=${pid}] .screen`);if(!ph)return;let w=ph.querySelector(".tutw");if(!w){w=document.createElement("div");w.className="tutw";ph.appendChild(w)}tut[pid]={i:0,w};tutDraw(pid)}
+function tutDraw(pid){const t=tut[pid];if(!t)return;const L=tutSteps(),[k,sel]=L[t.i],ph=t.w.parentNode,last=t.i===L.length-1;
+ let el=sel?ph.querySelector(".app "+sel)||ph.querySelector(sel):null;if(el&&el.scrollIntoView){const app=ph.querySelector(".app");if(app&&app.contains(el))app.scrollTop=Math.max(0,el.offsetTop-120)}
+ const pr=ph.getBoundingClientRect(),sc=pr.width/ph.offsetWidth||1;let hl="",top=true;
+ if(el){const r=el.getBoundingClientRect();const x=(r.left-pr.left)/sc-6,y=(r.top-pr.top)/sc-6,w=r.width/sc+12,h=r.height/sc+12;hl=`<div class="tuthl" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`;top=y+h/2>ph.offsetHeight/2}
+ t.w.innerHTML=`<div class="tut${el?"":" dim"}">${hl}<div class="tutc ${el?(top?"up":"down"):"mid"}"><div class="tutn">${L.map((_,i)=>`<i class="${i===t.i?"on":""}"></i>`).join("")}</div><p>${esc(CT(k))}</p><div class="tutb">${last?"":`<button class="tuts">${esc(CT("tutSkip"))}</button>`}<button class="tutx">${esc(CT(last?"tutDone":"tutNext"))}</button></div></div></div>`;
+ const sk=t.w.querySelector(".tuts");if(sk)sk.onclick=()=>tutEnd(pid);t.w.querySelector(".tutx").onclick=()=>{if(last)return tutEnd(pid);t.i++;tutDraw(pid)}}
+function tutEnd(pid){const t=tut[pid];if(!t)return;t.w.innerHTML="";tut[pid]=null;localStorage.setItem("ytb-tut","1")}
+function tutMaybe(){if(localStorage.getItem("ytb-tut"))return;setTimeout(()=>{const pid=document.body.classList.contains("appm")?(document.body.dataset.cur||"A"):"A";tutOpen(pid)},400)}
+
 }
 </script>
 </body>
