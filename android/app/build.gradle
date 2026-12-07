@@ -22,9 +22,9 @@ android {
         if (hasKs) {
             release {
                 storeFile file(ksPath)
-                storePassword System.getenv("YTB_STORE_PASS")
+                storePassword System.getenv("YTB_STORE_PASS")?.trim()
                 keyAlias System.getenv("YTB_KEY_ALIAS") ?: "upload"
-                keyPassword System.getenv("YTB_KEY_PASS") ?: System.getenv("YTB_STORE_PASS")
+                keyPassword (System.getenv("YTB_KEY_PASS") ?: System.getenv("YTB_STORE_PASS"))?.trim()
             }
         }
     }
