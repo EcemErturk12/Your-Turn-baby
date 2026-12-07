@@ -18,17 +18,16 @@ jobs:
       - run: npm ci
       - run: npx cap sync android
       - name: Write upload keystore
-        if: ${{ env.KS != '' }}
         env:
           KS: ${{ secrets.YTB_KEYSTORE_B64 }}
-        run: echo "$KS" | base64 -d > $RUNNER_TEMP/upload.jks
+        run: if [ -n "$KS" ]; then echo "$KS" | base64 -d > $RUNNER_TEMP/upload.jks; fi
       - name: Build release bundle (.aab) and test APK
         working-directory: android
         env:
           YTB_KEYSTORE: ${{ secrets.YTB_KEYSTORE_B64 != '' && format('{0}/upload.jks', runner.temp) || '' }}
           YTB_STORE_PASS: ${{ secrets.YTB_STORE_PASS }}
-          YTB_KEY_ALIAS: ${{ secrets.YTB_KEY_ALIAS }}
-          YTB_KEY_PASS: ${{ secrets.YTB_KEY_PASS }}
+          YTB_KEY_ALIAS: upload
+          YTB_KEY_PASS: ${{ secrets.YTB_STORE_PASS }}
         run: |
           chmod +x gradlew
           ./gradlew bundleRelease assembleRelease -Pvc=${{ github.run_number }} -Pvn=1.0.${{ github.run_number }}
