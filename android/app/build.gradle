@@ -7,8 +7,8 @@ android {
         applicationId "com.yourturnbaby.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode (project.findProperty("vc") ?: "1").toInteger()
-        versionName (project.findProperty("vn") ?: "1.0")
+        versionCode((project.findProperty("vc") ?: "1").toString().toInteger())
+        versionName((project.findProperty("vn") ?: "1.0").toString())
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,20 +16,21 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    def ksPath = System.getenv("YTB_KEYSTORE") ?: ""
+    def hasKs = !ksPath.isEmpty() && new File(ksPath).exists()
     signingConfigs {
-        release {
-            def ks = System.getenv("YTB_KEYSTORE")
-            if (ks) {
-                storeFile file(ks)
+        if (hasKs) {
+            release {
+                storeFile file(ksPath)
                 storePassword System.getenv("YTB_STORE_PASS")
-                keyAlias System.getenv("YTB_KEY_ALIAS")
-                keyPassword System.getenv("YTB_KEY_PASS")
+                keyAlias System.getenv("YTB_KEY_ALIAS") ?: "upload"
+                keyPassword System.getenv("YTB_KEY_PASS") ?: System.getenv("YTB_STORE_PASS")
             }
         }
     }
     buildTypes {
         release {
-            if (System.getenv("YTB_KEYSTORE")) signingConfig signingConfigs.release
+            if (hasKs) signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

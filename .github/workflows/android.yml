@@ -30,7 +30,7 @@ jobs:
           YTB_KEY_PASS: ${{ secrets.YTB_STORE_PASS }}
         run: |
           chmod +x gradlew
-          ./gradlew bundleRelease assembleRelease -Pvc=${{ github.run_number }} -Pvn=1.0.${{ github.run_number }}
+          ./gradlew bundleRelease assembleRelease -Pvc=${{ github.run_number }} -Pvn=1.0.${{ github.run_number }} --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: your-turn-baby-${{ github.run_number }}
