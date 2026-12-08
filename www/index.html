@@ -622,7 +622,7 @@ function statCan(pid,kind){const w=!S.solo&&atWork(pid);if(w)return false;
  if(kind==="sleep")return S.stage<3&&S.slp!=null&&(S.t.sleep.open!==null?(S.t.sleep.owner===pid||S.t.sleep.open>=30):(S.slp<50&&!(S.bnap>S.min)&&!isNight(S.min)));
  if(kind==="bath")return bathOK(pid);return false}
 const statTile=(pid,kind,inner)=>{const ok=statCan(pid,kind);return ok?`<button class="st sta" data-a="stat" data-t="${kind}">${inner}<span class="stb">${T("sa_"+kind)}</span></button>`:`<div class="st">${inner}</div>`};
-function careFx(id){if(S.stage>=3)return;if(id==="feed")S.hun=100;if(id==="sleep"){S.slp=Math.max(S.slp??50,40);S.settle=S.min+15;S.settleL=0;S.bnap=S.min+15+(isNight(S.min)?0:90)}}
+function careFx(id){if(S.stage>=3)return;if(id==="feed")S.hun=100;if(id==="sleep"){S.slp=Math.max(S.slp??50,40);S.settle=S.min+15;S.settleL=0;S.bnap=S.min+15+(isNight(S.min)?150:90)}}
 function feedX(pid){const f=S.t.feed;if(S.stage>=3||!(S.hun<50)||f.open!==null||(!S.solo&&atWork(pid)))return;S.hun=100;tire(pid,4);addPts(pid,3);S.happy=Math.min(S.sick?50:100,S.happy+4);f.nextAt=sched(TASKS[0],S.min);notify(other(pid),"nFeedX",{from:pid})}
 function feedXHTML(pid){if(S.stage>=3||S.hun==null||!(S.hun<50)||S.t.feed.open!==null)return"";const n=Math.round(S.hun),bl=!S.solo&&atWork(pid);
  return`<div class="card" style="margin-top:0;margin-bottom:10px;box-shadow:inset 0 0 0 2px ${n<25?"#ff3b30":"#ff9f0a"}"><div class="t">${esc(T("feedXT",{baby:S.cfg.baby}))}</div><div class="s">${esc(T("feedXS",{n}))}</div><div class="btns"><button class="pill" data-a="feedx" ${bl?"disabled":""}>${T("feedXB")}</button></div></div>`}
@@ -839,7 +839,7 @@ function act(pid,a,id){const p=S.p[pid];
  if(a==="course"&&S.sch&&!S.sch.course)vote(pid,id);
  if(a==="fetch"&&S.sch)fetchKid(pid);
  if(a==="calm"&&S.sch)calmKid(pid);if(a==="hang"&&S.sch)hangKid(pid);
- if(a==="lull"&&S.stage<3){if(!(S.settle>S.min)||S.settleL)return;S.settleL=1;S.settle=Math.min(S.settle,S.min+4);S.happy=Math.min(100,S.happy+5);bond(pid,2);addPts(pid,2);notify(other(pid),id==="story"?"nStory":"nLull",{from:pid});const stl=()=>S.settle>S.min&&S.stage<3;if(id==="story"){const b=playFile("page",.8,1);if(!b)SND.page();else taskSnd(b,stl,6500,3000)}else{const b=playFile("lull",.7,1);if(!b)SND.lullaby();else taskSnd(b,stl,15000,6000)}return}
+ if(a==="lull"&&S.stage<3){if(!(S.settle>S.min)||S.settleL)return;S.settleL=1;S.settle=Math.min(S.settle,S.min+4);S.settleRT=Date.now()+10000;S.happy=Math.min(100,S.happy+5);bond(pid,2);addPts(pid,2);notify(other(pid),id==="story"?"nStory":"nLull",{from:pid});const stl=()=>S.settle>S.min&&S.stage<3;if(id==="story"){const b=playFile("page",.8,1);if(!b)SND.page();else taskSnd(b,stl,6500,3000)}else{const b=playFile("lull",.7,1);if(!b)SND.lullaby();else taskSnd(b,stl,15000,6000)}return}
  if(a==="lull"&&!(p.lull>S.min-600)&&!(S.stage===3&&S.age>=9)){p.lull=S.min;if(S.stage===3)S.sch.kh=Math.min(100,S.sch.kh+3);else S.happy=Math.min(100,S.happy+3);bond(pid,2);notify(other(pid),S.stage===3?"nStory":"nLull",{from:pid});if(S.stage===3){if(!playFile("page",.8,1))SND.page()}else{const b=playFile("lull",.7,1);if(!b)SND.lullaby();else taskSnd(b,null,12000)}}
  if(a==="lamp"){S.lamp=!S.lamp;SND.click()}
  if(a==="warn"&&S.sch)warnKids(pid);
@@ -1112,7 +1112,7 @@ const SND={
  ring(){const c=actx();if(!c)return;const t=c.currentTime+.02,g=c.createGain();g.gain.value=.12;g.connect(c.destination);for(let k=0;k<2;k++){const st=t+k*1.6;tone(c,g,st,1,440,440,.5,"sine");tone(c,g,st,1,480,480,.5,"sine")}}};
 let zzAud=null;function zzStop(){if(zzAud){try{zzAud.pause()}catch(e){}zzAud=null;sndT.zz=0}}
 function playEl(k,vol){const a=SFILE[k];if(!a)return null;const c=actx();if(!c)return null;try{const b=a.cloneNode();b.volume=vol||.7;const src=c.createMediaElementSource(b);src.connect(radio(c));b.play().catch(()=>{});return b}catch(e){return null}}
-function soundTick(){taskSndTick();if(!snd||!S||!S.started||setupOpen||bd||vid.A||vid.B||(typeof cg!=="undefined"&&(cg.A||cg.B))){zzStop();return}const now=Date.now(),z=S.sch&&(S.sch.sleep||S.sch.care2);
+function soundTick(){taskSndTick();if(S&&S.settleL&&S.settle>S.min&&S.settleRT&&Date.now()>S.settleRT){S.settle=S.min;S.settleRT=0;try{render()}catch(e){}}if(!snd||!S||!S.started||setupOpen||bd||vid.A||vid.B||(typeof cg!=="undefined"&&(cg.A||cg.B))){zzStop();return}const now=Date.now(),z=S.sch&&(S.sch.sleep||S.sch.care2);
  if(z&&z.called&&z.called!==lastCall){lastCall=z.called;zzStop();SND.ring();sndT.cry=now+3600;return}
  const mode=camMode(),h=Math.floor(S.min/60)%24,late=h>=22||h<7,cry=S.stage<3?mood()==="cry":!!(z&&z.called);
  if(cry)zzStop();if(cry&&now>sndT.cry){sndT.cry=now+(SFILE.cry?4700:4300);if(!playFile("cry",.75))SND.cry(S.stage<3);return}
@@ -1120,7 +1120,7 @@ function soundTick(){taskSndTick();if(!snd||!S||!S.started||setupOpen||bd||vid.A
  const asleep=!cry&&((mode==="host"&&late&&!(host&&host.awake))||(mode==="away"&&late)||mode==="bed"||(mode==="baby"&&mood()==="sleep"));
  if(asleep){if(now>(sndT.zz||0)){const zk=mode==="baby"||S.stage<3?"sleepb":"sleep",zf=SFILE[zk]||SFILE.sleep,zn=SFILE[zk]?zk:"sleep";sndT.zz=now+(zf?Math.max(4000,(zf.duration||8)*1000-150):4200);zzAud=playEl(zn,.55);if(!zzAud)breath()}return}
  zzStop();
- if(mode==="baby"&&S.stage<3&&!cry&&["happy","fussy"].includes(mood())&&now>(sndT.coo||0)){if(sndT.coo)playFile("coo"+(1+Math.floor(Math.random()*5)),.45);sndT.coo=now+22000+Math.random()*20000}
+ if(mode==="baby"&&S.stage<3&&!cry&&!(S.settle>S.min)&&["happy","fussy"].includes(mood())&&now>(sndT.coo||0)){if(sndT.coo)playFile("coo"+(1+Math.floor(Math.random()*5)),.45);sndT.coo=now+22000+Math.random()*20000}
  if(gig&&now>sndT.gig){sndT.gig=now+11000+Math.random()*7000;if(late||!preB&&mode!=="away")SND.whisper();else if(!playFile("giggle",.7))SND.giggle()}}
 document.addEventListener("pointerdown",()=>{if(snd)actx()},true);
 function cake(n){return`<svg class="cake" viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="112" rx="70" ry="7" fill="#0005"/><rect x="22" y="58" width="116" height="52" rx="8" fill="#ffe1e8"/><path d="M22 72q15 12 29 0t29 0 29 0 29 0" fill="none" stroke="#fff" stroke-width="8"/><rect x="22" y="94" width="116" height="5" fill="#ff8fb1"/>
