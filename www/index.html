@@ -695,7 +695,7 @@ function evInfo(pid,e){let h="";const f=e.fr;if(f&&f.dur)h+=`<div class="s" styl
  if(!S.solo&&e.ask&&e.ask.length===1&&e.ask[0]===pid)h+=`<div class="s" style="margin-top:4px">${esc(T("decHome",{name:S.p[other(pid)].name}))}</div>`;return h}
 function frStep(){for(const f of S.friends)if(f.pend&&S.min>=f.pend){f.pend=0;both("nFrOk",{fam:famN(f)})}}
 function afterDecision(i,opt,fr){if(opt!==0||!S.sch)return;
- if(OUT_EV.includes(i)){if(!fr||S.sch.out)return;const to=Math.min(S.min+fr.dur,fr.back);if(to-S.min<20||camMode()!=="room")return;S.sch.out={fr,i,from:S.min,to};playFile("walk",.6,1);both("nOutGo",{fr:fr.n,back:fmt(to)});return}
+ if(OUT_EV.includes(i)){if(!fr||S.sch.out)return;const to=Math.min(S.min+fr.dur,fr.back);if(to-S.min<20||camMode()!=="room")return;S.sch.out={fr,i,from:S.min,to};taskSnd(playFile("walk",.6,1),null,4000);both("nOutGo",{fr:fr.n,back:fmt(to)});return}
  let w=fr&&fr.when!=null?fr.when:0;if(nightBusy(today()+w)||(w===0&&S.min%1440>=22*60)){const w2=pickWhen();if(w2==null)return;w=w2}
  const d=today()+w,from=kidFree(w===0?d*1440+(S.min%1440<20*60?20*60:S.min%1440+30):d*1440+20*60,(d+1)*1440);fr=fr||pickFr(i===HOST_EV);
  if(i===HOST_EV){S.sch.host={fr,from,to:mornEnd(d+1),awake:Math.random()<.5};both(w?"nHostGoF":"nHostGo",{fr:fr.n,when:T("wh"+w)});return}
@@ -724,7 +724,7 @@ function lunchHTML(pid){const s=S.sch;if(!s||!schoolDay()||!s.lunch)return"";con
 function careStep(){lunchStep();const s=S.sch,r=s.req;
  if(r&&S.min>=r.at+15){const f=frById(r.fid);s.req=null;if(f&&S.min<r.to-30){const p=Math.max(.15,Math.min(.95,.6+.15*(f.fav||0)));
   if(Math.random()<p){s.care2={fr:{n:f.kid,f:f.id},from:Math.max(r.from,S.min),to:r.to,kind:r.kind};both("nCareOk",{fam:famN(f),t:fmt(r.from)})}else both("nCareNo",{fam:famN(f)})}}
- const c=s.care2;if(c&&!c.gone&&S.min>=c.from&&S.min<c.to){c.gone=1;playFile("car",.6,1)}if(c&&S.min>=c.to){s.care2=null;const f=frById(c.fr.f);if(f)f.fav=(f.fav||0)-1;kidSay("kBack",{},180);
+ const c=s.care2;if(c&&!c.gone&&S.min>=c.from&&S.min<c.to){c.gone=1;taskSnd(playFile("car",.6,1),null,4500)}if(c&&S.min>=c.to){s.care2=null;const f=frById(c.fr.f);if(f)f.fav=(f.fav||0)-1;kidSay("kBack",{},180);
   if(c.kind==="night"){for(const q of PIDS){S.p[q].rest=Math.min(100,S.p[q].rest+20);bond(q,3)}S.happy=Math.min(100,(S.happy||0)+15);kidSay("kHappy",{},180);both("nDateBack",{fam:f?famN(f):""})}else both("nCareBack",{fam:f?famN(f):""})}
  const a=s.ask2;if(a&&S.min>=a.from){s.ask2=null;const f=frById(a.fid);if(f){f.fav=(f.fav||0)-.5;both("nFrAskMiss",{fam:famN(f)})}}
  const v=s.visit;if(v&&S.min>=v.to){s.visit=null;const f=frById(v.fr.f);if(f){f.fav=(f.fav||0)+1;both("nVisitThx",{fam:famN(f)})}s.kh=Math.min(100,s.kh+5)}
@@ -735,12 +735,12 @@ function careHTML(pid){const s=S.sch;if(!s)return"";let h="";const card=(col,t,s
  if(s.care2){const c=s.care2,f=frById(c.fr.f);h+=card("#5e5ce6",esc(T(c.kind==="night"?"careNightC":"careWorkC",{baby:S.cfg.baby,fam:f?famN(f):c.fr.n,a:fmt(c.from),b:fmt(c.to)})),esc(T(c.kind==="night"?"careNightS":"careWorkS",{fam:f?famN(f):""})))}
  if(s.visit){const v=s.visit;h+=card("#34c759",esc(T("visitC",{kid:v.fr.n,a:fmt(v.from),b:fmt(v.to)})),esc(T("visitS",{baby:S.cfg.baby,kid:v.fr.n})))}
  return h}
-function sleepStep(){careStep();const s=S.sch,z=s.sleep;if(z&&!z.gone&&S.min>=z.from&&S.min<z.to){z.gone=1;playFile("car",.6,1)}const hh2=Math.floor(S.min/60)%24;if(s.host&&s.host.awake&&S.min>=s.host.from&&hh2>=1&&hh2<7){s.host.awake=false;s.host.tired=true;both("nNoSleep",{fr:s.host.fr.n})}
+function sleepStep(){careStep();const s=S.sch,z=s.sleep;if(z&&!z.gone&&S.min>=z.from&&S.min<z.to){z.gone=1;taskSnd(playFile("car",.6,1),null,4500)}const hh2=Math.floor(S.min/60)%24;if(s.host&&s.host.awake&&S.min>=s.host.from&&hh2>=1&&hh2<7){s.host.awake=false;s.host.tired=true;both("nNoSleep",{fr:s.host.fr.n})}
  if(s.host&&S.min>=s.host.to){const f=frById(s.host.fr.f);if(f){f.n++;both("nHostThx",{fam:famN(f)})}if(s.host.tired){s.kh=Math.max(0,s.kh-10);for(const k of SUBJ)s.gr[k]=Math.max(0,s.gr[k]-3);kidSay("kSleepy",{},240);both("nTired")}s.host=null}if(!z)return;
  if(S.min>=z.to){s.sleep=null;kidSay("kBack",{},180);both("nBack");const f=z.fr&&frById(z.fr.f);if(f){f.n++;both("nFrThx",{fam:famN(f)})}return}
  if(z.call&&!z.called&&S.min>=z.call){z.called=S.min;z.tried={};both("nCall")}
  if(z.called&&S.min>=z.called+45){z.call=null;z.called=0;s.kh=Math.max(0,s.kh-10);for(const q of PIDS)bond(q,-4);both("nNoFetch")}}
-function fetchKid(pid){const s=S.sch,z=s.sleep;if(!z||!z.called)return;s.sleep=null;bond(pid,8);tire(pid,15);s.kh=Math.min(100,s.kh+5);kidSay("kHomeN",{from:pid},240);notify(other(pid),"nFetched",{from:pid});playFile("car",.6,1)}
+function fetchKid(pid){const s=S.sch,z=s.sleep;if(!z||!z.called)return;s.sleep=null;bond(pid,8);tire(pid,15);s.kh=Math.min(100,s.kh+5);kidSay("kHomeN",{from:pid},240);notify(other(pid),"nFetched",{from:pid});taskSnd(playFile("car",.6,1),null,4500)}
 function resolveEv(){const s=S.sch,e=s.ev,a=e.ans.A,b=e.ans.B;let key,opt=null,who=null,upset=null;s.talk=null;const ask=S.solo?PIDS.filter(p=>e.ans[p]!=null):(e.ask||PIDS);for(const p of ask)bond(p,e.ans[p]!=null?(a!=null&&a===b?10:4):-5);
  if(a!=null&&b!=null){if(a===b){key="evAgree";opt=a;applyEff(EVEFF[e.i][a],PIDS);s.kh+=5;both("nEvAgree")}else{key="evDis";s.kh-=5;const ka=EVEFF[e.i][a].kh||0,kb=EVEFF[e.i][b].kh||0;if(ka!==kb){upset=ka<kb?"A":"B";bond(upset,-8);bond(other(upset),3);kidSay("kUpset",{from:upset},300)}s.talk={i:e.i,fr:e.fr,a:{A:a,B:b},prop:null,by:null,until:S.min+480};both("nEvDis")}}
  else if(a!=null||b!=null){who=a!=null?"A":"B";opt=e.ans[who];key=S.solo?"evSolo":ask.length===1?"evHome":"evOne";applyEff(EVEFF[e.i][opt],[who])}
@@ -803,7 +803,7 @@ function startGame(pid,it){const t=ITEMS[it.id].type;
  if(t==="quiz"){const q=[0,1,2].map(()=>{const a=2+Math.floor(Math.random()*8),b=2+Math.floor(Math.random()*8),r=a+b,o=new Set([r]);while(o.size<3)o.add(r+Math.floor(Math.random()*7)-3||r+4);return{a,b,r,o:[...o].sort(()=>Math.random()-.5)}});game[pid]={k:it.k,t,q,i:0,wrong:false}}
  else if(t==="mc"){const bank=[...L[lang].qb[it.id]].sort(()=>Math.random()-.5).slice(0,3);game[pid]={k:it.k,t,q:bank.map(([q,r,a,b])=>({txt:q,r,o:[r,a,b].sort(()=>Math.random()-.5)})),i:0,wrong:false}}
  else if(t==="read")game[pid]={k:it.k,t,page:0};
- else{if(t==="drive"||t==="attend")playFile("car",.6,1);game[pid]={k:it.k,t,start:Date.now()};finishGame(pid);game[pid]={k:it.k,t,start:Date.now()}}}
+ else{if(t==="drive"||t==="attend")taskSnd(playFile("car",.6,1),null,4500);game[pid]={k:it.k,t,start:Date.now()};finishGame(pid);game[pid]={k:it.k,t,start:Date.now()}}}
 function finishGame(pid){const g=game[pid];game[pid]=null;const it=S.sch.items.find(i=>i.k===g.k);if(!it||it.done||it.missed||it.id==="show")return;
  it.done=true;it.by=pid;const s=S.sch,sk=ITEMS[it.id].sk;if(isLesson(it)&&s.course2){s.burn=(s.burn||0)+25;if(s.burn>=100)burnout();else if(s.burn>=50)kidSay("kTiredC",{},240)}if(ITEMS[it.id].type==="drive"&&it.id!=="pick"){const pk=mk("pick",it.at+90,"P"+it.k);pk.owner=pid;s.items.push(pk);s.items.sort((a,b)=>a.at-b.at)}if(it.id==="meet")meetResult(true);if(s.gr[sk]!=null)s.gr[sk]=Math.min(100,s.gr[sk]+((S.p[pid].bond??70)<30?5:10));bond(pid,8);const b4=s.act;if(sk==="act")s.act=Math.min(100,s.act+12);if(sk==="act"){if(b4<50&&s.act>=50)both("nMile50",{item:"c_"+s.course});if(b4<100&&s.act>=100)both("nMile100",{item:"c_"+s.course})}s.kh=Math.min(100,s.kh+8);
  addPts(pid,15);tire(pid,REST[ITEMS[it.id].type]);kidSay("kThanks",{from:pid});notify(other(pid),"nDid",{from:pid,item:ikey(it)})}
@@ -839,13 +839,13 @@ function act(pid,a,id){const p=S.p[pid];
  if(a==="course"&&S.sch&&!S.sch.course)vote(pid,id);
  if(a==="fetch"&&S.sch)fetchKid(pid);
  if(a==="calm"&&S.sch)calmKid(pid);if(a==="hang"&&S.sch)hangKid(pid);
- if(a==="lull"&&S.stage<3){if(!(S.settle>S.min)||S.settleL)return;S.settleL=1;S.settle=Math.min(S.settle,S.min+4);S.happy=Math.min(100,S.happy+5);bond(pid,2);addPts(pid,2);notify(other(pid),id==="story"?"nStory":"nLull",{from:pid});if(id==="story"){if(!playFile("page",.8,1))SND.page()}else if(!playFile("lull",.7,1))SND.lullaby();return}
- if(a==="lull"&&!(p.lull>S.min-600)&&!(S.stage===3&&S.age>=9)){p.lull=S.min;if(S.stage===3)S.sch.kh=Math.min(100,S.sch.kh+3);else S.happy=Math.min(100,S.happy+3);bond(pid,2);notify(other(pid),S.stage===3?"nStory":"nLull",{from:pid});if(S.stage===3){if(!playFile("page",.8,1))SND.page()}else if(!playFile("lull",.7,1))SND.lullaby()}
+ if(a==="lull"&&S.stage<3){if(!(S.settle>S.min)||S.settleL)return;S.settleL=1;S.settle=Math.min(S.settle,S.min+4);S.happy=Math.min(100,S.happy+5);bond(pid,2);addPts(pid,2);notify(other(pid),id==="story"?"nStory":"nLull",{from:pid});const stl=()=>S.settle>S.min&&S.stage<3;if(id==="story"){const b=playFile("page",.8,1);if(!b)SND.page();else taskSnd(b,stl,6500,3000)}else{const b=playFile("lull",.7,1);if(!b)SND.lullaby();else taskSnd(b,stl,15000,6000)}return}
+ if(a==="lull"&&!(p.lull>S.min-600)&&!(S.stage===3&&S.age>=9)){p.lull=S.min;if(S.stage===3)S.sch.kh=Math.min(100,S.sch.kh+3);else S.happy=Math.min(100,S.happy+3);bond(pid,2);notify(other(pid),S.stage===3?"nStory":"nLull",{from:pid});if(S.stage===3){if(!playFile("page",.8,1))SND.page()}else{const b=playFile("lull",.7,1);if(!b)SND.lullaby();else taskSnd(b,null,12000)}}
  if(a==="lamp"){S.lamp=!S.lamp;SND.click()}
  if(a==="warn"&&S.sch)warnKids(pid);
  if(a==="callc"&&S.sch)S.sch.offers=[...COURSES,...(S.sch.cust?["custom"]:[])];
  if(a==="cadd"&&S.sch&&!S.sch.course){const inp=document.querySelector(`.phone[data-p=${pid}] .cin`),v=(inp?inp.value:"").trim().slice(0,20);if(v.length>=2){S.sch.cust=v;applyCustom();if(!S.sch.offers.includes("custom"))S.sch.offers.push("custom");vote(pid,"custom")}}
- if(a==="show"&&S.sch){const it=S.sch.items.find(i=>i.k===id);if(it&&it.open&&!it.done&&!it.missed&&!it.att[pid]){it.att[pid]=true;tire(pid,10);notify(other(pid),"nShowGo",{from:pid,item:ikey(it)});game[pid]={k:it.k,t:"attend",start:Date.now(),show:1};playFile("car",.6,1)}}
+ if(a==="show"&&S.sch){const it=S.sch.items.find(i=>i.k===id);if(it&&it.open&&!it.done&&!it.missed&&!it.att[pid]){it.att[pid]=true;tire(pid,10);notify(other(pid),"nShowGo",{from:pid,item:ikey(it)});game[pid]={k:it.k,t:"attend",start:Date.now(),show:1};taskSnd(playFile("car",.6,1),null,4500)}}
  if(S.sch&&S.sch.talk){const t=S.sch.talk;
   if(a==="tprop"&&t.prop==null){t.prop=+id;t.by=pid;notify(other(pid),"nTalkProp",{from:pid})}
   if(a==="trej"&&t.by&&t.by!==pid){S.sch.talk=null;notify(other(pid),"nTalkNo",{from:pid})}
@@ -1096,7 +1096,10 @@ function voice(c,dst,t,d,f0,f1,vw,v){const F={a:[850,1350,2600],e:[520,2100,2800
  F.forEach((fq,k)=>{const bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=fq;bp.Q.value=k?9:5;const kg=c.createGain();kg.gain.value=[1,.55,.25][k];src.connect(bp);bp.connect(kg);kg.connect(g)});g.connect(dst);src.start(t);src.stop(t+d+.02);l.start(t);l.stop(t+d+.02)}
 /* real recordings: files in snd/ (giggle, cry, sleep, sleepb, page, car, bell, walk); synth is the fallback */
 const SFILE={};for(const k of["giggle","cry","sleep","sleepb","page","car","bell","walk","lull","dryer","dryeroff","coo1","coo2","coo3","coo4","coo5"]){const a=new Audio();a.preload="auto";SFILE[k]=a;a.onerror=()=>{if(SFILE[k]===a)delete SFILE[k]};a.src="snd/"+k+".mp3";try{a.load()}catch(e){}}
-function playFile(k,vol,raw){const a=SFILE[k];if(!a)return false;const c=actx();if(!c)return true;try{const b=a.cloneNode();b.volume=vol||.7;if(!raw){const src=c.createMediaElementSource(b);src.connect(radio(c))}b.play().catch(()=>{});return true}catch(e){return false}}
+const TSND=[];function fadeStop(b){if(!b||b.paused)return;let v=b.volume;const iv=setInterval(()=>{v-=.08;if(v<=0){clearInterval(iv);try{b.pause()}catch(e){}}else b.volume=v},40)}
+function taskSnd(b,keep,maxMs,minMs){if(!b||b===true)return;const t0=Date.now();TSND.push({b,keep,end:maxMs?t0+maxMs:0,min:t0+(minMs||0)})}
+function taskSndTick(){for(let i=TSND.length-1;i>=0;i--){const x=TSND[i];if(x.b.paused||x.b.ended){TSND.splice(i,1);continue}if((x.end&&Date.now()>x.end)||(x.keep&&!x.keep()&&Date.now()>x.min)){fadeStop(x.b);TSND.splice(i,1)}}}
+function playFile(k,vol,raw){const a=SFILE[k];if(!a)return false;const c=actx();if(!c)return true;try{const b=a.cloneNode();b.volume=vol||.7;if(!raw){const src=c.createMediaElementSource(b);src.connect(radio(c))}b.play().catch(()=>{});return b}catch(e){return false}}
 function breath(){const c=actx();if(!c)return;const r=radio(c),t=c.currentTime+.02;noise(c,r,t,1.3,.018,500);noise(c,r,t+1.7,1.6,.012,380)}
 const SND={
  cry(baby){const c=actx();if(!c)return;const r=radio(c),t=c.currentTime+.02,f=baby?440:330;noise(c,r,t,.2,.04,1000);
@@ -1109,7 +1112,7 @@ const SND={
  ring(){const c=actx();if(!c)return;const t=c.currentTime+.02,g=c.createGain();g.gain.value=.12;g.connect(c.destination);for(let k=0;k<2;k++){const st=t+k*1.6;tone(c,g,st,1,440,440,.5,"sine");tone(c,g,st,1,480,480,.5,"sine")}}};
 let zzAud=null;function zzStop(){if(zzAud){try{zzAud.pause()}catch(e){}zzAud=null;sndT.zz=0}}
 function playEl(k,vol){const a=SFILE[k];if(!a)return null;const c=actx();if(!c)return null;try{const b=a.cloneNode();b.volume=vol||.7;const src=c.createMediaElementSource(b);src.connect(radio(c));b.play().catch(()=>{});return b}catch(e){return null}}
-function soundTick(){if(!snd||!S||!S.started||setupOpen||bd||vid.A||vid.B||(typeof cg!=="undefined"&&(cg.A||cg.B))){zzStop();return}const now=Date.now(),z=S.sch&&(S.sch.sleep||S.sch.care2);
+function soundTick(){taskSndTick();if(!snd||!S||!S.started||setupOpen||bd||vid.A||vid.B||(typeof cg!=="undefined"&&(cg.A||cg.B))){zzStop();return}const now=Date.now(),z=S.sch&&(S.sch.sleep||S.sch.care2);
  if(z&&z.called&&z.called!==lastCall){lastCall=z.called;zzStop();SND.ring();sndT.cry=now+3600;return}
  const mode=camMode(),h=Math.floor(S.min/60)%24,late=h>=22||h<7,cry=S.stage<3?mood()==="cry":!!(z&&z.called);
  if(cry)zzStop();if(cry&&now>sndT.cry){sndT.cry=now+(SFILE.cry?4700:4300);if(!playFile("cry",.75))SND.cry(S.stage<3);return}
