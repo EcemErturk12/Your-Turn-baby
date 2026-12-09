@@ -1,0 +1,288 @@
+/* ==========================================================================
+   Main.uss  -  Ana ekranın görünümü (UI Toolkit stil dosyası)
+   --------------------------------------------------------------------------
+   USS, web'deki CSS'in Unity'deki karşılığı. Kurallar neredeyse aynı:
+   .sinif { ozellik: deger; }
+   Renkler, yuvarlak köşeler ve ölçüler web oyunundaki (www/index.html içindeki
+   <style>) değerlerden birebir alındı.
+
+   Farklar:
+   - "gap" ve "grid" yok, onların yerine margin ve flex-wrap kullanıyoruz.
+   - Font, resource("UI/Fonts/...") ile Resources klasöründen yükleniyor.
+   - Resimler background-image ile veriliyor.
+   ========================================================================== */
+
+/* ---------- Genel ---------- */
+.root {
+    flex-grow: 1;
+    flex-direction: row;
+    justify-content: center;
+    background-color: rgb(236, 231, 225);           /* web: --bg #ece7e1 */
+    -unity-font-definition: resource("UI/Fonts/Inter-Regular");
+    color: rgb(28, 28, 30);                         /* #1c1c1e */
+    font-size: 15px;
+}
+
+.screen {
+    flex-grow: 1;
+    max-width: 460px;
+    background-color: rgb(242, 242, 247);           /* #f2f2f7 */
+    overflow: hidden;
+}
+
+.semibold { -unity-font-definition: resource("UI/Fonts/Inter-SemiBold"); }
+.bold     { -unity-font-definition: resource("UI/Fonts/Inter-Bold"); }
+.xbold    { -unity-font-definition: resource("UI/Fonts/Inter-ExtraBold"); }
+.muted    { color: rgb(142, 142, 147); }            /* #8e8e93 */
+.hidden   { display: none; }
+.wrap     { white-space: normal; }
+
+/* Unity'nin varsayılan Label/Button boşluklarını sıfırla */
+Label { margin: 0; padding: 0; }
+Button {
+    margin: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    padding: 0;
+}
+
+/* ---------- Üst durum çubuğu (saat, partner değiştir) ---------- */
+.sbar {
+    height: 54px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 20px 0 28px;
+}
+.sbar-time { font-size: 16px; -unity-font-definition: resource("UI/Fonts/Inter-SemiBold"); width: 70px; }
+.sbar-right { width: 70px; }
+.switch-btn {
+    background-color: rgb(28, 28, 30);
+    color: rgb(255, 255, 255);
+    border-radius: 999px;
+    height: 36px;
+    padding: 0 16px;
+    font-size: 14px;
+    -unity-font-definition: resource("UI/Fonts/Inter-Bold");
+}
+
+/* ---------- Kaydırılan içerik ---------- */
+.app { flex-grow: 1; }
+.app > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container {
+    padding: 2px 16px 24px 16px;
+}
+
+/* Başlık bölümü: "Sen · Gün 1", "Minik uyanık", ruh hali çipi */
+.hello { flex-direction: row; justify-content: space-between; align-items: flex-end; margin: 4px 0 10px 0; }
+.hello-sub { font-size: 13px; color: rgb(142, 142, 147); -unity-font-definition: resource("UI/Fonts/Inter-SemiBold"); }
+.hello-title { font-size: 26px; -unity-font-definition: resource("UI/Fonts/Inter-ExtraBold"); margin-top: 2px; }
+.chip {
+    background-color: rgb(255, 255, 255);
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 13px;
+    -unity-font-definition: resource("UI/Fonts/Inter-Bold");
+}
+
+/* Bebek kamerası */
+.cam {
+    height: 230px;
+    border-radius: 16px;
+    overflow: hidden;
+    -unity-background-scale-mode: scale-and-crop;
+}
+.cam-badge {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    background-color: rgba(255, 255, 255, 0.92);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 13px;
+    -unity-font-definition: resource("UI/Fonts/Inter-Bold");
+}
+.bubble {
+    position: absolute;
+    right: 40px;
+    top: 50px;
+    background-color: rgb(255, 255, 255);
+    border-radius: 14px;
+    padding: 8px 12px;
+    font-size: 17px;
+    -unity-font-definition: resource("UI/Fonts/Inter-Bold");
+}
+
+/* İstatistik kutuları (2 sütun) */
+.stats { flex-direction: row; flex-wrap: wrap; justify-content: space-between; margin: 10px 0; }
+.st {
+    width: 49%;
+    background-color: rgb(255, 255, 255);
+    border-radius: 12px;
+    padding: 9px 11px;
+    margin-bottom: 8px;
+}
+.st.full { width: 100%; }
+.st.action { border-width: 2px; border-color: rgb(63, 111, 138); }
+.st-row { flex-direction: row; justify-content: space-between; }
+.st-label { font-size: 12px; color: rgb(108, 108, 112); -unity-font-definition: resource("UI/Fonts/Inter-SemiBold"); }
+.st-value { font-size: 17px; -unity-font-definition: resource("UI/Fonts/Inter-ExtraBold"); }
+.bar { height: 6px; border-radius: 3px; background-color: rgb(229, 229, 234); margin-top: 6px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 3px; }
+.st-btn { margin-top: 8px; align-self: flex-start; }
+
+/* Kartlar */
+.card {
+    background-color: rgb(255, 255, 255);
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 10px;
+}
+.card-title { -unity-font-definition: resource("UI/Fonts/Inter-Bold"); font-size: 16px; margin-bottom: 4px; white-space: normal; }
+.card-text { font-size: 13px; color: rgb(108, 108, 112); white-space: normal; margin-bottom: 4px; }
+.card-label { font-size: 13px; -unity-font-definition: resource("UI/Fonts/Inter-SemiBold"); color: rgb(108, 108, 112); margin: 6px 0 4px 0; }
+.alert { background-color: rgb(255, 244, 229); }
+.btn-row { flex-direction: row; flex-wrap: wrap; margin-top: 6px; }
+.btn-row > .pill { margin-right: 6px; margin-bottom: 6px; }
+
+/* Yuvarlak seçim butonları (iş saati) */
+.circles { flex-direction: row; justify-content: space-between; }
+.circle {
+    width: 18%;
+    height: 54px;
+    border-radius: 27px;
+    background-color: rgb(233, 233, 238);
+    font-size: 15px;
+    -unity-font-definition: resource("UI/Fonts/Inter-Bold");
+}
+.circle.big { font-size: 20px; }
+.circle.selected { background-color: rgb(63, 111, 138); color: rgb(255, 255, 255); }
+
+/* Hap şeklinde butonlar */
+.pill {
+    background-color: rgb(63, 111, 138);           /* web: --pc #3f6f8a */
+    color: rgb(255, 255, 255);
+    border-radius: 999px;
+    min-height: 34px;
+    padding: 0 14px;
+    font-size: 14px;
+    -unity-font-definition: resource("UI/Fonts/Inter-Bold");
+}
+.pill.alt { background-color: rgb(233, 233, 238); color: rgb(28, 28, 30); }
+.pill.wide { min-height: 46px; font-size: 16px; margin-top: 8px; }
+.pill:disabled { opacity: 0.45; }
+.circle:disabled { opacity: 0.45; }
+
+/* Bölüm başlığı ("Görevler", "Son olaylar") */
+.sect { font-size: 13px; color: rgb(108, 108, 112); -unity-font-definition: resource("UI/Fonts/Inter-SemiBold"); margin: 14px 4px 6px 4px; }
+
+/* Liste (görevler, olaylar) */
+.list { background-color: rgb(255, 255, 255); border-radius: 12px; overflow: hidden; }
+.it {
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 12px;
+    border-bottom-width: 0.5px;
+    border-color: rgb(229, 229, 234);
+}
+.it.off { opacity: 0.5; }
+.sq { width: 36px; height: 36px; border-radius: 9px; margin-right: 12px; align-items: center; justify-content: center; }
+.sq-icon { width: 24px; height: 24px; }
+.it-body { flex-grow: 1; flex-shrink: 1; }
+.it-title { font-size: 15px; -unity-font-definition: resource("UI/Fonts/Inter-SemiBold"); }
+.it-sub { font-size: 12.5px; color: rgb(142, 142, 147); white-space: normal; }
+.it-sub.warn { color: rgb(209, 68, 12); -unity-font-definition: resource("UI/Fonts/Inter-SemiBold"); }
+.ev-time { width: 52px; color: rgb(142, 142, 147); font-size: 14px; }
+.ev-text { flex-shrink: 1; white-space: normal; font-size: 14px; }
+.dot { width: 7px; height: 7px; border-radius: 4px; background-color: rgb(255, 59, 48); margin-left: 6px; }
+
+/* ---------- Alt sekme çubuğu ---------- */
+.tabs {
+    height: 82px;
+    flex-direction: row;
+    justify-content: space-around;
+    padding-top: 8px;
+    background-color: rgb(249, 249, 251);
+    border-top-width: 0.5px;
+    border-color: rgba(0, 0, 0, 0.13);
+}
+.tab { align-items: center; min-width: 80px; }
+.tab-icon { width: 26px; height: 26px; -unity-background-image-tint-color: rgb(142, 142, 147); }
+.tab-label { font-size: 11px; -unity-font-definition: resource("UI/Fonts/Inter-SemiBold"); color: rgb(142, 142, 147); margin-top: 2px; }
+.tab.current .tab-icon { -unity-background-image-tint-color: rgb(63, 111, 138); }
+.tab.current .tab-label { color: rgb(63, 111, 138); }
+
+/* ---------- Diğer sekmeler (mesajlar, yakında) ---------- */
+.sheet { flex-grow: 1; padding: 14px 16px 16px 16px; }
+.sheet-title { font-size: 22px; -unity-font-definition: resource("UI/Fonts/Inter-ExtraBold"); margin: 4px 0 10px 0; }
+.chat { flex-grow: 1; }
+.msg {
+    max-width: 78%;
+    padding: 8px 12px;
+    border-radius: 18px;
+    margin-bottom: 6px;
+    background-color: rgb(255, 255, 255);
+    white-space: normal;
+    align-self: flex-start;
+}
+.msg.mine { align-self: flex-end; background-color: rgb(63, 111, 138); color: rgb(255, 255, 255); }
+.msg-time { font-size: 10px; opacity: 0.7; -unity-text-align: middle-right; margin-top: 2px; }
+.quick { flex-direction: row; flex-wrap: wrap; margin: 6px 0; }
+.quick > .pill { margin-right: 6px; margin-bottom: 6px; font-size: 13px; }
+.typ { flex-direction: row; align-items: center; }
+.typ-input { flex-grow: 1; margin: 0 8px 0 0; }
+.typ-input > .unity-text-field__input,
+.typ-input > #unity-text-input {
+    background-color: rgb(255, 255, 255);
+    border-radius: 18px;
+    border-width: 1px;
+    border-color: rgb(209, 209, 214);
+    padding: 8px 12px;
+    min-height: 38px;
+    color: rgb(28, 28, 30);
+}
+.soon { flex-grow: 1; align-items: center; justify-content: center; }
+.soon-text { font-size: 15px; color: rgb(142, 142, 147); -unity-text-align: middle-center; white-space: normal; }
+
+/* ---------- Üstten düşen bildirim ---------- */
+.banner {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 52px;
+    flex-direction: row;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: 22px;
+    background-color: rgba(246, 246, 248, 0.97);
+    border-width: 0.5px;
+    border-color: rgba(0, 0, 0, 0.08);
+}
+.banner-ic { width: 38px; height: 38px; border-radius: 9px; margin-right: 10px; -unity-background-scale-mode: scale-and-crop; }
+.banner-body { flex-grow: 1; flex-shrink: 1; }
+.banner-head { flex-direction: row; justify-content: space-between; }
+.banner-app { font-size: 14px; -unity-font-definition: resource("UI/Fonts/Inter-Bold"); }
+.banner-time { font-size: 12px; color: rgb(142, 142, 147); }
+.banner-text { font-size: 14px; white-space: normal; margin-top: 1px; }
+
+/* ---------- "Sıra sende!" açılır penceresi ---------- */
+.pop {
+    position: absolute;
+    left: 0; right: 0; top: 54px; bottom: 82px;
+    background-color: rgba(0, 0, 0, 0.44);
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+.pcard {
+    width: 100%;
+    background-color: rgb(255, 255, 255);
+    border-radius: 24px;
+    padding: 22px 18px 18px 18px;
+    align-items: center;
+}
+.pcard-sq { width: 64px; height: 64px; border-radius: 16px; margin-bottom: 10px; align-items: center; justify-content: center; }
+.pcard-icon { width: 40px; height: 40px; }
+.pcard-kicker { font-size: 13px; letter-spacing: 1px; color: rgb(63, 111, 138); -unity-font-definition: resource("UI/Fonts/Inter-Bold"); }
+.pcard-title { font-size: 24px; -unity-font-definition: resource("UI/Fonts/Inter-ExtraBold"); margin: 4px 0 6px 0; }
+.pcard-text { font-size: 15px; margin-bottom: 14px; -unity-text-align: middle-center; white-space: normal; }
+.pcard > .pill { width: 100%; min-height: 52px; font-size: 17px; margin-top: 8px; }

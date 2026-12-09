@@ -1,0 +1,999 @@
+// ============================================================================
+// PhoneUI.cs  -  Web oyunundaki telefon ekranının Unity karşılığı
+// ----------------------------------------------------------------------------
+// Web oyunundaki karşılıkları (www/index.html):
+//   appHTML(pid)   -> BuildCare() + RefreshCare()   bakım sekmesi
+//   taskRow        -> TaskRow sınıfı ve RefreshTask()
+//   popHTML        -> RefreshPopup()                "Sıra sende!" penceresi
+//   banner         -> ShowBanner()                  üstten düşen bildirim
+//   tabsHTML       -> BuildTabs()                   alt sekme çubuğu
+//   msgHTML        -> BuildMessages()               mesajlar sekmesi
+//   render()       -> Update() içinde Refresh()
+//
+// UI TOOLKIT NASIL ÇALIŞIR?
+//   Web'de HTML elemanları (div, span, button) vardı, burada VisualElement,
+//   Label ve Button var. Hepsi bir ağaç oluşturur, tıpkı HTML gibi.
+//   Görünümü Main.uss dosyası belirler (CSS gibi). Bir elemana sınıf vermek
+//   için AddToClassList("card") yazarız, web'deki class="card" ile aynı şey.
+//
+// ÖNEMLİ FARK:
+//   Web oyunu her saniye bütün HTML'i baştan yazıyordu. Burada ekranı BİR KEZ
+//   kuruyoruz (Build...), sonra her karede sadece yazıları ve görünürlüğü
+//   güncelliyoruz (Refresh...). Bu çok daha hızlı ve kaydırma konumu kaybolmuyor.
+//
+// KULLANIM: "Oyun" objesine GameClock ile birlikte ekle. DebugPanel varsa
+// bu script onu otomatik kapatır.
+// ============================================================================
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UIElements;
+using YourTurnBaby.Core;
+
+namespace YourTurnBaby.UI
+{
+    public class PhoneUI : MonoBehaviour
+    {
+        [Tooltip("Boş bırakabilirsin, kod kendisi oluşturur.")]
+        [SerializeField] PanelSettings panelSettings;
+
+        // Hangi ebeveynin telefonuna bakıyoruz ve hangi sekme açık
+        ParentId current = ParentId.A;
+        string tab = "care";
+
+        GameRules R => GameClock.Instance.Rules;
+        GameState S => R.S;
+
+        GameRules subscribedTo;   // bildirimleri dinlediğimiz kurallar nesnesi
+        UIDocument doc;
+        VisualElement root, screen, content;
+
+        // ---------------------------------------------------------------
+        // Unity yaşam döngüsü
+        // ---------------------------------------------------------------
+        void Start()
+        {
+            if (GameClock.Instance == null)
+            {
+                Debug.LogError("PhoneUI: Sahnede GameClock yok. Önce GameClock bileşenini ekle.");
+                enabled = false;
+                return;
+            }
+
+            var debug = GetComponent<DebugPanel>();
+            if (debug != null) debug.enabled = false; // eski test ekranını kapat
+
+            if (panelSettings == null)
+            {
+                // Ekran ölçekleme: telefon boyunu 900 birim kabul et, her ekranda aynı oranda görünsün
+                panelSettings = ScriptableObject.CreateInstance<PanelSettings>();
+                panelSettings.scaleMode = PanelScaleMode.ScaleWithScreenSize;
+                panelSettings.referenceResolution = new Vector2Int(430, 900);
+                panelSettings.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;
+                panelSettings.match = 1f; // yüksekliğe göre ölçekle
+            }
+
+            doc = gameObject.AddComponent<UIDocument>();
+            doc.panelSettings = panelSettings;
+
+            var top = doc.rootVisualElement;
+            top.style.flexGrow = 1;
+            var sheet = Resources.Load<StyleSheet>("UI/Main");
+            if (sheet == null) Debug.LogError("PhoneUI: Resources/UI/Main.uss bulunamadı.");
+            else top.styleSheets.Add(sheet);
+
+            root = E("root");
+            root.style.position = Position.Absolute;
+            root.style.left = 0; root.style.right = 0; root.style.top = 0; root.style.bottom = 0;
+            top.Add(root);
+
+            screen = E("screen");
+            root.Add(screen);
+
+            BuildStatusBar();
+            content = E();
+            content.style.flexGrow = 1;
+            screen.Add(content);
+            BuildCare();
+            BuildMessages();
+            BuildSoon();
+            BuildTabs();
+            BuildBanner();
+            BuildPopup();
+            ShowTab("care");
+        }
+
+        float refreshTimer;
+
+        void Update()
+        {
+            if (root == null) return;
+
+            // GameClock "Yeni oyun" yaparsa kurallar nesnesi değişir, tekrar dinle
+            if (subscribedTo != R)
+            {
+                if (subscribedTo != null) subscribedTo.Notified -= OnNotified;
+                subscribedTo = R;
+                subscribedTo.Notified += OnNotified;
+                if (S.solo) current = ParentId.A;
+            }
+
+            ApplySafeArea();
+
+            refreshTimer -= Time.deltaTime;
+            if (refreshTimer > 0) return;
+            refreshTimer = 0.2f; // saniyede 5 kez güncellemek yeterli
+
+            RefreshStatusBar();
+            if (tab == "care") RefreshCare();
+            if (tab == "msg") RefreshMessages();
+            RefreshTabs();
+            RefreshBanner();
+            RefreshPopup();
+        }
+
+        void OnDestroy()
+        {
+            if (subscribedTo != null) subscribedTo.Notified -= OnNotified;
+        }
+
+        // iPhone çentiği ve Android kamera deliği için üst/alt boşluk
+        void ApplySafeArea()
+        {
+            float h = root.layout.height;
+            if (float.IsNaN(h) || h <= 0 || Screen.height <= 0) return;
+            float k = h / Screen.height;
+            Rect sa = Screen.safeArea;
+            screen.style.paddingTop = (Screen.height - sa.yMax) * k;
+            screen.style.paddingBottom = sa.yMin * k;
+        }
+
+        // ---------------------------------------------------------------
+        // Küçük yardımcılar: eleman oluşturmayı kısaltır
+        // ---------------------------------------------------------------
+        static VisualElement E(params string[] classes)
+        {
+            var e = new VisualElement();
+            foreach (var c in classes) e.AddToClassList(c);
+            return e;
+        }
+
+        static Label L(string text, params string[] classes)
+        {
+            var l = new Label(text);
+            foreach (var c in classes) l.AddToClassList(c);
+            return l;
+        }
+
+        static Button B(string text, Action onClick, params string[] classes)
+        {
+            var b = new Button(onClick) { text = text };
+            foreach (var c in classes) b.AddToClassList(c);
+            return b;
+        }
+
+        static Color Hex(string hex)
+        {
+            ColorUtility.TryParseHtmlString(hex, out var c);
+            return c;
+        }
+
+        static Texture2D Img(string name) => Resources.Load<Texture2D>("UI/Images/" + name);
+
+        static void Show(VisualElement e, bool visible) => e.EnableInClassList("hidden", !visible);
+
+        string Baby => S.babyName;
+        string NameOf(ParentId p) => S.Parent(p).name;
+        static string HH(float hour) => ((int)hour % 24).ToString("00") + ":00";
+
+        // ---------------------------------------------------------------
+        // Durum çubuğu: saat ve "partnere geç" butonu
+        // ---------------------------------------------------------------
+        Label sbarTime;
+        Button switchBtn;
+
+        void BuildStatusBar()
+        {
+            var bar = E("sbar");
+            sbarTime = L("", "sbar-time");
+            switchBtn = B("", () =>
+            {
+                current = R.Other(current);
+                popDismissedFor.Clear();
+                ShowTab("care");
+            }, "switch-btn");
+            bar.Add(sbarTime);
+            bar.Add(switchBtn);
+            bar.Add(E("sbar-right"));
+            screen.Add(bar);
+        }
+
+        void RefreshStatusBar()
+        {
+            sbarTime.text = TimeUtil.Format(S.minute);
+            Show(switchBtn, !S.solo);
+            switchBtn.text = "↔ " + NameOf(R.Other(current));
+        }
+
+        // ---------------------------------------------------------------
+        // BAKIM SEKMESİ
+        // ---------------------------------------------------------------
+        ScrollView careView;
+        Label helloSub, helloRoom, helloTitle, moodChip, bubble;
+        VisualElement cam;
+        Tile tHappy, tRest, tHunger, tSleep, tHyg, tPts, tBday, tBond;
+        VisualElement sickCard, settleCard, giftCard, meCard, workPick, workInfo;
+        Label sickText, settleText, giftTitle, giftText, giftPartner, meTitle, meText, meReason, workInfoTitle, workInfoText;
+        Button docBtn, lullBtn, storyBtn, meBtn, hireBtn;
+        VisualElement giftButtons, startCircles, hourCircles;
+        readonly List<TaskRow> taskRows = new List<TaskRow>();
+        VisualElement eventsList;
+        string eventsSig = "";
+        string giftSig = "";
+
+        // Bir istatistik kutusu (Mutluluk, Tokluk...)
+        class Tile
+        {
+            public VisualElement root, fill;
+            public Label value;
+            public Button button;
+        }
+
+        Tile MakeTile(VisualElement parent, string label, bool bar = true, bool full = false, string action = null)
+        {
+            var t = new Tile { root = E("st") };
+            if (full) t.root.AddToClassList("full");
+            var row = E("st-row");
+            row.Add(L(label, "st-label"));
+            t.value = L("", "st-label");
+            row.Add(t.value);
+            t.root.Add(row);
+            if (bar)
+            {
+                var b = E("bar");
+                t.fill = E("bar-fill");
+                b.Add(t.fill);
+                t.root.Add(b);
+            }
+            if (action != null)
+            {
+                t.button = B(Loc.Get("sa_" + action), () => StatAction(action), "pill", "st-btn");
+                t.root.Add(t.button);
+            }
+            parent.Add(t.root);
+            return t;
+        }
+
+        static void SetBar(Tile t, float value, string color)
+        {
+            t.fill.style.width = Length.Percent(Mathf.Clamp(value, 0, 100));
+            t.fill.style.backgroundColor = Hex(color);
+        }
+
+        // Her görev satırı
+        class TaskRow
+        {
+            public string id;
+            public VisualElement root, dot;
+            public Label title, sub, sub2, sub3;
+            public Button button;
+        }
+
+        void BuildCare()
+        {
+            careView = new ScrollView(ScrollViewMode.Vertical);
+            careView.AddToClassList("app");
+            careView.verticalScrollerVisibility = ScrollerVisibility.Hidden;
+            careView.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+            content.Add(careView);
+
+            // Başlık
+            var hello = E("hello");
+            var left = E();
+            helloSub = L("", "hello-sub");
+            helloRoom = L("", "hello-sub");
+            helloTitle = L("", "hello-title");
+            left.Add(helloSub); left.Add(helloRoom); left.Add(helloTitle);
+            moodChip = L("", "chip");
+            hello.Add(left); hello.Add(moodChip);
+            careView.Add(hello);
+
+            // Bebek kamerası
+            cam = E("cam");
+            cam.Add(L(Loc.Get("eyeHome"), "cam-badge"));
+            bubble = L("", "bubble");
+            cam.Add(bubble);
+            careView.Add(cam);
+
+            // İstatistikler
+            var stats = E("stats");
+            tHappy = MakeTile(stats, Loc.Get("happyL"));
+            tRest = MakeTile(stats, Loc.Get("restL"));
+            tHunger = MakeTile(stats, Loc.Get("hunL"), action: "feed");
+            tSleep = MakeTile(stats, Loc.Get("slpL"), action: "sleep");
+            tHyg = MakeTile(stats, Loc.Get("hygL"), action: "bath");
+            tPts = MakeTile(stats, Loc.Get("pts"), bar: false);
+            tPts.value.RemoveFromClassList("st-label");
+            tPts.value.AddToClassList("st-value");
+            // puan kutusunda değer başlığın altında dursun
+            tPts.root.Q(className: "st-row").style.flexDirection = FlexDirection.Column;
+            tBday = MakeTile(stats, Loc.Get("growL"));
+            tBond = MakeTile(stats, "", full: true);
+            careView.Add(stats);
+
+            // Hasta kartı
+            sickCard = E("card", "alert");
+            sickText = L("", "card-text");
+            docBtn = B("", () => R.TakeToDoctor(current), "pill", "st-btn");
+            sickCard.Add(sickText); sickCard.Add(docBtn);
+            careView.Add(sickCard);
+
+            // Uykuya dalma kartı (ninni / masal)
+            settleCard = E("card");
+            settleCard.Add(L("", "card-title"));
+            settleText = L("", "card-text");
+            settleCard.Add(settleText);
+            var lr = E("btn-row");
+            lullBtn = B(Loc.Get("lull"), () => R.Lullaby(current, false), "pill");
+            storyBtn = B(Loc.Get("storyB"), () => R.Lullaby(current, true), "pill", "alt");
+            lr.Add(lullBtn); lr.Add(storyBtn);
+            settleCard.Add(lr);
+            careView.Add(settleCard);
+
+            // Doğum günü hediyesi kartı
+            giftCard = E("card");
+            giftCard.style.borderLeftWidth = giftCard.style.borderRightWidth =
+                giftCard.style.borderTopWidth = giftCard.style.borderBottomWidth = 2;
+            giftCard.style.borderLeftColor = giftCard.style.borderRightColor =
+                giftCard.style.borderTopColor = giftCard.style.borderBottomColor = Hex("#ff9f0a");
+            giftTitle = L("", "card-title");
+            giftText = L("", "card-text");
+            giftButtons = E("btn-row");
+            giftPartner = L("", "card-text");
+            giftCard.Add(giftTitle); giftCard.Add(giftText); giftCard.Add(giftButtons); giftCard.Add(giftPartner);
+            careView.Add(giftCard);
+
+            // Kendine zaman kartı
+            meCard = E("card");
+            meTitle = L(Loc.Get("meT"), "card-title");
+            meText = L("", "card-text");
+            meBtn = B(Loc.Get("meB"), () => R.MeTimeStart(current), "pill", "alt", "wide");
+            meReason = L("", "card-text");
+            meCard.Add(meTitle); meCard.Add(meText); meCard.Add(meBtn); meCard.Add(meReason);
+            careView.Add(meCard);
+
+            // İş saati seçimi
+            workPick = E("card");
+            workPick.Add(L(Loc.Get("workT"), "card-title"));
+            workPick.Add(L(Loc.Get("workS"), "card-text"));
+            workPick.Add(L(Loc.Get("wsL"), "card-label"));
+            startCircles = E("circles");
+            foreach (int h in new[] { 7, 8, 9, 10, 12 })
+            {
+                int hour = h; // döngü değişkenini kopyala, yoksa tüm butonlar son değeri kullanır
+                var c = B(HH(hour), () => R.SetWorkStart(current, hour), "circle");
+                c.userData = hour;
+                startCircles.Add(c);
+            }
+            workPick.Add(startCircles);
+            workPick.Add(L(Loc.Get("whL"), "card-label"));
+            hourCircles = E("circles");
+            foreach (int h in new[] { 0, 4, 6, 8, 10 })
+            {
+                int hours = h;
+                hourCircles.Add(B(hours.ToString(), () => R.SetWorkHours(current, hours), "circle", "big"));
+            }
+            workPick.Add(hourCircles);
+            careView.Add(workPick);
+
+            // Bugünkü iş bilgisi
+            workInfo = E("card");
+            workInfoTitle = L("", "card-title");
+            workInfoText = L("", "card-text");
+            hireBtn = B(Loc.Get("hireB"), () => R.HireSitter(current), "pill", "st-btn");
+            workInfo.Add(workInfoTitle); workInfo.Add(workInfoText); workInfo.Add(hireBtn);
+            careView.Add(workInfo);
+
+            // Görevler
+            careView.Add(L(Loc.Get("tasks"), "sect"));
+            var list = E("list");
+            foreach (var k in GameConstants.Tasks)
+            {
+                var row = new TaskRow { id = k.id, root = E("it") };
+                var sq = E("sq");
+                sq.style.backgroundColor = Hex(k.color);
+                var icon = E("sq-icon");
+                icon.style.backgroundImage = new StyleBackground(Img("task_" + k.id));
+                sq.Add(icon);
+                row.root.Add(sq);
+
+                var body = E("it-body");
+                var titleRow = E();
+                titleRow.style.flexDirection = FlexDirection.Row;
+                titleRow.style.alignItems = Align.Center;
+                row.title = L(Loc.Get("t_" + k.id), "it-title");
+                row.dot = E("dot");
+                titleRow.Add(row.title); titleRow.Add(row.dot);
+                body.Add(titleRow);
+                row.sub = L("", "it-sub");
+                row.sub2 = L("", "it-sub", "warn");
+                row.sub3 = L("", "it-sub", "warn");
+                body.Add(row.sub); body.Add(row.sub2); body.Add(row.sub3);
+                row.root.Add(body);
+
+                string id = k.id;
+                row.button = B("", () => TaskButton(id), "pill");
+                row.root.Add(row.button);
+
+                list.Add(row.root);
+                taskRows.Add(row);
+            }
+            careView.Add(list);
+
+            // Son olaylar
+            careView.Add(L(Loc.Get("recent"), "sect"));
+            eventsList = E("list");
+            careView.Add(eventsList);
+        }
+
+        void RefreshCare()
+        {
+            var p = S.Parent(current);
+            string mood = R.Mood();
+
+            // Başlık
+            helloSub.text = NameOf(current) + " · " + Loc.T("dayN", ("n", R.Today + 1));
+            helloRoom.text = Loc.T("roomBaby", ("t", R.Night ? 21 : 22));
+            helloTitle.text = Loc.T("tt_" + mood, ("baby", Baby));
+            moodChip.text = Loc.Get("ch_" + mood);
+
+            // Kamera görüntüsü ruh haline göre değişir
+            // (Tasarımcının çizimleri gelince burası parçalı bebeği gösterecek)
+            cam.style.backgroundImage = new StyleBackground(Img("baby_" + mood));
+            bool talking = S.wordBubbleUntil > S.minute && S.lastWord >= 0;
+            Show(bubble, talking);
+            if (talking) bubble.text = GameConstants.Words[S.lastWord] + "!";
+
+            // İstatistikler
+            tHappy.value.text = Mathf.RoundToInt(S.happy) + "%";
+            SetBar(tHappy, S.happy, LevelColor(S.happy, "#34c759"));
+            tRest.value.text = Mathf.RoundToInt(p.rest).ToString();
+            SetBar(tRest, p.rest, p.rest < GameConstants.Tired ? "#ff3b30" : "#5e5ce6");
+            tHunger.value.text = Mathf.RoundToInt(S.hunger) + "%";
+            SetBar(tHunger, S.hunger, LevelColor(S.hunger, "#34c759"));
+            bool asleep = S.napUntil > S.minute;
+            tSleep.value.text = asleep ? Loc.Get("slp_z") : Loc.Get(S.sleep >= 60 ? "slp_2" : S.sleep >= 30 ? "slp_1" : "slp_0");
+            SetBar(tSleep, S.sleep, S.sleep < 25 ? "#ff3b30" : "#5e5ce6");
+            tHyg.value.text = Mathf.RoundToInt(S.hygiene) + "%";
+            SetBar(tHyg, S.hygiene, S.hygiene >= 50 ? "#64d2ff" : S.hygiene >= 25 ? "#ff9f0a" : "#ff3b30");
+            tPts.value.text = p.pts.ToString();
+
+            float nextBd = S.born + (S.age + 1) * GameConstants.Year;
+            int daysLeft = Mathf.Max(0, Mathf.CeilToInt((nextBd - S.minute) / GameConstants.MinutesPerDay));
+            tBday.value.text = Loc.T("dLeft", ("n", daysLeft));
+            SetBar(tBday, 100f * (1f - (nextBd - S.minute) / GameConstants.Year), "#ff9f0a");
+
+            tBond.root.Q<Label>(className: "st-label").text = Loc.T("bondB", ("baby", Baby));
+            tBond.value.text = p.bond.ToString();
+            SetBar(tBond, p.bond, p.bond < 30 ? "#ff3b30" : "#34c759");
+
+            RefreshStatButton(tHunger, "feed");
+            RefreshStatButton(tSleep, "sleep");
+            RefreshStatButton(tHyg, "bath");
+
+            // Hasta kartı
+            Show(sickCard, S.sick);
+            if (S.sick)
+            {
+                sickText.text = Loc.T(S.solo ? "sickSolo" : "sickCard", ("baby", Baby));
+                bool pressed = current == ParentId.A ? S.doctorA : S.doctorB;
+                docBtn.text = pressed ? Loc.Get("docWait") : Loc.Get("docBtn");
+                docBtn.SetEnabled(R.CanTakeToDoctor(current));
+            }
+
+            // Uykuya dalma kartı
+            bool settling = S.stage < 3 && R.IsSettling;
+            Show(settleCard, settling);
+            if (settling)
+            {
+                settleCard.Q<Label>(className: "card-title").text = Loc.T("settleT", ("baby", Baby));
+                settleText.text = S.settleLulled ? Loc.Get("lullDid") : Loc.Get("settleS");
+                bool can = R.CanLullaby(current);
+                lullBtn.SetEnabled(can);
+                storyBtn.SetEnabled(can);
+            }
+
+            RefreshGift();
+            RefreshMe();
+            RefreshWork();
+            foreach (var row in taskRows) RefreshTask(row);
+            RefreshEvents();
+        }
+
+        static string LevelColor(float v, string good) => v >= 50 ? good : v >= 25 ? "#ff9f0a" : "#ff3b30";
+
+        // Tokluk/Uyku/Hijyen kutusundaki buton (JS: statCan + statAct)
+        bool StatCan(string kind)
+        {
+            if (!S.solo && R.AtWork(current)) return false;
+            if (kind == "feed")
+            {
+                var f = S.Task("feed");
+                return S.stage < 3 && (f.isOpen ? (f.owner == current || f.openFor >= 30) : S.hunger < 50);
+            }
+            if (kind == "sleep")
+            {
+                var t = S.Task("sleep");
+                return S.stage < 3 && (t.isOpen ? (t.owner == current || t.openFor >= 30)
+                                                : (S.sleep < 50 && !(S.napUntil > S.minute) && !R.Night));
+            }
+            if (kind == "bath") return R.CanBathe(current);
+            return false;
+        }
+
+        void StatAction(string kind)
+        {
+            if (kind == "feed") { if (S.Task("feed").isOpen) R.DoTask(current, "feed"); else R.FeedExtra(current); }
+            if (kind == "sleep") { if (S.Task("sleep").isOpen) R.DoTask(current, "sleep"); else R.SleepExtra(current); }
+            if (kind == "bath") R.DoBath(current);
+            refreshTimer = 0;
+        }
+
+        void RefreshStatButton(Tile t, string kind)
+        {
+            bool ok = StatCan(kind);
+            Show(t.button, ok);
+            t.root.EnableInClassList("action", ok);
+        }
+
+        void RefreshGift()
+        {
+            var g = S.gift;
+            Show(giftCard, g.active);
+            if (!g.active) return;
+            giftTitle.text = Loc.T("bdSoon", ("baby", Baby), ("n", g.forAge));
+            string mine = g.Of(current);
+            if (mine != "")
+            {
+                giftText.text = Loc.T("giftReady", ("g", Loc.Get("g_" + mine)));
+                Show(giftButtons, false);
+            }
+            else
+            {
+                giftText.text = Loc.Get("giftNeed");
+                Show(giftButtons, true);
+                // Seçenekler değiştiyse butonları yeniden kur
+                string sig = current + string.Join(",", g.options);
+                if (sig != giftSig)
+                {
+                    giftSig = sig;
+                    giftButtons.Clear();
+                    foreach (var id in g.options)
+                    {
+                        string gid = id;
+                        var def = GameConstants.FindGift(gid);
+                        var b = B(Loc.T("giftCost", ("g", Loc.Get("g_" + gid)), ("p", def.cost)),
+                                  () => R.BuyGift(current, gid), "pill");
+                        b.userData = gid;
+                        giftButtons.Add(b);
+                    }
+                }
+                foreach (var child in giftButtons.Children())
+                    child.SetEnabled(R.CanBuyGift(current, (string)child.userData));
+            }
+            Show(giftPartner, !S.solo);
+            if (!S.solo)
+            {
+                var o = R.Other(current);
+                giftPartner.text = Loc.T(g.Of(o) != "" ? "giftPartnerOk" : "giftPartnerNo", ("name", NameOf(o)));
+            }
+        }
+
+        void RefreshMe()
+        {
+            Show(meCard, !S.solo);
+            if (S.solo) return;
+            var p = S.Parent(current);
+            var o = R.Other(current);
+            if (R.MeOn(current))
+            {
+                meText.text = Loc.T("meOn", ("t", TimeUtil.Format(p.meUntil)));
+                Show(meBtn, false);
+                Show(meReason, false);
+                return;
+            }
+            meText.text = Loc.T("meS", ("name", NameOf(o)), ("baby", Baby));
+            Show(meBtn, true);
+            bool can = R.CanTakeMeTime(current);
+            meBtn.SetEnabled(can);
+            string why = can ? "" : p.meDay == R.Today ? Loc.Get("meUsed")
+                       : (R.AtWork(o) || S.Parent(o).napUntil > 0) ? Loc.T("meNo", ("name", NameOf(o))) : "";
+            meReason.text = why;
+            Show(meReason, why != "");
+        }
+
+        void RefreshWork()
+        {
+            var p = S.Parent(current);
+            bool chose = p.workDay == R.Today;
+            Show(workPick, !chose && p.napUntil == 0);
+            if (!chose)
+            {
+                foreach (var c in startCircles.Children())
+                    c.EnableInClassList("selected", (int)c.userData == (int)p.workStart);
+            }
+
+            float hour = TimeUtil.HourOfDay(S.minute);
+            bool showInfo = chose && p.workHours > 0 && hour < p.workStart + p.workHours;
+            Show(workInfo, showInfo);
+            if (!showInfo) return;
+
+            string a = HH(p.workStart), b = HH(p.workStart + p.workHours);
+            workInfoTitle.text = Loc.T(R.WorkOn(current) ? "atWork" : "workToday", ("a", a), ("b", b));
+            Show(hireBtn, false);
+            if (S.solo)
+            {
+                workInfoText.text = Loc.T("soloSit", ("baby", Baby), ("a", a), ("b", b));
+            }
+            else if (!R.Overlap(out float s0, out float s1))
+            {
+                workInfoText.text = Loc.Get("handInfo");
+            }
+            else if (S.sitterDay == R.Today)
+            {
+                workInfoText.text = Loc.T("sitOn", ("baby", Baby), ("a", HH(s0)), ("b", HH(s1)));
+            }
+            else
+            {
+                workInfoText.text = Loc.T("bothWork", ("a", HH(s0)), ("b", HH(s1)));
+                Show(hireBtn, true);
+                hireBtn.SetEnabled(R.CanHireSitter());
+            }
+        }
+
+        // Görev satırı (JS: taskRow)
+        void RefreshTask(TaskRow row)
+        {
+            var k = GameConstants.FindTask(row.id);
+            var st = S.Task(row.id);
+            var p = S.Parent(current);
+            bool mine = st.owner == current;
+            bool tired = p.rest < GameConstants.Tired;
+            bool night = R.Night;
+            string ownerName = NameOf(st.owner);
+
+            row.sub2.text = row.sub3.text = "";
+            Show(row.dot, false);
+            Show(row.button, false);
+            row.button.SetEnabled(true);
+            row.button.EnableInClassList("alt", false);
+            row.root.EnableInClassList("off", S.stage < k.fromStage);
+
+            if (S.stage < k.fromStage)
+            {
+                row.sub.text = Loc.Get("locked");
+            }
+            else if (!st.isOpen)
+            {
+                row.sub.text = Loc.T("next", ("name", mine ? Loc.Get("you") : ownerName), ("time", TimeUtil.Format(st.nextAt)));
+            }
+            else if (mine)
+            {
+                float e = st.openFor;
+                float pts = (e < 30 || night) ? k.basePts : e < 60 ? k.basePts / 2f : 0;
+                if (tired) pts /= 2;
+                row.sub.text = Loc.T("yours", ("m", Mathf.FloorToInt(e)));
+                if (e >= 30 && !night && k.id != "talk") row.sub2.text = Loc.Get(e < 60 ? "late" : "late2");
+                if (tired) row.sub3.text = Loc.Get("tiredPts");
+                row.button.text = Loc.T("do", ("p", Mathf.RoundToInt(pts)));
+                Show(row.button, true);
+                Show(row.dot, true);
+            }
+            else if (st.openFor < GameConstants.StealAfter)
+            {
+                row.sub.text = Loc.T("wait", ("name", ownerName), ("m", Mathf.CeilToInt(GameConstants.StealAfter - st.openFor)));
+                row.button.text = Loc.Get(st.reminded ? "reminded" : "remind");
+                row.button.EnableInClassList("alt", true);
+                row.button.SetEnabled(R.CanRemind(current, row.id));
+                Show(row.button, true);
+            }
+            else
+            {
+                row.sub.text = Loc.T("canSteal", ("name", ownerName)) + "  " + Loc.T("costR", ("n", (int)GameConstants.RestSteal));
+                if (tired) row.sub2.text = Loc.Get("tired");
+                row.button.text = Loc.T("steal", ("p", k.basePts + 5));
+                row.button.SetEnabled(!tired);
+                Show(row.button, true);
+            }
+
+            if (st.misses > 0 && k.id != "talk" && S.stage >= k.fromStage)
+                row.sub3.text = Loc.T("miss", ("n", Mathf.Min(3, st.misses)));
+
+            Show(row.sub2, row.sub2.text != "");
+            Show(row.sub3, row.sub3.text != "");
+        }
+
+        void TaskButton(string id)
+        {
+            var st = S.Task(id);
+            if (st.isOpen && (st.owner == current || st.openFor >= GameConstants.StealAfter)) R.DoTask(current, id);
+            else R.RemindPartner(current, id);
+            refreshTimer = 0;
+        }
+
+        // Son olaylar listesi: sadece değiştiğinde yeniden kurulur
+        void RefreshEvents()
+        {
+            var inbox = S.Parent(current).inbox;
+            string sig = current + ":" + inbox.Count + ":" + (inbox.Count > 0 ? inbox[0].at + inbox[0].key : "");
+            if (sig == eventsSig) return;
+            eventsSig = sig;
+            eventsList.Clear();
+            if (inbox.Count == 0)
+            {
+                var r = E("it");
+                r.Add(L(Loc.Get("empty"), "ev-text", "muted"));
+                eventsList.Add(r);
+                return;
+            }
+            foreach (var e in inbox)
+            {
+                var r = E("it");
+                r.Add(L(TimeUtil.Format(e.at), "ev-time"));
+                r.Add(L(Loc.Format(e, S), "ev-text"));
+                eventsList.Add(r);
+            }
+        }
+
+        // ---------------------------------------------------------------
+        // MESAJLAR SEKMESİ
+        // ---------------------------------------------------------------
+        VisualElement msgView;
+        Label msgTitle;
+        ScrollView chatScroll;
+        TextField msgInput;
+        int chatCountShown = -1;
+        ParentId chatShownFor;
+
+        void BuildMessages()
+        {
+            msgView = E("sheet");
+            msgTitle = L("", "sheet-title");
+            msgView.Add(msgTitle);
+
+            chatScroll = new ScrollView(ScrollViewMode.Vertical);
+            chatScroll.AddToClassList("chat");
+            chatScroll.verticalScrollerVisibility = ScrollerVisibility.Hidden;
+            msgView.Add(chatScroll);
+
+            var quick = E("quick");
+            for (int i = 0; i < GameConstants.QuickMessages.Length; i++)
+            {
+                int idx = i;
+                quick.Add(B(GameConstants.QuickMessages[i], () => R.SendQuickMessage(current, idx), "pill", "alt"));
+            }
+            msgView.Add(quick);
+
+            var typ = E("typ");
+            msgInput = new TextField { maxLength = 200 };
+            msgInput.AddToClassList("typ-input");
+            msgInput.textEdition.placeholder = Loc.Get("msgPh");
+            msgInput.RegisterCallback<KeyDownEvent>(ev =>
+            {
+                if (ev.keyCode == KeyCode.Return || ev.keyCode == KeyCode.KeypadEnter) SendTyped();
+            });
+            typ.Add(msgInput);
+            typ.Add(B(Loc.Get("msgSend"), SendTyped, "pill"));
+            msgView.Add(typ);
+
+            content.Add(msgView);
+        }
+
+        void SendTyped()
+        {
+            if (string.IsNullOrWhiteSpace(msgInput.value)) return;
+            R.SendMessage(current, msgInput.value);
+            msgInput.value = "";
+        }
+
+        void RefreshMessages()
+        {
+            R.MarkRead(current);
+            msgTitle.text = NameOf(R.Other(current));
+            if (S.chat.Count == chatCountShown && chatShownFor == current) return;
+            chatCountShown = S.chat.Count;
+            chatShownFor = current;
+
+            chatScroll.Clear();
+            if (S.chat.Count == 0)
+                chatScroll.Add(L(Loc.Get("msgEmpty"), "soon-text"));
+            foreach (var m in S.chat)
+            {
+                var bubbleEl = E("msg");
+                if (m.from == current) bubbleEl.AddToClassList("mine");
+                var text = L(m.text, "wrap");
+                if (m.from == current) text.style.color = Color.white;
+                bubbleEl.Add(text);
+                bubbleEl.Add(L(TimeUtil.Format(m.at), "msg-time"));
+                chatScroll.Add(bubbleEl);
+            }
+            // En alta kaydır (bir sonraki karede, boyutlar hesaplandıktan sonra)
+            chatScroll.schedule.Execute(() => chatScroll.scrollOffset = new Vector2(0, float.MaxValue));
+        }
+
+        // ---------------------------------------------------------------
+        // Henüz taşınmamış sekmeler (Mağaza, Arkadaşlar)
+        // ---------------------------------------------------------------
+        VisualElement soonView;
+        Label soonTitle;
+
+        void BuildSoon()
+        {
+            soonView = E("sheet");
+            soonTitle = L("", "sheet-title");
+            soonView.Add(soonTitle);
+            var mid = E("soon");
+            mid.Add(L(Loc.Get("soon"), "soon-text"));
+            soonView.Add(mid);
+            content.Add(soonView);
+        }
+
+        // ---------------------------------------------------------------
+        // ALT SEKME ÇUBUĞU
+        // ---------------------------------------------------------------
+        readonly Dictionary<string, VisualElement> tabButtons = new Dictionary<string, VisualElement>();
+        Label msgTabLabel;
+
+        void BuildTabs()
+        {
+            var bar = E("tabs");
+            AddTab(bar, "care", "tab_care", Loc.Get("tabCare"));
+            AddTab(bar, "shop", "tab_shop", Loc.Get("tabShop"));
+            AddTab(bar, "fr", "tab_friends", Loc.Get("tabFr"));
+            msgTabLabel = AddTab(bar, "msg", "tab_msg", Loc.Get("tabMsg"));
+            screen.Add(bar);
+        }
+
+        Label AddTab(VisualElement bar, string id, string icon, string label)
+        {
+            var b = new Button(() => ShowTab(id));
+            b.AddToClassList("tab");
+            var ic = E("tab-icon");
+            ic.style.backgroundImage = new StyleBackground(Img(icon));
+            var l = L(label, "tab-label");
+            b.Add(ic);
+            b.Add(l);
+            bar.Add(b);
+            tabButtons[id] = b;
+            return l;
+        }
+
+        void ShowTab(string id)
+        {
+            tab = id;
+            Show(careView, id == "care");
+            Show(msgView, id == "msg");
+            Show(soonView, id == "shop" || id == "fr");
+            if (id == "shop") soonTitle.text = Loc.Get("tabShop");
+            if (id == "fr") soonTitle.text = Loc.Get("tabFr");
+            eventsSig = giftSig = "";
+            chatCountShown = -1;
+            refreshTimer = 0;
+        }
+
+        void RefreshTabs()
+        {
+            foreach (var kv in tabButtons) kv.Value.EnableInClassList("current", kv.Key == tab);
+            Show(tabButtons["msg"], !S.solo);
+            int unread = R.UnreadCount(current);
+            msgTabLabel.text = Loc.Get("tabMsg") + (unread > 0 && tab != "msg" ? " (" + unread + ")" : "");
+        }
+
+        // ---------------------------------------------------------------
+        // ÜSTTEN DÜŞEN BİLDİRİM (banner)
+        // ---------------------------------------------------------------
+        VisualElement banner;
+        Label bannerTime, bannerText;
+        float bannerUntil;
+
+        void BuildBanner()
+        {
+            banner = E("banner");
+            var ic = E("banner-ic");
+            ic.style.backgroundImage = new StyleBackground(Img("baby_happy"));
+            banner.Add(ic);
+            var body = E("banner-body");
+            var head = E("banner-head");
+            head.Add(L("Your Turn, Baby", "banner-app"));
+            bannerTime = L("", "banner-time");
+            head.Add(bannerTime);
+            body.Add(head);
+            bannerText = L("", "banner-text");
+            body.Add(bannerText);
+            banner.Add(body);
+            banner.RegisterCallback<ClickEvent>(_ => bannerUntil = 0); // dokununca kapansın
+            root.Q(className: "screen").Add(banner);
+        }
+
+        void OnNotified(ParentId pid, Notification e)
+        {
+            if (pid != current) return;
+            bannerTime.text = TimeUtil.Format(e.at);
+            bannerText.text = Loc.Format(e, S);
+            bannerUntil = Time.time + 3.5f;
+        }
+
+        void RefreshBanner()
+        {
+            Show(banner, Time.time < bannerUntil);
+        }
+
+        // ---------------------------------------------------------------
+        // "SIRA SENDE!" PENCERESİ (JS: popHTML)
+        // Sıra bu ebeveyne gelince ortada büyük bir pencere çıkar.
+        // "Sonra" denirse o görev için bir daha sormaz.
+        // ---------------------------------------------------------------
+        VisualElement pop, popSq, popIcon;
+        Label popTitle, popText;
+        Button popDo;
+        string popTaskId;
+        readonly HashSet<string> popDismissedFor = new HashSet<string>();
+
+        void BuildPopup()
+        {
+            pop = E("pop");
+            var card = E("pcard");
+            popSq = E("pcard-sq");
+            popIcon = E("pcard-icon");
+            popSq.Add(popIcon);
+            card.Add(popSq);
+            card.Add(L(Loc.Get("popT").ToUpper(), "pcard-kicker"));
+            popTitle = L("", "pcard-title");
+            card.Add(popTitle);
+            popText = L("", "pcard-text");
+            card.Add(popText);
+            popDo = B("", () => { R.DoTask(current, popTaskId); refreshTimer = 0; }, "pill");
+            card.Add(popDo);
+            card.Add(B(Loc.Get("later"), () => { popDismissedFor.Add(PopKey(popTaskId)); refreshTimer = 0; }, "pill", "alt"));
+            pop.Add(card);
+            screen.Add(pop);
+        }
+
+        // Her görev açılışı için ayrı bir anahtar: "feed@1234"
+        string PopKey(string id)
+        {
+            var st = S.Task(id);
+            return current + ":" + id + "@" + Mathf.RoundToInt(S.minute - st.openFor);
+        }
+
+        void RefreshPopup()
+        {
+            popTaskId = null;
+            if (tab == "care" && S.Parent(current).napUntil == 0)
+            {
+                foreach (var k in GameConstants.Tasks)
+                {
+                    var st = S.Task(k.id);
+                    if (S.stage < k.fromStage || !st.isOpen || st.owner != current) continue;
+                    if (!S.solo && R.AtWork(current)) continue;
+                    if (popDismissedFor.Contains(PopKey(k.id))) continue;
+                    popTaskId = k.id;
+                    break;
+                }
+            }
+            Show(pop, popTaskId != null);
+            if (popTaskId == null) return;
+
+            var def = GameConstants.FindTask(popTaskId);
+            var t = S.Task(popTaskId);
+            popSq.style.backgroundColor = Hex(def.color);
+            popIcon.style.backgroundImage = new StyleBackground(Img("task_" + def.id));
+            popTitle.text = Loc.Get("t_" + def.id);
+            float e = t.openFor;
+            float pts = (e < 30 || R.Night) ? def.basePts : e < 60 ? def.basePts / 2f : 0;
+            if (S.Parent(current).rest < GameConstants.Tired) pts /= 2;
+            popText.text = e < 30 ? Loc.Get("popFast") : Loc.Get(e < 60 ? "late" : "late2");
+            popDo.text = Loc.T("do", ("p", Mathf.RoundToInt(pts)));
+        }
+    }
+}

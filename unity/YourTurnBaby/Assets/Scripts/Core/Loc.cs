@@ -73,12 +73,69 @@ namespace YourTurnBaby.Core
             { "in_art", "Resim" }, { "in_animals", "Hayvanlar" }, { "in_puzzle", "Yapboz" },
             { "in_sport", "Spor" }, { "in_music", "Müzik" }, { "in_cars", "Arabalar" },
             { "in_space", "Uzay" }, { "in_books", "Kitaplar" },
+
+            // Bölüm 3: ana ekran (web oyunundaki metinlerin emojisiz hali)
+            { "tt_happy", "{baby} uyanık" }, { "tt_fussy", "{baby} huzursuz" }, { "tt_cry", "{baby} ağlıyor" },
+            { "tt_sick", "{baby} hasta" }, { "tt_sleep", "{baby} uyuyor" },
+            { "ch_happy", "Sakin" }, { "ch_fussy", "Huzursuz" }, { "ch_cry", "Ağlıyor" },
+            { "ch_sick", "Hasta" }, { "ch_sleep", "Uykuda" },
+            { "eyeHome", "Yanındasın" },
+            { "roomBaby", "Bebek odası · {t}°C" },
+            { "dayN", "Gün {n}" },
+            { "happyL", "Mutluluk" }, { "restL", "Dinlenme" }, { "hunL", "Tokluk" }, { "slpL", "Uyku" },
+            { "hygL", "Hijyen" }, { "pts", "puan" }, { "growL", "Doğum gününe" }, { "dLeft", "{n} gün" },
+            { "bondB", "{baby} ile bağın" },
+            { "slp_0", "çok uykulu" }, { "slp_1", "uykulu" }, { "slp_2", "dinç" }, { "slp_z", "uyuyor" },
+            { "sa_feed", "Besle" }, { "sa_sleep", "Uyut" }, { "sa_bath", "Banyo yaptır" },
+            { "tasks", "Görevler" }, { "recent", "Son olaylar" }, { "empty", "Henüz olay yok" },
+            { "next", "Sıradaki: {name} · {time}" }, { "you", "sen" }, { "locked", "2. doğum gününde açılır" },
+            { "yours", "Sıra sende · {m} dk bekliyor" }, { "late", "Geç kaldın: puan yarıya düştü" },
+            { "late2", "60 dk geçti: puan yok" }, { "tiredPts", "Yorgunsun: puanın yarıya iner" },
+            { "wait", "Sıra {name} için · {m} dk sonra kapabilirsin" },
+            { "canSteal", "{name} yetişemedi, kapabilirsin" }, { "costR", "−{n} dinlenme" },
+            { "tired", "Çok yorgunsun, kapamazsın" }, { "miss", "Üst üste kaçan: {n}/3" },
+            { "do", "Yap +{p}" }, { "steal", "Kap +{p}" }, { "remind", "Hatırlat" }, { "reminded", "Hatırlatıldı" },
+            { "popT", "Sıra sende!" }, { "popFast", "Şimdi yaparsan tam puan alırsın" }, { "later", "Sonra" },
+            { "sickCard", "{baby} hasta. İkiniz de doktora götür butonuna basınca iyileşir." },
+            { "sickSolo", "{baby} hasta. Doktora götürünce iyileşir." },
+            { "docBtn", "Doktora götür" }, { "docWait", "Partnerin bekleniyor" },
+            { "settleT", "{baby} uykuya dalıyor" }, { "settleS", "Ninni söyle ya da masal oku, daha çabuk dalsın." },
+            { "lull", "Ninni" }, { "storyB", "Masal oku" }, { "lullDid", "Mışıl mışıl dalıyor" },
+            { "bdSoon", "{baby} yarın {n} yaşına giriyor!" },
+            { "giftNeed", "Hediye almayı unutma. Unutursan ilişkiniz ciddi zarar görür." },
+            { "giftReady", "Hediyen hazır: {g}" }, { "giftCost", "{g} · {p} puan" },
+            { "giftPartnerOk", "{name} hediyesini aldı" }, { "giftPartnerNo", "{name} henüz hediye almadı" },
+            { "meT", "Kendine zaman ayır" },
+            { "meS", "1 saat boyunca görevlerini {name} devralır. Dinlenmen hızla dolar, dönünce mutluluğun {baby}'e de yansır. Günde 1 kez." },
+            { "meB", "1 saat ayır" }, { "meUsed", "Bugünlük kullandın" }, { "meNo", "Şu an olmaz, {name} müsait değil" },
+            { "meOn", "Kendine zaman: {t}'e kadar. Dinlenmen hızla doluyor." },
+            { "workT", "Bugün kaç saat çalışıyorsun?" }, { "workS", "Gerçek iş saatin dinlenmeni düşürür: saat başı −7." },
+            { "wsL", "İşe başlama saati" }, { "whL", "Kaç saat?" },
+            { "atWork", "İştesin · {a}–{b}" }, { "workToday", "Bugün iş: {a}–{b}" },
+            { "handInfo", "Sen işteyken sıradaki görevlerin partnerine geçer. İkiniz aynı anda çalışırsanız bakıcı tutabilirsiniz." },
+            { "bothWork", "İkiniz de {a}–{b} arası işte. Bakıcı tutmazsanız görevler size gelmeye devam eder." },
+            { "sitOn", "Bakıcı bugün {a}–{b} arası {baby}'e bakıyor. Puan vermez, ara sıra hata yapabilir." },
+            { "soloSit", "Sen işteyken ({a}–{b}) bakıcı {baby}'e bakıyor. Puan vermez, ara sıra hata yapabilir." },
+            { "hireB", "Bakıcı tut" },
+            { "tabCare", "Bakım" }, { "tabShop", "Mağaza" }, { "tabFr", "Arkadaşlar" }, { "tabMsg", "Mesajlar" },
+            { "msgPh", "Mesaj yaz…" }, { "msgSend", "Gönder" }, { "msgEmpty", "Henüz mesaj yok. Partnerine bir şey yaz." },
+            { "soon", "Bu bölüm yakında Unity'ye taşınacak." },
         };
 
         // Anahtarın metnini verir. Yoksa anahtarın kendisini döner (JS'teki gibi).
         public static string Get(string key)
         {
             return tr.TryGetValue(key, out var s) ? s : key;
+        }
+
+        // Anahtarın metnini verir ve {isim} yerlerine değer koyar.
+        // Kullanımı: Loc.T("next", ("name", "Ecem"), ("time", "08:30"))
+        // ("name", "Ecem") bir "tuple": iki değeri tek paket olarak taşır.
+        public static string T(string key, params (string name, object value)[] values)
+        {
+            string s = Get(key);
+            foreach (var v in values) s = s.Replace("{" + v.name + "}", v.value?.ToString() ?? "");
+            return s;
         }
 
         // Bir bildirimi okunur cümleye çevirir: {task}, {name}, {baby} ... yerine değer koyar

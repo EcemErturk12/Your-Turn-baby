@@ -9,17 +9,20 @@
 *.mat      text eol=lf
 *.anim     text eol=lf
 *.controller text eol=lf
+*.uss      text eol=lf
 *.json     text eol=lf
 
-# Büyük ikili dosyalar Git LFS ile saklanır (önce: git lfs install)
-*.png  filter=lfs diff=lfs merge=lfs -text
-*.jpg  filter=lfs diff=lfs merge=lfs -text
+# Sadece çok büyük kaynak dosyalar Git LFS ile saklanır (önce: git lfs install).
+# Küçük PNG, font ve ses dosyaları normal Git'te kalır ki LFS kurulu olmasa da proje açılsın.
 *.psd  filter=lfs diff=lfs merge=lfs -text
 *.psb  filter=lfs diff=lfs merge=lfs -text
 *.wav  filter=lfs diff=lfs merge=lfs -text
-*.mp3  filter=lfs diff=lfs merge=lfs -text
-*.ogg  filter=lfs diff=lfs merge=lfs -text
 *.mp4  filter=lfs diff=lfs merge=lfs -text
 *.fbx  filter=lfs diff=lfs merge=lfs -text
-*.ttf  filter=lfs diff=lfs merge=lfs -text
-*.otf  filter=lfs diff=lfs merge=lfs -text
+
+*.png  binary
+*.jpg  binary
+*.ttf  binary
+*.otf  binary
+*.mp3  binary
+*.ogg  binary
