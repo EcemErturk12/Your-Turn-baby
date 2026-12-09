@@ -73,6 +73,15 @@ namespace YourTurnBaby.UI
                 panelSettings.match = 1f; // yüksekliğe göre ölçekle
             }
 
+            // Unity'nin temel UI teması (kaydırma, buton, yazı alanı gibi parçaların
+            // varsayılan görünümü). Yoksa ScrollView bozuk çizilir ve sarı uyarı çıkar.
+            if (panelSettings.themeStyleSheet == null)
+            {
+                var theme = Resources.Load<ThemeStyleSheet>("UI/RuntimeTheme");
+                if (theme == null) Debug.LogError("PhoneUI: Resources/UI/RuntimeTheme.tss bulunamadı.");
+                else panelSettings.themeStyleSheet = theme;
+            }
+
             doc = gameObject.AddComponent<UIDocument>();
             doc.panelSettings = panelSettings;
 
