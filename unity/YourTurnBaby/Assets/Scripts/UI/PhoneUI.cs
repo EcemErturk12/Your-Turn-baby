@@ -110,6 +110,17 @@ namespace YourTurnBaby.UI
             BuildBanner();
             BuildPopup();
             ShowTab("care");
+
+            // Tanı (geçici): tıklamalar arayüze ulaşıyor mu? Console'da görünür.
+            string input = "";
+#if ENABLE_LEGACY_INPUT_MANAGER
+            input += " eski-Input";
+#endif
+#if ENABLE_INPUT_SYSTEM
+            input += " yeni-InputSystem";
+#endif
+            Debug.Log("PhoneUI hazır. Girdi:" + (input == "" ? " yok" : input));
+            root.RegisterCallback<PointerDownEvent>(ev => Debug.Log("PhoneUI tıklama aldı: " + ev.position), TrickleDown.TrickleDown);
         }
 
         float refreshTimer;
@@ -213,13 +224,66 @@ namespace YourTurnBaby.UI
             }, "switch-btn");
             bar.Add(sbarTime);
             bar.Add(switchBtn);
-            bar.Add(E("sbar-right"));
+            var right = E("sbar-right");
+            right.Add(B("Ayarlar", () => Show(cfgBar, cfgBar.ClassListContains("hidden")), "cfg-btn"));
+            bar.Add(right);
             screen.Add(bar);
+            BuildCfgBar();
+        }
+
+        // ---------------------------------------------------------------
+        // TEST ÇUBUĞU (web'deki üst çubuk: hız, +30 dk, +1 gün, tek kişi, sıfırla)
+        // Saat satırındaki "Ayarlar" butonu açıp kapatır.
+        // ---------------------------------------------------------------
+        VisualElement cfgBar;
+        readonly Button[] speedBtns = new Button[3];
+        Button soloBtn;
+
+        void BuildCfgBar()
+        {
+            cfgBar = E("cfg", "hidden");
+            var row1 = E("cfg-row");
+            string[] names = { "Gerçek", "1 sn = 1 dk", "1 sn = 10 dk" };
+            for (int i = 0; i < 3; i++)
+            {
+                int idx = i; // döngü değişkenini kopyala, yoksa hepsi 3 olur
+                speedBtns[i] = B(names[i], () => GameClock.Instance.SetSpeed(idx), "seg-btn");
+                row1.Add(speedBtns[i]);
+            }
+            cfgBar.Add(row1);
+
+            var row2 = E("cfg-row");
+            row2.Add(B("+30 dk", () => { for (int i = 0; i < 30; i++) R.Step(1f); refreshTimer = 0; }, "seg-btn"));
+            row2.Add(B("+1 gün", () => { for (int i = 0; i < 1440; i++) R.Step(1f); refreshTimer = 0; }, "seg-btn"));
+            soloBtn = B("", () =>
+            {
+                R.SetSolo(!S.solo);
+                if (S.solo) current = ParentId.A;
+                refreshTimer = 0;
+            }, "seg-btn");
+            row2.Add(soloBtn);
+            row2.Add(B("Sıfırla", () =>
+            {
+                GameClock.Instance.NewGame();
+                current = ParentId.A;
+                popDismissedFor.Clear();
+                refreshTimer = 0;
+            }, "seg-btn"));
+            cfgBar.Add(row2);
+            screen.Add(cfgBar);
+        }
+
+        void RefreshCfgBar()
+        {
+            for (int i = 0; i < 3; i++) speedBtns[i].EnableInClassList("on", S.speedIndex == i);
+            soloBtn.text = S.solo ? "Tek kişi" : "İki kişi";
+            soloBtn.EnableInClassList("on", S.solo);
         }
 
         void RefreshStatusBar()
         {
             sbarTime.text = TimeUtil.Format(S.minute);
+            RefreshCfgBar();
             Show(switchBtn, !S.solo);
             switchBtn.text = "↔ " + NameOf(R.Other(current));
         }
