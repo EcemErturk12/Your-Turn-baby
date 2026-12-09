@@ -295,6 +295,9 @@ namespace YourTurnBaby.UI
             careView.verticalScrollerVisibility = ScrollerVisibility.Hidden;
             careView.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
             content.Add(careView);
+            // Kenar boşluğu (web: 16px). USS seçicisi Unity 6'da tutmadığı için koddan veriyoruz.
+            var cc = careView.contentContainer.style;
+            cc.paddingLeft = 16; cc.paddingRight = 16; cc.paddingTop = 2; cc.paddingBottom = 24;
 
             // Başlık
             var hello = E("hello");
