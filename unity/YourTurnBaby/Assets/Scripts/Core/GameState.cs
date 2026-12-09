@@ -28,7 +28,8 @@ namespace YourTurnBaby.Core
         public string key;      // dil dosyasındaki anahtar, örn. "nOpen"
         public string task;     // ilgili görev, yoksa boş
         public int from = -1;   // kimden geldi: 0 = A, 1 = B, -1 = yok
-        public int n;           // ek sayı (yaş, kelime sırası vb.)
+        public int n;           // ek sayı (yaş, kelime sırası, saat vb.)
+        public string text;     // ek metin (mesaj, hediye adı vb.)
         public float at;        // oyun dakikası
     }
 
@@ -47,6 +48,7 @@ namespace YourTurnBaby.Core
         public int meDay = -1;        // en son hangi gün kendine zaman aldı
         public float unlimitedUntil;  // satın alınan sınırsız enerji (JS: unl)
         public bool lowEpisode;       // yorgunluk dönemi başladı mı (JS: lowEp)
+        public int chatRead;          // kaç mesajı okudu (JS: rd)
         public List<Notification> inbox = new List<Notification>();
     }
 
@@ -63,6 +65,30 @@ namespace YourTurnBaby.Core
         public bool warned;          // uyarı gönderildi mi
         public bool stealNotified;   // partnere "kapabilirsin" dendi mi
         public float sitterAt;       // bakıcı ne zaman yapacak (JS: sitAt)
+        public bool reminded;        // partner bu görevi hatırlattı mı (JS: rem)
+    }
+
+    // Doğum günü hediyesi seçimi. Doğum gününden 1 gün önce açılır. (JS: S.gift)
+    [Serializable]
+    public class GiftState
+    {
+        public bool active;                 // şu an hediye seçimi var mı (JS: S.gift !== null)
+        public int forAge;                  // kaç yaş için (JS: n)
+        public string giftA = "";           // A'nın aldığı hediye, boş = almadı
+        public string giftB = "";
+        public List<string> options = new List<string>(); // sunulan 4 hediye
+
+        public string Of(ParentId p) => p == ParentId.A ? giftA : giftB;
+        public void Set(ParentId p, string g) { if (p == ParentId.A) giftA = g; else giftB = g; }
+    }
+
+    // Partnerler arası mesaj (JS: S.chat içindeki {f, t, at})
+    [Serializable]
+    public class ChatMessage
+    {
+        public ParentId from;
+        public string text;
+        public float at;
     }
 
     [Serializable]
@@ -82,6 +108,11 @@ namespace YourTurnBaby.Core
         public float napUntil;       // bebek ne zamana kadar uyuyor (JS: bnap)
         public bool hygieneNotified; // "banyo zamanı" bildirimi gitti mi (JS: hygN)
         public bool sick;
+        public bool doctorA, doctorB; // hasta bebeği doktora götürmek için kim bastı (JS: S.doc)
+        public float settleUntil;    // uyutma görevinden sonra bebeğin dalma süresi (JS: settle)
+        public bool settleLulled;    // dalarken ninni/masal yapıldı mı (JS: settleL)
+        public List<string> likes = new List<string>(); // bebeğin sevdiği 3 şey (JS: likes)
+        public GiftState gift = new GiftState();
         public int words;            // öğrendiği kelime sayısı
         public int lastWord = -1;    // en son öğrendiği kelime (konuşma balonu için)
         public float wordBubbleUntil;
@@ -98,6 +129,7 @@ namespace YourTurnBaby.Core
         public ParentState parentA = new ParentState();
         public ParentState parentB = new ParentState();
         public List<TaskState> tasks = new List<TaskState>();
+        public List<ChatMessage> chat = new List<ChatMessage>();
 
         // ---- Kolaylık metotları (veriyi değiştirmez, sadece bulur) ----
         public ParentState Parent(ParentId id)
@@ -120,6 +152,16 @@ namespace YourTurnBaby.Core
             s.solo = solo;
             s.parentA.name = nameA;
             s.parentB.name = nameB;
+
+            // Bebeğin sevdiği 3 şeyi rastgele seç (JS: likes)
+            var pool = new List<string>(GameConstants.Interests);
+            var rnd = new Random();
+            for (int i = 0; i < 3; i++)
+            {
+                int j = rnd.Next(pool.Count);
+                s.likes.Add(pool[j]);
+                pool.RemoveAt(j);
+            }
 
             // Başlangıçta görevler kimde ve ilk kaç dakika sonra gelecek
             // (web oyunundaki o={...} ve first={...} ile aynı)

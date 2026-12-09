@@ -5,7 +5,11 @@
 //   step(dg)     -> Step(dg)       her oyun dakikasında çalışan ana döngü
 //   babyStep     -> BabyStep       tokluk ve uyku azalır/artar
 //   hygStep      -> HygieneStep    temizlik azalır
-//   ageStep      -> AgeStep        yaş günü ve evre (hediyeler sonraki bölümde)
+//   act("doc")   -> TakeToDoctor   hasta bebeği doktora götürme
+//   act("lull")  -> Lullaby        uyurken ninni/masal
+//   act("rem")   -> RemindPartner  partnere görevi hatırlatma
+//   mood         -> Mood           bebeğin yüz ifadesi (çizimler bunu kullanacak)
+//   Doğum günü, iş saatleri, mesajlaşma: Systems/ klasöründe (aynı sınıfın devamı)
 //   doTask       -> DoTask         bir ebeveyn görevi yapınca
 //   sched        -> Schedule       görev bir sonraki sefer ne zaman gelecek
 //   feedX/sleepX -> FeedExtra/SleepExtra  görev gelmeden erken besleme/uyutma
@@ -24,7 +28,10 @@ using System.Collections.Generic;
 
 namespace YourTurnBaby.Core
 {
-    public class GameRules
+    // "partial" demek: bu sınıfın kodu birden fazla dosyaya bölünmüş.
+    // Doğum günü, iş saatleri ve mesajlaşma Systems/ klasöründeki dosyalarda,
+    // ama hepsi aynı GameRules sınıfının parçası. Böylece tek dosya devleşmiyor.
+    public partial class GameRules
     {
         // Tüm veri burada. "public ... { get; private set; }" dışarıdan okunabilir
         // ama sadece bu sınıf değiştirebilir demek.
@@ -33,7 +40,7 @@ namespace YourTurnBaby.Core
         // OLAYLAR (event): Kurallar "bir şey oldu" diye bağırır, ekranlar dinler.
         // Böylece GameRules hiçbir ekranı tanımak zorunda kalmaz.
         public event Action<ParentId, Notification> Notified;   // bildirim geldi
-        public event Action<int> BirthdayReached;                // bebek yaş aldı
+        public event Action<BirthdayResult> BirthdayReached;     // bebek yaş aldı (doğum günü penceresi için)
         public event Action<string> TaskCompleted;               // bir görev bitti (ses/animasyon için)
 
         readonly Random rng = new Random();
@@ -52,6 +59,20 @@ namespace YourTurnBaby.Core
         {
             if (S.solo) return ParentId.A;
             return p == ParentId.A ? ParentId.B : ParentId.A;
+        }
+
+        // Tek ebeveyn modunu aç/kapat (JS: setSolo)
+        // Tek başına oynarken "sıra kimde", "ben alırım", "partnere hatırlat",
+        // "partner kaptı" gibi şeylerin hiçbiri yok: her görev zaten oyuncunun.
+        // Bu yüzden açılınca B'deki tüm görevler A'ya geçer ve Other() hep A döner.
+        // Okul evresinde (Bölüm 5) de aynı kural geçerli: ders, servis, toplantı
+        // gibi işler tek ebeveynde "Ben alırım" butonu olmadan direkt A'ya yazılacak.
+        public void SetSolo(bool solo)
+        {
+            S.solo = solo;
+            if (!solo) return;
+            foreach (var t in S.tasks)
+                if (t.owner == ParentId.B) t.owner = ParentId.A;
         }
 
         // Oyundaki ebeveynler (JS: PIDS)
@@ -105,12 +126,12 @@ namespace YourTurnBaby.Core
         // ---------------------------------------------------------------
         // Bildirimler
         // ---------------------------------------------------------------
-        public void Notify(ParentId pid, string key, string task = "", int from = -1, int n = 0)
+        public void Notify(ParentId pid, string key, string task = "", int from = -1, int n = 0, string text = "")
         {
             // Tek ebeveyn modunda B'ye ve kendi kendine bildirim gitmez
             if (S.solo && (pid == ParentId.B || from == (int)pid)) return;
 
-            var e = new Notification { key = key, task = task, from = from, n = n, at = S.minute };
+            var e = new Notification { key = key, task = task, from = from, n = n, text = text, at = S.minute };
             var inbox = S.Parent(pid).inbox;
             inbox.Insert(0, e);                 // en yeni en üstte
             if (inbox.Count > 6) inbox.RemoveRange(6, inbox.Count - 6);
@@ -119,9 +140,9 @@ namespace YourTurnBaby.Core
             Notified?.Invoke(pid, e);
         }
 
-        public void NotifyBoth(string key, string task = "", int from = -1, int n = 0)
+        public void NotifyBoth(string key, string task = "", int from = -1, int n = 0, string text = "")
         {
-            foreach (var p in Parents()) Notify(p, key, task, from, n);
+            foreach (var p in Parents()) Notify(p, key, task, from, n, text);
         }
 
         // ---------------------------------------------------------------
@@ -187,6 +208,7 @@ namespace YourTurnBaby.Core
                     st.warned = st.stealNotified = false;
                     st.missCount = 0;
                     st.sitterAt = 0;
+                    st.reminded = false;
                     var o = Other(st.owner);
                     // Sahibi işteyse ve partner müsaitse görev partnere geçer
                     if (!S.solo && k.id != "talk" && AtWork(st.owner) && !AtWork(o) && S.Parent(o).napUntil == 0)
@@ -237,6 +259,7 @@ namespace YourTurnBaby.Core
                         if (st.misses >= 3 && !S.sick)
                         {
                             S.sick = true;
+                            S.doctorA = S.doctorB = false;
                             NotifyBoth("nSick");
                         }
                     }
@@ -326,20 +349,6 @@ namespace YourTurnBaby.Core
             else if (S.hygiene >= 50) S.hygieneNotified = false;
         }
 
-        // Yaş günü (JS: ageStep + birthday). Hediye seçimi sonraki bölümde.
-        void AgeStep()
-        {
-            int a = AgeNow;
-            if (a <= S.age) return;
-            S.age = a;
-            int newStage = a >= 6 ? 3 : a >= 2 ? 2 : a >= 1 ? 1 : 0;
-            int from = S.stage;
-            if (newStage > S.stage) S.stage = newStage;
-            NotifyBoth("nBday", "", -1, a);
-            if (from < 2 && S.stage == 2) NotifyBoth("nUnlock");
-            BirthdayReached?.Invoke(a);
-        }
-
         // ---------------------------------------------------------------
         // OYUNCU EYLEMLERİ (butonlara basınca çağrılır)
         // ---------------------------------------------------------------
@@ -415,6 +424,8 @@ namespace YourTurnBaby.Core
             if (id == "sleep")
             {
                 S.sleep = Math.Max(S.sleep, 40);
+                S.settleUntil = S.minute + 15;   // 15 dakika "dalıyor", huysuz
+                S.settleLulled = false;
                 S.napUntil = S.minute + 15 + (Night ? 150 : 90);
             }
         }
@@ -442,6 +453,8 @@ namespace YourTurnBaby.Core
         public void SleepExtra(ParentId pid)
         {
             if (!CanSleepExtra(pid)) return;
+            S.settleUntil = S.minute + 15;
+            S.settleLulled = false;
             S.napUntil = S.minute + 105;
             Tire(pid, 6);
             AddPoints(pid, 3);
@@ -508,6 +521,80 @@ namespace YourTurnBaby.Core
             S.Parent(pid).meUntil = 0;
             S.happy = Math.Min(HappyMax, S.happy + 10);
             NotifyBoth("nMeBack", "", (int)pid);
+        }
+
+        // Hasta bebeği doktora götür. İki ebeveyn de basınca iyileşir,
+        // tek ebeveyn modunda bir kişi yeter. (JS: act "doc")
+        public bool CanTakeToDoctor(ParentId pid) =>
+            S.sick && !(pid == ParentId.A ? S.doctorA : S.doctorB) && S.Parent(pid).napUntil == 0;
+
+        public void TakeToDoctor(ParentId pid)
+        {
+            if (!S.sick) return;
+            if (pid == ParentId.A) S.doctorA = true; else S.doctorB = true;
+            if (S.solo || (S.doctorA && S.doctorB))
+            {
+                S.sick = false;
+                S.happy = Math.Min(100, S.happy + 15);
+                foreach (var t in S.tasks) t.misses = 0;
+                NotifyBoth("nCured");
+            }
+        }
+
+        // Bebek uykuya dalarken ninni söyle ya da masal oku (JS: act "lull")
+        public bool IsSettling => S.settleUntil > S.minute;
+
+        public bool CanLullaby(ParentId pid) =>
+            S.stage < 3 && IsSettling && !S.settleLulled && S.Parent(pid).napUntil == 0;
+
+        public void Lullaby(ParentId pid, bool story)
+        {
+            if (!CanLullaby(pid)) return;
+            S.settleLulled = true;
+            S.settleUntil = Math.Min(S.settleUntil, S.minute + 4); // daha çabuk dalar
+            S.happy = Math.Min(100, S.happy + 5);
+            S.Parent(pid).bond = Math.Min(100, S.Parent(pid).bond + 2);
+            AddPoints(pid, 2);
+            Notify(Other(pid), story ? "nStory" : "nLull", "", (int)pid);
+            TaskCompleted?.Invoke(story ? "story" : "lullaby");
+        }
+
+        // Partnere görevini hatırlat (her açılışta bir kez) (JS: act "rem")
+        public bool CanRemind(ParentId pid, string id)
+        {
+            var st = S.Task(id);
+            return !S.solo && st != null && st.isOpen && !st.reminded && st.owner != pid;
+        }
+
+        public void RemindPartner(ParentId pid, string id)
+        {
+            if (!CanRemind(pid, id)) return;
+            var st = S.Task(id);
+            st.reminded = true;
+            Notify(st.owner, "nRemind", id, (int)pid);
+        }
+
+        // Bebeğin yüz ifadesi: "sick", "cry", "fussy", "sleep" ya da "happy" (JS: mood)
+        // Tasarımcının çizdiği göz/ağız çizimleri bu değere göre seçilecek.
+        public string Mood()
+        {
+            bool night = Night;
+            bool anyOpen = false, open30 = false, open60 = false;
+            foreach (var t in S.tasks)
+            {
+                if (t.id == "talk" || !t.isOpen) continue;
+                anyOpen = true;
+                if (t.openFor > 30) open30 = true;
+                if (t.openFor > 60) open60 = true;
+            }
+            if (S.sick) return "sick";
+            if (S.hunger < 12) return "cry";
+            if (IsSettling) return S.settleLulled ? "happy" : "fussy";
+            if (S.napUntil > S.minute) return "sleep";
+            if (!night && open60) return "cry";
+            if ((!night && open30) || S.happy < 40 || S.hunger < 40 || S.sleep < 20) return "fussy";
+            if (night && !anyOpen) return "sleep";
+            return "happy";
         }
     }
 }
