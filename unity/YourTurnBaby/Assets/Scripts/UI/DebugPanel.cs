@@ -21,6 +21,7 @@ namespace YourTurnBaby.UI
         [SerializeField] int fontSize = 22;
 
         GUIStyle label, title, button;
+        Vector2 scroll; // ekran sığmazsa kaydırma
 
         void OnGUI()
         {
@@ -31,6 +32,7 @@ namespace YourTurnBaby.UI
             SetupStyles();
 
             GUILayout.BeginArea(new Rect(10, 10, Screen.width - 20, Screen.height - 20));
+            scroll = GUILayout.BeginScrollView(scroll);
 
             // ---- Üst bilgi: saat, hız, bebek ----
             GUILayout.Label($"Gün {rules.Today + 1}  {TimeUtil.Format(s.minute)}  {(rules.Night ? "(gece)" : "")}", title);
@@ -43,7 +45,8 @@ namespace YourTurnBaby.UI
 
             GUILayout.Label($"{s.babyName}: {s.age} yaş, evre {s.stage}{(s.sick ? ", HASTA" : "")}" +
                             $"{(s.napUntil > s.minute ? ", uyuyor" : "")}", label);
-            GUILayout.Label($"Mutluluk {s.happy:0}   Tokluk {s.hunger:0}   Uyku {s.sleep:0}   Temizlik {s.hygiene:0}", label);
+            GUILayout.Label($"Mutluluk {s.happy:0}   Tokluk {s.hunger:0}   Uyku {s.sleep:0}   Temizlik {s.hygiene:0}   Yüz: {rules.Mood()}", label);
+            GUILayout.Label("Sevdikleri: " + string.Join(", ", s.likes.ConvertAll(x => Loc.Get("in_" + x))), label);
             if (s.wordBubbleUntil > s.minute && s.lastWord >= 0)
                 GUILayout.Label($"\"{GameConstants.Words[s.lastWord]}!\"", title);
 
@@ -67,6 +70,7 @@ namespace YourTurnBaby.UI
                 ParentColumn(rules, pid);
             GUILayout.EndHorizontal();
 
+            GUILayout.EndScrollView();
             GUILayout.EndArea();
         }
 
@@ -94,6 +98,59 @@ namespace YourTurnBaby.UI
             if (GUILayout.Button("Banyo", button)) rules.DoBath(pid);
             GUI.enabled = rules.CanTakeMeTime(pid);
             if (GUILayout.Button("Kendime 1 saat", button)) rules.MeTimeStart(pid);
+
+            // ---- Bölüm 2 ----
+            GUI.enabled = rules.CanTakeToDoctor(pid);
+            if (s.sick && GUILayout.Button("Doktora götür", button)) rules.TakeToDoctor(pid);
+            GUI.enabled = rules.CanLullaby(pid);
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("Ninni", button)) rules.Lullaby(pid, false);
+            if (GUILayout.Button("Masal", button)) rules.Lullaby(pid, true);
+            GUILayout.EndHorizontal();
+
+            // Hatırlat: partnerin açık görevleri için
+            foreach (var t in s.tasks)
+            {
+                if (!rules.CanRemind(pid, t.id)) continue;
+                GUI.enabled = true;
+                if (GUILayout.Button("Hatırlat: " + Loc.Get("t_" + t.id), button)) rules.RemindPartner(pid, t.id);
+            }
+
+            // Doğum günü hediyesi
+            if (s.gift.active)
+            {
+                string mine = s.gift.Of(pid);
+                GUI.enabled = true;
+                GUILayout.Label(mine == "" ? $"Hediye al ({s.gift.forAge}. yaş):" : "Hediye: " + Loc.Get("g_" + mine), label);
+                if (mine == "")
+                    foreach (var g in s.gift.options)
+                    {
+                        GUI.enabled = rules.CanBuyGift(pid, g);
+                        if (GUILayout.Button($"{Loc.Get("g_" + g)} ({GameConstants.FindGift(g).cost} puan)", button)) rules.BuyGift(pid, g);
+                    }
+            }
+
+            // İş saatleri
+            GUI.enabled = rules.CanSetWork(pid);
+            GUILayout.BeginHorizontal();
+            GUILayout.Label("Bugün iş:", label);
+            foreach (int h in new[] { 0, 4, 8 })
+                if (GUILayout.Button(h + " saat", button)) rules.SetWorkHours(pid, h);
+            GUILayout.EndHorizontal();
+            GUI.enabled = rules.CanHireSitter();
+            if (GUILayout.Button("Bakıcı tut", button)) rules.HireSitter(pid);
+
+            // Mesaj
+            if (!s.solo)
+            {
+                GUI.enabled = true;
+                int unread = rules.UnreadCount(pid);
+                GUILayout.BeginHorizontal();
+                if (GUILayout.Button(GameConstants.QuickMessages[0], button)) rules.SendQuickMessage(pid, 0);
+                if (GUILayout.Button(GameConstants.QuickMessages[2], button)) rules.SendQuickMessage(pid, 2);
+                if (GUILayout.Button($"Okundu ({unread})", button)) rules.MarkRead(pid);
+                GUILayout.EndHorizontal();
+            }
             GUI.enabled = true;
 
             // Son 4 bildirim

@@ -48,6 +48,31 @@ namespace YourTurnBaby.Core
             { "sm_sleep", "uyuturken telefona dalmış" },
             { "sm_play", "oyun yerine TV açmış" },
             { "youL", "Sen" },
+
+            // Bölüm 2
+            { "nCured", "{baby} iyileşti" },
+            { "nLull", "{name} ninni söyledi" },
+            { "nStory", "{name} masal okudu" },
+            { "nRemind", "{name} hatırlatıyor: {task}" },
+            { "nBdTom", "Yarın {baby}'in doğum günü! Hediyeni almayı unutma" },
+            { "nForgotBd", "Doğum günü hediyesini unuttun! Bağ -30, puan -20" },
+            { "nLove", "{baby} hediyene bayıldı: {item}! Bağ +20" },
+            { "nMeh", "{baby} hediyeyi pek sevmedi: {item}. Bağ +2" },
+            { "nGiftB", "{name} doğum günü hediyesini aldı" },
+            { "nWork", "{name} bugün {n} saat çalışıyor" },
+            { "nHired", "{name} bugün için bakıcı tuttu" },
+            { "nMsg", "{name}: {txt}" },
+            { "g_plush", "Peluş ayıcık" }, { "g_blocks", "Tahta bloklar" },
+            { "g_picbook", "Resimli kitap" }, { "g_softball", "Yumuşak top" },
+            { "g_musicbox", "Müzik kutusu" }, { "g_toycar", "Oyuncak araba" },
+            { "g_mobile", "Yıldızlı dönence" }, { "g_crayons", "Boya kalemleri" },
+            { "g_artset", "Resim seti" }, { "g_football", "Futbol topu" },
+            { "g_puppy", "Peluş köpek" }, { "g_rccar", "Uzaktan kumandalı araba" },
+            { "g_telescope", "Teleskop" }, { "g_keyboard", "Org" },
+            { "g_puzzle", "Yapboz" }, { "g_storybooks", "Hikâye kitapları" },
+            { "in_art", "Resim" }, { "in_animals", "Hayvanlar" }, { "in_puzzle", "Yapboz" },
+            { "in_sport", "Spor" }, { "in_music", "Müzik" }, { "in_cars", "Arabalar" },
+            { "in_space", "Uzay" }, { "in_books", "Kitaplar" },
         };
 
         // Anahtarın metnini verir. Yoksa anahtarın kendisini döner (JS'teki gibi).
@@ -66,6 +91,8 @@ namespace YourTurnBaby.Core
             text = text.Replace("{n}", e.n.ToString());
             text = text.Replace("{w}", e.n >= 0 && e.n < GameConstants.Words.Length ? GameConstants.Words[e.n] : "");
             text = text.Replace("{m}", Get("sm_" + e.task));
+            text = text.Replace("{txt}", e.text ?? "");
+            text = text.Replace("{item}", Get(e.text ?? ""));
             return text;
         }
     }

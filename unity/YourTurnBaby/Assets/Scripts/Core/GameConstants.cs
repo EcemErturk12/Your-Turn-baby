@@ -32,6 +32,20 @@ namespace YourTurnBaby.Core
         }
     }
 
+    // Bir doğum günü hediyesinin tarifi (JS: GIFTS içindeki [emoji, fiyat, ilgi, çocuk])
+    public class GiftDef
+    {
+        public string id;
+        public int cost;      // kaç puan
+        public string like;   // hangi ilgiye uyuyor (bebek bunu seviyorsa bayılır)
+        public bool kidAge;   // 3 yaş ve üstü için mi
+
+        public GiftDef(string id, int cost, string like, bool kidAge)
+        {
+            this.id = id; this.cost = cost; this.like = like; this.kidAge = kidAge;
+        }
+    }
+
     public static class GameConstants
     {
         // Bir oyun yılı = 7 oyun günü (JS: YEAR=7*1440). 1 gün = 1440 dakika.
@@ -66,6 +80,45 @@ namespace YourTurnBaby.Core
         // Bebeğin öğrendiği kelimeler (konuşma görevi her yapıldığında sıradaki)
         public static readonly string[] Words =
             { "anne", "baba", "mama", "su", "top", "kedi", "ay", "hav hav", "seni seviyorum" };
+
+        // Bebeğin sevebileceği şeyler (JS: INTR)
+        public static readonly string[] Interests =
+            { "art", "animals", "puzzle", "sport", "music", "cars", "space", "books" };
+
+        // Doğum günü hediyeleri (JS: GIFTS). kidAge: false = 1-2 yaş, true = 3 yaş ve üstü
+        public static readonly GiftDef[] Gifts =
+        {
+            new GiftDef("plush",     30, "animals", false),
+            new GiftDef("blocks",    30, "puzzle",  false),
+            new GiftDef("picbook",   25, "books",   false),
+            new GiftDef("softball",  25, "sport",   false),
+            new GiftDef("musicbox",  35, "music",   false),
+            new GiftDef("toycar",    30, "cars",    false),
+            new GiftDef("mobile",    35, "space",   false),
+            new GiftDef("crayons",   25, "art",     false),
+            new GiftDef("artset",    50, "art",     true),
+            new GiftDef("football",  40, "sport",   true),
+            new GiftDef("puppy",     45, "animals", true),
+            new GiftDef("rccar",     60, "cars",    true),
+            new GiftDef("telescope", 60, "space",   true),
+            new GiftDef("keyboard",  55, "music",   true),
+            new GiftDef("puzzle",    35, "puzzle",  true),
+            new GiftDef("storybooks",35, "books",   true),
+        };
+
+        public static GiftDef FindGift(string id)
+        {
+            foreach (var g in Gifts)
+                if (g.id == id) return g;
+            return null;
+        }
+
+        // Mesaj ekranındaki hazır cevaplar (JS: mq1..mq6)
+        public static readonly string[] QuickMessages =
+        {
+            "Ben hallederim", "Sen bakabilir misin?", "Teşekkürler",
+            "Çok yoruldum", "Seni seviyorum", "Eve geliyorum",
+        };
 
         // id ile görev tanımını bulur. Bulamazsa null döner.
         public static CareTaskDef FindTask(string id)
