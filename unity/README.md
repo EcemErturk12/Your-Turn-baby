@@ -6,14 +6,22 @@ Plan ve adım adım görevler: https://claude.ai/artifact/DGUQwjsefk7H2fVspj4QVe
 
 ## İlk kurulum (Adım 0)
 
-1. Unity Hub'ı kur, Hub'dan en güncel **Unity 6 LTS** sürümünü **Android Build Support** modülüyle kur.
+Proje klasörü (`unity/YourTurnBaby/`) ve ilk C# kodları hazır. Unity Hub ile yeni proje oluşturmana gerek yok, var olanı açacaksın.
+
+1. Unity Hub'dan **Unity 6.7 LTS**'i **Android Build Support** modülüyle kur.
 2. Bilgisayarına bir kez: `git lfs install`
-3. Unity Hub > **New project** > **Universal 2D** şablonu.
-   - Project name: `YourTurnBaby`
-   - Location: bu `unity` klasörü
-   - Sonuç: `unity/YourTurnBaby/`
-4. Projeyi açıp kapattıktan sonra `git status` çalıştır. `Library/`, `Temp/`, `Logs/` listede görünmemeli.
-5. `unity/YourTurnBaby/` içindeki `Assets/`, `Packages/`, `ProjectSettings/` klasörlerini commit'le.
+3. Repoyu klonla (ya da GitHub Desktop ile aç).
+4. Unity Hub > **Projects** > **Add** (ya da "Open") > **Add project from disk** > `unity/YourTurnBaby` klasörünü seç.
+5. Projeyi aç. İlk açılış birkaç dakika sürer; Unity eksik ayar dosyalarını kendisi oluşturur.
+6. `git status` çalıştır: `Library/`, `Temp/`, `Logs/` listede görünmemeli. Unity'nin yeni oluşturduğu `Packages/`, `ProjectSettings/` ve `.meta` dosyalarını commit'le.
+
+## İlk çalıştırma
+
+1. Hierarchy panelinde sağ tık > **Create Empty**. Adını `Oyun` yap.
+2. `Oyun` seçiliyken Inspector'da **Add Component** > `GameClock` yaz ve ekle.
+3. Yine **Add Component** > `DebugPanel` ekle.
+4. Üstteki **Play** düğmesine bas. Saat ilerler, görevler gelir, butonlarla görevleri yaparsın.
+5. **File > Save** ile sahneyi `Assets/Scenes/Main.unity` olarak kaydet.
 
 ## Klasör düzeni (Assets içinde)
 

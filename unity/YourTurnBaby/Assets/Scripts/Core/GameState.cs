@@ -1,0 +1,147 @@
+// ============================================================================
+// GameState.cs  -  Oyunun tüm durumu (kaydedilen her şey)
+// ----------------------------------------------------------------------------
+// Web oyunundaki karşılığı: tek büyük "S" nesnesi ve onu kuran fresh().
+//
+// Bu dosyada SADECE veri var, kural yok. Kurallar GameRules.cs içinde.
+// Böyle ayırmak şunu sağlar: kaydetmek kolay (sadece veriyi yazarsın),
+// kuralları değiştirince kayıt dosyası bozulmaz.
+//
+// [System.Serializable] etiketi Unity'ye "bu sınıfı JSON'a çevirebilirsin
+// ve Inspector'da gösterebilirsin" der. Kaydetmek için şart.
+//
+// JS'te bir değer "null" olabiliyordu (örn. görev açık değilse open=null).
+// Unity'nin JSON aracı null sayıları sevmez, bu yüzden ayrı bir bool
+// (isOpen) ya da -1 gibi "yok" anlamına gelen bir değer kullanıyoruz.
+// ============================================================================
+using System;
+using System.Collections.Generic;
+
+namespace YourTurnBaby.Core
+{
+    // İki ebeveyn. Enum, sabit seçeneklerden birini tutan tiptir.
+    public enum ParentId { A, B }
+
+    [Serializable]
+    public class Notification
+    {
+        public string key;      // dil dosyasındaki anahtar, örn. "nOpen"
+        public string task;     // ilgili görev, yoksa boş
+        public int from = -1;   // kimden geldi: 0 = A, 1 = B, -1 = yok
+        public int n;           // ek sayı (yaş, kelime sırası vb.)
+        public float at;        // oyun dakikası
+    }
+
+    [Serializable]
+    public class ParentState
+    {
+        public string name;
+        public int pts;               // puan
+        public float rest = 100;      // dinlenmişlik 0-100
+        public float napUntil;        // uyuyakaldıysa ne zamana kadar (0 = uyumuyor)  JS: nap
+        public int bond = 70;         // çocukla bağ (okul döneminde kullanılacak)
+        public int workDay = -1;      // hangi gün çalışıyor (JS: wd)
+        public float workHours;       // kaç saat (JS: wh)
+        public float workStart = 9;   // kaçta başlıyor (JS: ws)
+        public float meUntil;         // "kendime zaman" bitişi (JS: me)
+        public int meDay = -1;        // en son hangi gün kendine zaman aldı
+        public float unlimitedUntil;  // satın alınan sınırsız enerji (JS: unl)
+        public bool lowEpisode;       // yorgunluk dönemi başladı mı (JS: lowEp)
+        public List<Notification> inbox = new List<Notification>();
+    }
+
+    [Serializable]
+    public class TaskState
+    {
+        public string id;
+        public ParentId owner;       // sıra kimde
+        public bool isOpen;          // şu an bekleyen bir görev var mı (JS: open!==null)
+        public float openFor;        // kaç dakikadır açık (JS: open)
+        public float nextAt = -1;    // ne zaman tekrar açılacak, -1 = henüz planlanmadı
+        public int misses;           // üst üste kaçırma (3 olursa bebek hastalanır)
+        public int missCount;        // bu açılışta kaç kez kaçırıldı (JS: mc)
+        public bool warned;          // uyarı gönderildi mi
+        public bool stealNotified;   // partnere "kapabilirsin" dendi mi
+        public float sitterAt;       // bakıcı ne zaman yapacak (JS: sitAt)
+    }
+
+    [Serializable]
+    public class GameState
+    {
+        public int version = 1;      // kayıt biçimi değişirse artır
+
+        // Bebek
+        public string babyName = "Minik";
+        public float born = 480;     // doğduğu oyun dakikası
+        public int age;              // yaş
+        public int stage;            // 0 bebek, 1 emekleme, 2 konuşma, 3 okul
+        public float happy = 80;     // mutluluk 0-100
+        public float hunger = 80;    // tokluk 0-100, 100 = tok (JS: hun)
+        public float sleep = 80;     // uykusu 0-100, 100 = dinç (JS: slp)
+        public float hygiene = 90;   // temizlik 0-100 (JS: hyg)
+        public float napUntil;       // bebek ne zamana kadar uyuyor (JS: bnap)
+        public bool hygieneNotified; // "banyo zamanı" bildirimi gitti mi (JS: hygN)
+        public bool sick;
+        public int words;            // öğrendiği kelime sayısı
+        public int lastWord = -1;    // en son öğrendiği kelime (konuşma balonu için)
+        public float wordBubbleUntil;
+        public int care;             // toplam bakım puanı
+
+        // Zaman
+        public float minute = 480;   // oyun dakikası. 480 = 1. gün 08:00  (JS: min)
+        public int speedIndex = 1;   // GameConstants.Speeds içindeki sıra
+        public float frozenUntil = -1; // satın alınan "zamanı dondur" (JS: fz)
+
+        // Aile
+        public bool solo;            // tek ebeveyn modu
+        public int sitterDay = -1;   // hangi gün bakıcı tutuldu (JS: sit)
+        public ParentState parentA = new ParentState();
+        public ParentState parentB = new ParentState();
+        public List<TaskState> tasks = new List<TaskState>();
+
+        // ---- Kolaylık metotları (veriyi değiştirmez, sadece bulur) ----
+        public ParentState Parent(ParentId id)
+        {
+            return id == ParentId.A ? parentA : parentB;
+        }
+
+        public TaskState Task(string id)
+        {
+            foreach (var t in tasks)
+                if (t.id == id) return t;
+            return null;
+        }
+
+        // Yeni oyun (JS: fresh)
+        public static GameState CreateNew(string babyName, string nameA, string nameB, bool solo)
+        {
+            var s = new GameState();
+            s.babyName = babyName;
+            s.solo = solo;
+            s.parentA.name = nameA;
+            s.parentB.name = nameB;
+
+            // Başlangıçta görevler kimde ve ilk kaç dakika sonra gelecek
+            // (web oyunundaki o={...} ve first={...} ile aynı)
+            var firstOwner = new Dictionary<string, ParentId>
+            {
+                { "feed", ParentId.A }, { "diaper", ParentId.B }, { "sleep", ParentId.A },
+                { "play", ParentId.B }, { "talk", ParentId.A },
+            };
+            var firstAfter = new Dictionary<string, int>
+            {
+                { "feed", 5 }, { "diaper", 40 }, { "sleep", 90 }, { "play", 20 }, { "talk", 0 },
+            };
+
+            foreach (var def in GameConstants.Tasks)
+            {
+                var t = new TaskState();
+                t.id = def.id;
+                t.owner = solo ? ParentId.A : firstOwner[def.id];
+                t.nextAt = def.fromStage > 0 ? -1 : 480 + firstAfter[def.id];
+                s.tasks.Add(t);
+            }
+            return s;
+        }
+    }
+}
