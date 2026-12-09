@@ -1,0 +1,41 @@
+# Unity projesi bu klasörün içinde olacak: unity/YourTurnBaby/
+# Aşağıdaki kurallar unity/<proje>/ altındaki Unity'nin kendi ürettiği klasörleri dışarıda tutar.
+/*/[Ll]ibrary/
+/*/[Tt]emp/
+/*/[Oo]bj/
+/*/[Bb]uild/
+/*/[Bb]uilds/
+/*/[Ll]ogs/
+/*/[Uu]ser[Ss]ettings/
+/*/[Mm]emoryCaptures/
+/*/[Rr]ecordings/
+
+# Editörlerin dosyaları
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Build çıktıları ve geçici dosyalar
+*.apk
+*.aab
+*.unitypackage
+crashlytics-build.properties
+sysinfo.txt
+.DS_Store
+Thumbs.db
+
+# İmza anahtarları asla repoya girmez
+*.jks
+*.keystore
