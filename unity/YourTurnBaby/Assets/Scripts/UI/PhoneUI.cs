@@ -166,6 +166,7 @@ namespace YourTurnBaby.UI
             TickBirthday(Time.unscaledDeltaTime);
             TickSound();
             TickTutorial(Time.unscaledDeltaTime);
+            TickSpeak();
             GameClock.Instance.holdForUI = setup != null || adItem != null;
 
             refreshTimer -= Time.deltaTime;
@@ -186,6 +187,7 @@ namespace YourTurnBaby.UI
         void OnDestroy()
         {
             if (subscribedTo != null) { subscribedTo.Notified -= OnNotified; subscribedTo.BirthdayReached -= OnBirthday; subscribedTo.SoundCue -= OnSoundCue; }
+            if (speechHooked) { SpeechInput.Heard -= OnHeard; SpeechInput.Failed -= OnMicFail; }
         }
 
         // iPhone çentiği ve Android kamera deliği için üst/alt boşluk
@@ -641,6 +643,7 @@ namespace YourTurnBaby.UI
             // Görevler (okulda yerine haftalık program görünür)
             tasksSect = L(Loc.Get("tasks"), "sect");
             careView.Add(tasksSect);
+            BuildSpeak(); // konuşma paneli, görevlerin üstünde (PhoneUI.Speak.cs)
             var list = E("list");
             tasksList = list;
             foreach (var k in GameConstants.Tasks)
@@ -703,6 +706,8 @@ namespace YourTurnBaby.UI
             bool frozen = S.minute < S.frozenUntil;
             Show(frozenTag, frozen);
             if (frozen) frozenTag.text = Loc.T("frozen", ("m", Mathf.CeilToInt(S.frozenUntil - S.minute)));
+
+            RefreshSpeak();
 
             // Ayrılık kartı
             bool sad = R.SepSad();
@@ -980,7 +985,7 @@ namespace YourTurnBaby.UI
                 row.sub.text = Loc.T("yours", ("m", Mathf.FloorToInt(e)));
                 if (e >= 30 && !night && k.id != "talk") row.sub2.text = Loc.Get(e < 60 ? "late" : "late2");
                 if (tired) row.sub3.text = Loc.Get("tiredPts");
-                row.button.text = Loc.T("do", ("p", Mathf.RoundToInt(pts)));
+                row.button.text = Loc.T(k.id == "talk" ? "speakBtn" : "do", ("p", Mathf.RoundToInt(pts)));
                 Show(row.button, true);
                 Show(row.dot, true);
             }
@@ -996,7 +1001,7 @@ namespace YourTurnBaby.UI
             {
                 row.sub.text = Loc.T("canSteal", ("name", ownerName)) + "  " + Loc.T("costR", ("n", (int)GameConstants.RestSteal));
                 if (tired) row.sub2.text = Loc.Get("tired");
-                row.button.text = Loc.T("steal", ("p", k.basePts + 5));
+                row.button.text = Loc.T(k.id == "talk" ? "speakBtn" : "steal", ("p", k.basePts + 5));
                 row.button.SetEnabled(!tired);
                 Show(row.button, true);
             }
@@ -1012,7 +1017,9 @@ namespace YourTurnBaby.UI
         {
             var st = S.Task(id);
             var pid = current;
-            if (st.isOpen && (st.owner == current || st.openFor >= GameConstants.StealAfter))
+            if (st.isOpen && id == "talk" && (st.owner == current || st.openFor >= GameConstants.StealAfter))
+                OpenSpeak(); // konuşma görevi: kelimeyi söyle (JS: data-a="talk")
+            else if (st.isOpen && (st.owner == current || st.openFor >= GameConstants.StealAfter))
                 RunGame(GameKind("do", id), () => R.DoTask(pid, id), ding: true);
             else R.RemindPartner(current, id);
             refreshTimer = 0;
@@ -1538,6 +1545,7 @@ namespace YourTurnBaby.UI
             popDo = B("", () =>
             {
                 var pid = current; var id = popTaskId;
+                if (id == "talk") { OpenSpeak(); return; }
                 RunGame(GameKind("do", id), () => R.DoTask(pid, id), ding: true);
                 refreshTimer = 0;
             }, "pill");
@@ -1557,7 +1565,7 @@ namespace YourTurnBaby.UI
         void RefreshPopup()
         {
             popTaskId = null;
-            if (tab == "care" && S.Parent(current).napUntil == 0)
+            if (tab == "care" && S.Parent(current).napUntil == 0 && speakFor != (int)current)
             {
                 foreach (var k in GameConstants.Tasks)
                 {
@@ -1580,8 +1588,9 @@ namespace YourTurnBaby.UI
             float e = t.openFor;
             float pts = (e < 30 || R.Night) ? def.basePts : e < 60 ? def.basePts / 2f : 0;
             if (S.Parent(current).rest < GameConstants.Tired) pts /= 2;
-            popText.text = e < 30 ? Loc.Get("popFast") : Loc.Get(e < 60 ? "late" : "late2");
-            popDo.text = Loc.T("do", ("p", Mathf.RoundToInt(pts)));
+            bool isT = popTaskId == "talk";
+            popText.text = isT ? Loc.Get("popTalk") : (e < 30 || R.Night) ? Loc.Get("popFast") : Loc.Get(e < 60 ? "late" : "late2");
+            popDo.text = Loc.T(isT ? "speakBtn" : "do", ("p", Mathf.RoundToInt(pts)));
         }
 
         // RefreshPopup'tan sonra: okul pencereleri (PhoneUI.School.cs)

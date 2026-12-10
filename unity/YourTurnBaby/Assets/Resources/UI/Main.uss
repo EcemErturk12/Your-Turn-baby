@@ -556,3 +556,23 @@ Button {
 .tutb-btn { border-radius: 20px; padding: 9px 16px; font-size: 14px; margin: 0 0 0 8px; border-width: 0; -unity-font-definition: resource("UI/Fonts/Inter-Bold"); }
 .tuts, .tutp { background-color: rgb(242, 242, 247); color: rgb(108, 108, 112); }
 .tutx { color: rgb(255, 255, 255); }
+
+/* ---------------- Konuşma paneli (JS: .speakp) ---------------- */
+.speakp {
+    background-color: rgb(255, 255, 255); border-radius: 12px; padding: 14px; margin-top: 10px;
+    border-width: 2px; align-items: stretch; flex-shrink: 0;
+}
+.speak-s { -unity-text-align: middle-center; }
+.speak-w { color: rgb(209, 68, 12); -unity-font-definition: resource("UI/Fonts/Inter-SemiBold"); }
+.speak-word {
+    font-size: 34px; color: rgb(28, 28, 30); -unity-text-align: middle-center;
+    margin: 4px 0 10px 0; white-space: normal; flex-shrink: 0;
+    -unity-font-definition: resource("UI/Fonts/Inter-Bold");
+}
+.speak-mic {
+    color: rgb(255, 255, 255); min-height: 50px; border-radius: 12px; border-width: 0;
+    font-size: 16px; margin: 0; flex-shrink: 0;
+    -unity-font-definition: resource("UI/Fonts/Inter-Bold");
+}
+.speak-heard { min-height: 20px; font-size: 13px; margin: 8px 0; color: rgb(108, 108, 112); -unity-text-align: middle-center; white-space: normal; flex-shrink: 0; }
+.speak-cancel { margin-top: 8px; align-self: center; }
