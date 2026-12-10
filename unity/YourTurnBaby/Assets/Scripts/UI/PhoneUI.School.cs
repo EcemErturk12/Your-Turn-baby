@@ -66,9 +66,9 @@ namespace YourTurnBaby.UI
             schNightText = L("", "card-text");
             schNightText.style.color = Hex("#c7c7cc");
             var nr = E("btn-row");
-            schStoryBtn = B("", () => { R.BedtimeStory(current); refreshTimer = 0; }, "pill");
+            schStoryBtn = B("", () => { if (R.CanBedtimeStory(current)) SoundManager.Play("page", 0.8f); R.BedtimeStory(current); refreshTimer = 0; }, "pill");
             schWarnBtn = B(Loc.Get("warnBtn"), () => { R.WarnKids(current); refreshTimer = 0; }, "pill");
-            schLampBtn = B("", () => { R.ToggleLamp(); refreshTimer = 0; }, "pill", "alt");
+            schLampBtn = B("", () => { R.ToggleLamp(); SoundManager.Play("r_click", 1f); refreshTimer = 0; }, "pill", "alt");
             nr.Add(schStoryBtn); nr.Add(schWarnBtn); nr.Add(schLampBtn);
             schNight.Add(schNightTitle); schNight.Add(schNightText); schNight.Add(nr);
             careView.Insert(careView.IndexOf(cam) + 1, schNight);
@@ -917,7 +917,11 @@ namespace YourTurnBaby.UI
             string t = GameRules.ItemDef(it.id).type;
             hw = new HomeworkState { forPid = current, k = k, type = t, started = Time.unscaledTime };
             if (t == "quiz" || t == "mc") hw.q = R.MakeQuestions(it);
-            if (t == "drive" || t == "attend") R.FinishItem(current, k); // web'deki gibi hemen tamamlanır, araba 3 sn gider
+            if (t == "drive" || t == "attend")
+            {
+                R.FinishItem(current, k); // web'deki gibi hemen tamamlanır, araba 3 sn gider
+                SoundManager.TaskSnd(SoundManager.Play("car", 0.6f), null, 4.5f);
+            }
             BuildHomework();
             refreshTimer = 0;
         }
@@ -927,6 +931,7 @@ namespace YourTurnBaby.UI
             var it = Sch.Item(k);
             if (!R.CanGoShow(current, it) || hw != null) return;
             R.ShowGo(current, k);
+            SoundManager.TaskSnd(SoundManager.Play("car", 0.6f), null, 4.5f);
             hw = new HomeworkState { forPid = current, k = k, type = "attend", show = true, started = Time.unscaledTime };
             BuildHomework();
             refreshTimer = 0;

@@ -67,6 +67,20 @@ namespace YourTurnBaby.UI
             // Partnerinle bağlan
             if (!d.solo) BuildPairing();
 
+            // Aile durumu: Birlikte / Ayrı (oyun başladıktan sonra, iki kişide)
+            if (R.S.started && !d.solo)
+            {
+                f = Field(Loc.Get("famSt"));
+                f.Add(Ops(
+                    Op(Loc.Get("famTog"), !d.sep, () => d.sep = false),
+                    Op(Loc.Get("famSep"), d.sep, () => d.sep = true)));
+                if (d.sep)
+                {
+                    string bn = string.IsNullOrWhiteSpace(d.baby) ? R.S.babyName : d.baby;
+                    f.Add(Lbl(Loc.T("famSepInfo", ("baby", bn)), "m-note"));
+                }
+            }
+
             // Bebeğin adı
             f = Field(Loc.Get("babyName"));
             f.Add(Input(d.baby, 16, v => d.baby = v));

@@ -143,6 +143,17 @@ namespace YourTurnBaby.Core
         public float at;
     }
 
+    // Ayrılık durumu (JS: S.sep). JsonUtility null tutamadığı için "on" bayrağı var.
+    [Serializable]
+    public class SepState
+    {
+        public bool on;              // hiç ayrılık yaşandı mı
+        public float at;             // ayrıldıkları dakika
+        public float heal;           // çocuğun toparlanması 0-100
+        public bool apart = true;    // hâlâ ayrılar mı (ayarlardan "Birlikte" seçilince false)
+        public float tA, tB;         // "Vakit geçir" tekrar ne zaman açılır (A ve B için)
+    }
+
     [Serializable]
     public class GameState
     {
@@ -194,6 +205,7 @@ namespace YourTurnBaby.Core
         // Okul dönemi (stage 3). Web'de S.sch; stage 3 değilse kullanılmaz.
         public SchoolState school = new SchoolState();
         public bool lamp;            // gece lambası (JS: S.lamp)
+        public SepState sep = new SepState(); // ayrılık (SeparationSystem.cs)
 
         // ---- Kolaylık metotları (veriyi değiştirmez, sadece bulur) ----
         public ParentState Parent(ParentId id)
@@ -211,6 +223,7 @@ namespace YourTurnBaby.Core
             if (string.IsNullOrEmpty(famCode)) famCode = GameConstants.NewFamilyCode();
             if (friends == null) friends = new List<FriendFamily>();
             if (school == null) school = new SchoolState();
+            if (sep == null) sep = new SepState();
         }
 
         public TaskState Task(string id)

@@ -42,6 +42,8 @@ namespace YourTurnBaby.Core
         public event Action<ParentId, Notification> Notified;   // bildirim geldi
         public event Action<BirthdayResult> BirthdayReached;     // bebek yaş aldı (doğum günü penceresi için)
         public event Action<string> TaskCompleted;               // bir görev bitti (ses/animasyon için)
+        public event Action<string> SoundCue;                    // kurallardan gelen ses: "car", "bell", "walk"
+        void Cue(string k) => SoundCue?.Invoke(k);
 
         readonly Random rng = new Random();
 
@@ -179,6 +181,7 @@ namespace YourTurnBaby.Core
             FriendStep();
             AgeStep();
             HygieneStep(dg);
+            SepStep(dg);   // ayrılık üzüntüsü (SeparationSystem.cs)
 
             if (S.stage == 3)
             {
@@ -413,6 +416,7 @@ namespace YourTurnBaby.Core
 
             AddPoints(pid, (int)Math.Round(pts));
             S.care += k.basePts;
+            SepHeal(2);    // her görev çocuğun toparlanmasına biraz yardım eder
             S.happy = Math.Min(HappyMax, S.happy + 8);
             if (own && st.missCount == 0) st.misses = 0;
 
