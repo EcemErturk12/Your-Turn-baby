@@ -63,7 +63,7 @@ Button {
 /* Test çubuğu (web: .top .seg) */
 .cfg { flex-shrink: 0; padding: 4px 12px 8px 12px; background-color: rgb(236, 231, 225); }
 .cfg-row { flex-shrink: 0; flex-direction: row; background-color: rgb(220, 213, 205); border-radius: 10px; padding: 3px; margin-top: 6px; }
-.seg-btn { flex-grow: 1; flex-shrink: 0; flex-basis: 0; min-height: 34px; border-radius: 8px; font-size: 13px; padding: 0 6px; }
+.seg-btn { flex-grow: 1; flex-shrink: 0; flex-basis: 0; min-height: 34px; border-radius: 8px; font-size: 13px; padding: 0 6px; white-space: normal; }
 .seg-btn.on { background-color: rgb(255, 255, 255); -unity-font-definition: resource("UI/Fonts/Inter-Bold"); }
 .switch-btn {
     background-color: rgb(28, 28, 30);
@@ -576,3 +576,30 @@ Button {
 }
 .speak-heard { min-height: 20px; font-size: 13px; margin: 8px 0; color: rgb(108, 108, 112); -unity-text-align: middle-center; white-space: normal; flex-shrink: 0; }
 .speak-cancel { margin-top: 8px; align-self: center; }
+
+/* ---------------- Koyu tema (JS: .dk) ----------------
+   PhoneUI, Ayarlar'daki Görünüm seçimine göre en dış kutuya "dk" ekler.
+   Otomatik: oyun saati 21:00-07:00 arası koyu. */
+.dk .screen { background-color: rgb(0, 0, 0); color: rgb(242, 242, 247); }
+.dk .chip { background-color: rgb(44, 44, 46); color: rgb(255, 255, 255); }
+.dk .tabs { background-color: rgba(18, 18, 20, 0.93); border-color: rgba(255, 255, 255, 0.12); }
+.dk .banner { background-color: rgba(44, 44, 46, 0.94); color: rgb(242, 242, 247); }
+.dk .st, .dk .list, .dk .card, .dk .speakp, .dk .pcard, .dk .mcard { background-color: rgb(28, 28, 30); color: rgb(242, 242, 247); }
+.dk .st-label, .dk .sect, .dk .card-text, .dk .card-label, .dk .speak-heard, .dk .hello-sub, .dk .m-note { color: rgb(152, 152, 159); }
+.dk .it-sub { color: rgb(142, 142, 147); }
+.dk .it { border-color: rgb(56, 56, 58); }
+.dk .bar, .dk .cgp { background-color: rgb(58, 58, 60); }
+.dk .pill.alt { background-color: rgb(58, 58, 60); color: rgb(242, 242, 247); }
+.dk .alert { background-color: rgb(58, 42, 18); color: rgb(255, 217, 168); }
+.dk .typ-input > .unity-text-field__input,
+.dk .typ-input > #unity-text-input { background-color: rgb(44, 44, 46); color: rgb(255, 255, 255); border-color: rgb(72, 72, 74); }
+.dk .pop { background-color: rgba(0, 0, 0, 0.67); }
+.dk .m-ok { background-color: rgb(15, 43, 24); }
+.dk .m-op { color: rgb(28, 28, 30); }
+.dk .speak-word { color: rgb(242, 242, 247); }
+.dk .cg { background-color: rgb(27, 30, 46); color: rgb(255, 255, 255); }
+.dk .cgs { background-color: rgba(255, 255, 255, 0.06); }
+/* Renkli kartlar (sınırsız enerji, ayrılık) açık renkte kalır, yazıları koyu */
+.dk .card.unl { background-color: rgb(255, 248, 214); color: rgb(28, 28, 30); }
+.dk .card.sep { background-color: rgb(246, 236, 251); color: rgb(28, 28, 30); }
+.dk .card.unl .card-text, .dk .card.sep .card-text { color: rgb(108, 108, 112); }

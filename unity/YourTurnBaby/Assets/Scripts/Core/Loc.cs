@@ -268,6 +268,7 @@ namespace YourTurnBaby.Core
             { "eyeHome", "Yanındasın" },
             { "roomBaby", "Bebek odası · {t}°C" },
             { "dayN", "Gün {n}" },
+            { "u_setup", "Kurulum" }, { "u_solo", "Tek kişi" }, { "u_duo", "İki kişi" },
             { "happyL", "Mutluluk" }, { "restL", "Dinlenme" }, { "hunL", "Tokluk" }, { "slpL", "Uyku" },
             { "hygL", "Hijyen" }, { "pts", "puan" }, { "growL", "Doğum gününe" }, { "dLeft", "{n} gün" },
             { "bondB", "{baby} ile bağın" },
@@ -317,8 +318,33 @@ namespace YourTurnBaby.Core
                 if (key == "c_custom" || key == "i_custom") return Custom;
                 if (key == "sh_custom") return Custom + Get("shSuf");
             }
+            // Seçili dilde varsa onu, yoksa Türkçesini ver
+            if (Lang == "en" && en.TryGetValue(key, out var e)) return e;
+            if (Lang == "de" && de.TryGetValue(key, out var g)) return g;
             return tr.TryGetValue(key, out var s) ? s : key;
         }
+
+        // ---------------------------------------------------------------
+        // Dil: "tr", "en" ya da "de" (JS: lang). Ayarlar'dan değişir,
+        // telefon kapanıp açılınca da hatırlanır.
+        // ---------------------------------------------------------------
+        public static string Lang = "tr";
+        public static readonly string[] Langs = { "tr", "en", "de" };
+
+        public static void SetLang(string lang)
+        {
+            Lang = lang == "en" || lang == "de" ? lang : "tr";
+        }
+
+        // Konuşma tanıma için dil kodu
+        public static string SpeechLocale => Lang == "en" ? "en-US" : Lang == "de" ? "de-DE" : "tr-TR";
+
+        // Dile göre değişen listeler
+        public static EvText[] Ev => Lang == "en" ? EvEn : Lang == "de" ? EvDe : EvTr;
+        public static string[] Kids => Lang == "en" ? KidsEn : Lang == "de" ? KidsDe : KidsTr;
+        public static string[] Story => Lang == "en" ? StoryEn : Lang == "de" ? StoryDe : StoryTr;
+        public static string[] Words => Lang == "en" ? WordsEn : Lang == "de" ? WordsDe : WordsTr;
+        public static Dictionary<string, string[][]> QuestionBank => Lang == "en" ? QuestionBankEn : Lang == "de" ? QuestionBankDe : QuestionBankTr;
 
         // Kendi yazılan kursun adı. GameRules kurs eklenince ve oyun açılınca doldurur.
         public static string Custom = "";
@@ -353,7 +379,7 @@ namespace YourTurnBaby.Core
             text = text.Replace("{baby}", s.babyName);
             if (e.from >= 0) text = text.Replace("{name}", s.Parent((ParentId)e.from).name);
             text = text.Replace("{n}", e.n.ToString());
-            text = text.Replace("{w}", e.n >= 0 && e.n < GameConstants.Words.Length ? GameConstants.Words[e.n] : "");
+            text = text.Replace("{w}", e.n >= 0 && e.n < Loc.Words.Length ? Loc.Words[e.n] : "");
             text = text.Replace("{m}", Get("sm_" + e.task));
             text = text.Replace("{txt}", e.text ?? "");
             text = text.Replace("{fam}", e.text ?? "");

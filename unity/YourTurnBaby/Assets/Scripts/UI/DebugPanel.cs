@@ -48,7 +48,7 @@ namespace YourTurnBaby.UI
             GUILayout.Label($"Mutluluk {s.happy:0}   Tokluk {s.hunger:0}   Uyku {s.sleep:0}   Temizlik {s.hygiene:0}   Yüz: {rules.Mood()}", label);
             GUILayout.Label("Sevdikleri: " + string.Join(", ", s.likes.ConvertAll(x => Loc.Get("in_" + x))), label);
             if (s.wordBubbleUntil > s.minute && s.lastWord >= 0)
-                GUILayout.Label($"\"{GameConstants.Words[s.lastWord]}!\"", title);
+                GUILayout.Label($"\"{Loc.Words[s.lastWord]}!\"", title);
 
             // ---- Görevler ----
             GUILayout.Space(10);

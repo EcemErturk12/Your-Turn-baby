@@ -23,13 +23,13 @@ namespace YourTurnBaby.Core
         }
 
         // Sıradaki öğretilecek kelime (JS: target)
-        public static string Target(GameState s) => GameConstants.Words[s.words % GameConstants.Words.Length];
+        public static string Target(GameState s) => Loc.Words[s.words % Loc.Words.Length];
 
         // Küçük harfe çevir, harf ve rakam dışındakileri boşluk yap (JS: norm)
         public static string Norm(string t)
         {
             if (string.IsNullOrEmpty(t)) return "";
-            string low = t.ToLower(Tr).Normalize(NormalizationForm.FormC);
+            string low = t.ToLower(Loc.Lang == "tr" ? Tr : CultureInfo.InvariantCulture).Normalize(NormalizationForm.FormC);
             var sb = new StringBuilder();
             foreach (char c in low) sb.Append(char.IsLetterOrDigit(c) ? c : ' ');
             return string.Join(" ", sb.ToString().Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries));

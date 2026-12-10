@@ -30,7 +30,7 @@ namespace YourTurnBaby.Core
         public void SendQuickMessage(ParentId pid, int index)
         {
             if (index < 0 || index >= GameConstants.QuickMessages.Length) return;
-            SendMessage(pid, GameConstants.QuickMessages[index]);
+            SendMessage(pid, Loc.Get("mq" + (index + 1))); // seçili dilde
         }
 
         public int UnreadCount(ParentId pid)

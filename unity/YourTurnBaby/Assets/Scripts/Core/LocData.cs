@@ -31,7 +31,7 @@ namespace YourTurnBaby.Core
         }
 
         // Çocuğun soruları (11 tane, sırası EVEFF ile aynı)
-        public static readonly EvText[] Ev =
+        static readonly EvText[] EvTr =
         {
             new EvText("Arkadaşım Ela cumartesi doğum günü yapıyor. Gidebilir miyim?", new[] { new[] { "Tabii, ben götürürüm", "Partide çok eğlendi, yeni arkadaşlar edindi.", "Tamam, {your} götürsün" }, new[] { "Bu hafta olmaz", "Biraz üzüldü ama anladı." } }),
             new EvText("Okulda bir çocuk benimle dalga geçiyor…", new[] { new[] { "Öğretmenine birlikte söyleyelim", "Öğretmen konuştu, dalga geçme bitti." }, new[] { "Sen de ona karşılık ver", "Kavga çıktı, okuldan uyarı geldi." }, new[] { "Seni çok seviyoruz, bunu konuşalım", "Rahatladı, kendini güvende hissetti." } }),
@@ -47,13 +47,13 @@ namespace YourTurnBaby.Core
         };
 
         // Rastgele sınıf arkadaşı isimleri (JS: L.tr.kids)
-        public static readonly string[] Kids = { "Can", "Ela", "Ege", "Nil", "Defne" };
+        static readonly string[] KidsTr = { "Can", "Ela", "Ege", "Nil", "Defne" };
 
         // Okuma ödevindeki 3 sayfalık hikaye (JS: L.tr.story)
-        public static readonly string[] Story = { "Küçük bir tavşan ormanda kaybolmuş.", "Bilge bir baykuş ona eve giden yolu göstermiş.", "Tavşan eve dönünce annesine sımsıkı sarılmış." };
+        static readonly string[] StoryTr = { "Küçük bir tavşan ormanda kaybolmuş.", "Bilge bir baykuş ona eve giden yolu göstermiş.", "Tavşan eve dönünce annesine sımsıkı sarılmış." };
 
         // Test ödevlerinin soru bankası: [soru, doğru, yanlış1, yanlış2] (JS: L.tr.qb)
-        public static readonly Dictionary<string, string[][]> QuestionBank = new Dictionary<string, string[][]>
+        static readonly Dictionary<string, string[][]> QuestionBankTr = new Dictionary<string, string[][]>
         {
             { "sci", new[] { new[] { "Hangisi bir memelidir?", "Kedi", "Kartal", "Balık" }, new[] { "Su kaç derecede kaynar?", "100", "50", "10" }, new[] { "Bitkiler besinini neyle yapar?", "Güneş ışığı", "Rüzgar", "Kum" }, new[] { "Hangisi bir gezegendir?", "Mars", "Ay", "Güneş" } } },
             { "eng", new[] { new[] { "Elma =?", "apple", "table", "red" }, new[] { "Kedi =?", "cat", "dog", "cow" }, new[] { "Kırmızı =?", "red", "blue", "green" }, new[] { "Kitap =?", "book", "bag", "bed" } } },
