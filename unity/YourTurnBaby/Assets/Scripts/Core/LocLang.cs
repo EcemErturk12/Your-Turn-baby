@@ -829,6 +829,7 @@ namespace YourTurnBaby.Core
             { "u_setup", "Setup" },
             { "u_solo", "Solo" },
             { "u_duo", "Two players" },
+            { "micWhy", "Your phone will now ask for microphone access so the game can hear the word you say." },
         };
 
         static readonly EvText[] EvEn =
@@ -1673,6 +1674,7 @@ namespace YourTurnBaby.Core
             { "u_setup", "Einrichtung" },
             { "u_solo", "Allein" },
             { "u_duo", "Zu zweit" },
+            { "micWhy", "Dein Handy fragt jetzt nach dem Mikrofon, damit das Spiel das Wort hören kann, das du sagst." },
         };
 
         static readonly EvText[] EvDe =
