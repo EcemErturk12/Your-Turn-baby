@@ -503,7 +503,7 @@ PlayerSettings:
   enableCrashReportAPI: 0
   cameraUsageDescription: 
   locationUsageDescription: 
-  microphoneUsageDescription: "Bebeğe kelime öğretirken sesini duymak için mikrofon kullanılır."
+  microphoneUsageDescription: The microphone is used to hear you while you teach the baby words.
   bluetoothUsageDescription: 
   macOSTargetOSVersion: 12.0
   switchNMETAOverride: 

@@ -269,6 +269,8 @@ namespace YourTurnBaby.Core
             { "roomBaby", "Bebek odası · {t}°C" },
             { "dayN", "Gün {n}" },
             { "u_setup", "Kurulum" }, { "u_solo", "Tek kişi" }, { "u_duo", "İki kişi" },
+            // Mikrofonu ilk açışta gösterilen not (iPhone/Android izin penceresinden önce)
+            { "micWhy", "Söylediğin kelimeyi duymak için telefon şimdi mikrofon izni isteyecek." },
             { "happyL", "Mutluluk" }, { "restL", "Dinlenme" }, { "hunL", "Tokluk" }, { "slpL", "Uyku" },
             { "hygL", "Hijyen" }, { "pts", "puan" }, { "growL", "Doğum gününe" }, { "dLeft", "{n} gün" },
             { "bondB", "{baby} ile bağın" },

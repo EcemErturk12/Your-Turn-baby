@@ -20,7 +20,7 @@ namespace YourTurnBaby.UI
         bool speechHooked;
 
         VisualElement speakBox, micRow;
-        Label speakWord, heardLbl, noMicLbl;
+        Label speakWord, heardLbl, noMicLbl, micWhyLbl;
         Button micBtn;
         TextField speakInput;
 
@@ -30,6 +30,11 @@ namespace YourTurnBaby.UI
             speakBox.Add(L(Loc.Get("speakT"), "card-text", "speak-s"));
             speakWord = L("", "speak-word");
             speakBox.Add(speakWord);
+
+            // Mikrofon izni henüz sorulmadıysa: oyunun dilinde kısa açıklama.
+            // (Telefonun kendi izin penceresi telefonun diliyle çıkar, onu oyun değiştiremez.)
+            micWhyLbl = L(Loc.Get("micWhy"), "card-text", "speak-s");
+            speakBox.Add(micWhyLbl);
 
             micBtn = B("", ToggleMic, "speak-mic");
             speakBox.Add(micBtn);
@@ -90,9 +95,17 @@ namespace YourTurnBaby.UI
         {
             if (SpeechInput.Listening) { SpeechInput.Stop(); refreshTimer = 0; return; }
             heardText = ""; heardWrong = heardNoMic = false;
+            PlayerPrefs.SetInt(MicAskedKey, 1);   // açıklama bir kez gösterilir
             SpeechInput.Start(Loc.SpeechLocale);
             refreshTimer = 0;
         }
+
+        const string MicAskedKey = "ytb-micask";
+
+        // Sadece telefonda ve izin daha önce hiç sorulmadıysa true
+        static bool MicNeedsAsk =>
+            (Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer)
+            && PlayerPrefs.GetInt(MicAskedKey, 0) == 0;
 
         void SayTyped()
         {
@@ -144,6 +157,7 @@ namespace YourTurnBaby.UI
             bool avail = SpeechInput.Available;
             Show(micBtn, avail);
             Show(noMicLbl, !avail);
+            Show(micWhyLbl, avail && MicNeedsAsk);
             micBtn.text = Loc.Get(SpeechInput.Listening ? "listening" : "mic");
             micBtn.style.backgroundColor = Accent;
             micBtn.EnableInClassList("on", SpeechInput.Listening);
