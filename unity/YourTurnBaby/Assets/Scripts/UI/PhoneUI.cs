@@ -120,7 +120,12 @@ namespace YourTurnBaby.UI
             input += " yeni-InputSystem";
 #endif
             Debug.Log("PhoneUI hazır. Girdi:" + (input == "" ? " yok" : input));
-            root.RegisterCallback<PointerDownEvent>(ev => Debug.Log("PhoneUI tıklama aldı: " + ev.position), TrickleDown.TrickleDown);
+            root.RegisterCallback<PointerDownEvent>(ev =>
+            {
+                var hit = ev.target as VisualElement;
+                string what = hit is Button b ? "buton '" + b.text + "'" : hit is TextElement t ? "yazı '" + t.text + "'" : (hit?.GetType().Name ?? "?");
+                Debug.Log("PhoneUI tıklama aldı: " + ev.position + " -> " + what);
+            }, TrickleDown.TrickleDown);
         }
 
         float refreshTimer;
@@ -225,7 +230,12 @@ namespace YourTurnBaby.UI
             bar.Add(sbarTime);
             bar.Add(switchBtn);
             var right = E("sbar-right");
-            right.Add(B("Ayarlar", () => Show(cfgBar, cfgBar.ClassListContains("hidden")), "cfg-btn"));
+            right.Add(B("Ayarlar", () =>
+            {
+                cfgOpen = !cfgOpen;
+                cfgBar.style.display = cfgOpen ? DisplayStyle.Flex : DisplayStyle.None;
+                Debug.Log("Ayarlar " + (cfgOpen ? "açıldı" : "kapandı"));
+            }, "cfg-btn"));
             bar.Add(right);
             screen.Add(bar);
             BuildCfgBar();
@@ -236,12 +246,14 @@ namespace YourTurnBaby.UI
         // Saat satırındaki "Ayarlar" butonu açıp kapatır.
         // ---------------------------------------------------------------
         VisualElement cfgBar;
+        bool cfgOpen;
         readonly Button[] speedBtns = new Button[3];
         Button soloBtn;
 
         void BuildCfgBar()
         {
-            cfgBar = E("cfg", "hidden");
+            cfgBar = E("cfg");
+            cfgBar.style.display = DisplayStyle.None;
             var row1 = E("cfg-row");
             string[] names = { "Gerçek", "1 sn = 1 dk", "1 sn = 10 dk" };
             for (int i = 0; i < 3; i++)
