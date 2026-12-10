@@ -61,6 +61,24 @@ namespace YourTurnBaby.UI.MiniGames
             Stage.Add(finger);
         }
 
+        // Bebek kıkırdar: en çok 0.9 sn'de bir, önceki bitmeden yenisi çalmaz (JS: laugh)
+        AudioSource coo;
+        float lastLaugh = -10;
+
+        void Laugh()
+        {
+            if (T - lastLaugh < 0.9f) return;
+            lastLaugh = T;
+            if (coo != null && coo.isPlaying) return;
+            coo = SoundManager.Play("coo" + UnityEngine.Random.Range(1, 6), 0.75f);
+        }
+
+        protected override void OnClose()
+        {
+            SoundManager.Stop(coo);
+            coo = null;
+        }
+
         void SetOver()
         {
             over = true;
@@ -83,6 +101,7 @@ namespace YourTurnBaby.UI.MiniGames
             }
             tk++;
             face.SetBase("happy");
+            Laugh();
             Burst(p, 3);
             if (tk % 3 == 0) Pop(new Vector2(p.x, p.y - 24), Txt("pGig"), true);
             Prog(Mathf.Min(0.65f, tk / 12f * 0.65f));
@@ -115,6 +134,7 @@ namespace YourTurnBaby.UI.MiniGames
                 if (Dist(q, new Vector2(fx, 322)) < 26)
                 {
                     toes++;
+                    Laugh();
                     legKickAt[i] = T;
                     Burst(p, 5);
                     Prog(0.65f + toes / 4f * 0.35f);

@@ -184,6 +184,7 @@ namespace YourTurnBaby.UI.MiniGames
         protected void Miss(Vector2 p, string key)
         {
             Misses++;
+            SoundManager.Sfx("bad");
             missLabel.text = Txt("cgMiss", ("n", Misses));
             shakeLeft = 0.35f;
             if (key != null) Pop(p, Txt(key), false);
@@ -192,6 +193,7 @@ namespace YourTurnBaby.UI.MiniGames
 
         protected void Good(Vector2 p, string key = null)
         {
+            SoundManager.Sfx("ding");
             Burst(p, 7);
             if (key != null) Pop(new Vector2(p.x, p.y - 20), Txt(key), true);
         }
@@ -315,6 +317,7 @@ namespace YourTurnBaby.UI.MiniGames
             float secs = T;
             int stars = Mathf.Clamp(3 - Misses - (secs > Par ? 1 : 0) + Bonus, 1, 3);
             face?.SetBase("happy");
+            SoundManager.Sfx("win");
 
             var ok = new VisualElement();
             ok.AddToClassList("cgok");

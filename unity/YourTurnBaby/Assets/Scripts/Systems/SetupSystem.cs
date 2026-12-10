@@ -27,6 +27,7 @@ namespace YourTurnBaby.Core
         public string theme;
         public string nameA, nameB;
         public Look lookA, lookB;
+        public bool sep;                 // aile durumu: true = ayrı (sadece oyun başladıktan sonra, iki kişide)
 
         public Look LookOf(ParentId p) => p == ParentId.A ? lookA : lookB;
     }
@@ -46,6 +47,7 @@ namespace YourTurnBaby.Core
                 nameB = S.solo ? "Partner" : S.parentB.name,
                 lookA = S.parentA.look.Copy(),
                 lookB = S.parentB.look.Copy(),
+                sep = Apart(),
             };
         }
 
@@ -93,6 +95,8 @@ namespace YourTurnBaby.Core
                 S.parentB.look = d.lookA.Copy();
             }
             SetSolo(d.solo);
+            // Oyun zaten başlamışsa ve iki kişiyseniz "Aile durumu" seçimi uygulanır
+            if (S.started && !S.solo) ApplySep(d.sep);
             S.started = true;
         }
     }

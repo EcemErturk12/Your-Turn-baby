@@ -374,6 +374,10 @@ Button {
     -unity-font-definition: resource("UI/Fonts/Inter-Bold");
 }
 .unl { border-width: 2px; border-color: rgb(255, 214, 10); background-color: rgb(255, 248, 214); }
+/* Ayrılık kartı (mor) */
+.sep { border-width: 2px; border-color: rgb(175, 82, 222); background-color: rgb(246, 236, 251); }
+.sep-head { flex-direction: row; justify-content: space-between; margin-top: 8px; font-size: 12px; -unity-font-style: bold; flex-shrink: 0; }
+.sep-fill { background-color: rgb(175, 82, 222); }
 .unl-btn { background-color: rgb(255, 214, 10); color: rgb(28, 28, 30); }
 
 .nap {
@@ -493,3 +497,62 @@ Button {
     border-color: rgb(207, 227, 247);
 }
 .cgdrop { position: absolute; width: 5px; height: 12px; border-radius: 3px; background-color: rgb(95, 180, 240); }
+
+/* ---------------- Doğum günü penceresi (JS: .bdx) ---------------- */
+.bdx {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+    padding: 70px 22px 40px 22px;
+    overflow: hidden;
+    -unity-background-scale-mode: scale-and-crop;
+    justify-content: space-between;
+}
+.bd-cf { position: absolute; top: -24px; width: 8px; height: 14px; border-radius: 2px; }
+.bd-bal { position: absolute; bottom: -90px; width: 44px; height: 90px; -unity-background-scale-mode: scale-to-fit; }
+.bd-mid { flex-grow: 1; justify-content: center; align-items: stretch; flex-shrink: 1; }
+.bd-por { width: 230px; height: 200px; align-self: center; flex-shrink: 0; }
+.bd-por-img { position: absolute; left: 0; right: 0; top: 0; bottom: 0; -unity-background-scale-mode: scale-to-fit; }
+.bd-cake { width: 150px; height: 113px; margin-top: 6px; align-self: center; flex-shrink: 0; -unity-background-scale-mode: scale-to-fit; }
+.bd-title { font-size: 38px; color: rgb(255, 255, 255); -unity-text-align: middle-center; margin: 8px 0 4px 0; white-space: normal; -unity-font-definition: resource("UI/Fonts/Inter-ExtraBold"); flex-shrink: 0; }
+.bd-sub { font-size: 16px; color: rgba(255, 255, 255, 0.9); -unity-text-align: middle-center; flex-shrink: 0; }
+.bd-gifts { margin-top: 12px; flex-shrink: 0; }
+.bd-gift { font-size: 14px; color: rgb(255, 255, 255); background-color: rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 7px 10px; margin-bottom: 6px; -unity-text-align: middle-center; white-space: normal; flex-shrink: 0; }
+.bd-like { font-size: 14px; color: rgba(255, 255, 255, 0.85); -unity-text-align: middle-center; white-space: normal; flex-shrink: 0; }
+.bd-go {
+    background-color: rgb(255, 255, 255); color: rgb(74, 42, 99);
+    border-radius: 14px; min-height: 52px; font-size: 17px;
+    border-width: 0; margin: 0; flex-shrink: 0;
+    -unity-font-definition: resource("UI/Fonts/Inter-ExtraBold");
+}
+
+/* ---------------- İlk açılış rehberi (JS: .tut) ---------------- */
+.tut { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.tut.dim { background-color: rgba(0, 0, 0, 0.67); justify-content: center; padding: 0 16px; }
+.tut-dim { position: absolute; background-color: rgba(0, 0, 0, 0.67); }
+.tuthl {
+    position: absolute; border-radius: 18px;
+    border-width: 3px; border-color: rgb(255, 214, 10);
+}
+.tutarr { position: absolute; align-items: center; }
+.tutarr-tag {
+    font-size: 12px; color: rgb(28, 28, 30); background-color: rgb(255, 214, 10);
+    border-radius: 10px; padding: 2px 8px;
+    -unity-font-definition: resource("UI/Fonts/Inter-ExtraBold");
+}
+.tutc {
+    position: absolute; left: 16px; right: 16px;
+    background-color: rgb(255, 255, 255); border-radius: 22px; padding: 16px;
+}
+.tutc.up { top: 56px; }
+.tutc.down { bottom: 96px; }
+.tutc.mid { position: relative; left: 0; right: 0; }
+.tutn { flex-direction: row; align-items: center; flex-shrink: 0; }
+.tutn-num { font-size: 12px; color: rgb(142, 142, 147); margin-right: 4px; -unity-font-definition: resource("UI/Fonts/Inter-Bold"); }
+.tutn-dot { width: 7px; height: 7px; border-radius: 4px; background-color: rgb(209, 209, 214); margin-right: 5px; }
+.tutn-dot.on { width: 18px; }
+.tutn-dot.was { background-color: rgb(161, 161, 166); }
+.tutc-title { font-size: 18px; color: rgb(28, 28, 30); margin-top: 6px; white-space: normal; -unity-font-definition: resource("UI/Fonts/Inter-ExtraBold"); }
+.tutc-text { font-size: 15px; color: rgb(28, 28, 30); margin: 8px 0 12px 0; white-space: normal; }
+.tutb { flex-direction: row; justify-content: flex-end; flex-shrink: 0; }
+.tutb-btn { border-radius: 20px; padding: 9px 16px; font-size: 14px; margin: 0 0 0 8px; border-width: 0; -unity-font-definition: resource("UI/Fonts/Inter-Bold"); }
+.tuts, .tutp { background-color: rgb(242, 242, 247); color: rgb(108, 108, 112); }
+.tutx { color: rgb(255, 255, 255); }

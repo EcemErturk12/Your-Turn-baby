@@ -128,6 +128,7 @@ namespace YourTurnBaby.Core
                 float to = Math.Min(S.minute + fr.dur, fr.back);
                 if (to - S.minute < 20 || CamMode() != "room") return;
                 s.outing = new Outing { on = true, fr = fr, i = i, from = S.minute, to = to };
+                Cue("walk"); // ayak sesleri
                 BothV("nOutGo", -1, "fr", fr.n, "back", TimeUtil.Format(to));
                 return;
             }
@@ -239,7 +240,7 @@ namespace YourTurnBaby.Core
             if (!SchoolDay()) return;
             if (s.lunch.d != d) s.lunch = new Lunchbox { d = d, st = "todo" };
             var l = s.lunch;
-            if (mm >= 870 && mm < 900 && s.bellD != d) s.bellD = d; // okul zili (ses Bölüm 6'da)
+            if (mm >= 870 && mm < 900 && s.bellD != d) { s.bellD = d; Cue("bell"); } // okul zili
             if (l.st == "todo" && mm >= 390 && !l.warn)
             {
                 l.warn = true;
@@ -297,7 +298,7 @@ namespace YourTurnBaby.Core
                 }
             }
             var c = s.care2;
-            if (c.on && !c.gone && S.minute >= c.from && S.minute < c.to) c.gone = true;
+            if (c.on && !c.gone && S.minute >= c.from && S.minute < c.to) { c.gone = true; Cue("car"); }
             if (c.on && S.minute >= c.to)
             {
                 s.care2 = new FriendCare();
@@ -368,7 +369,7 @@ namespace YourTurnBaby.Core
             CareStep();
             var s = Sch;
             var z = s.sleep;
-            if (z.on && !z.gone && S.minute >= z.from && S.minute < z.to) z.gone = true;
+            if (z.on && !z.gone && S.minute >= z.from && S.minute < z.to) { z.gone = true; Cue("car"); }
 
             // Misafir çocukla gece uyumazlarsa
             int hh = HourNow;
@@ -439,6 +440,7 @@ namespace YourTurnBaby.Core
             s.kh = Math.Min(100, s.kh + 5);
             KidSay("kHomeN", 240, (int)pid);
             Notify(Other(pid), "nFetched", "", (int)pid);
+            Cue("car");
         }
 
         // Telefonda sakinleştir: %60 şans, her ebeveyn bir kez dener (JS: calmKid)

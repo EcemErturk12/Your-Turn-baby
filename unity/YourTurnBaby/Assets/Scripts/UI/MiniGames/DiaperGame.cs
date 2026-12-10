@@ -90,6 +90,7 @@ namespace YourTurnBaby.UI.MiniGames
         void Advance()
         {
             var g = StepEl(step);
+            SoundManager.Sfx("rip"); // bez bandı sesi
             g.EnableInClassList("cg-cur", false);
             // Parça yerine oturur (JS: .done)
             if (step == 1) { g.style.translate = new Translate(0, -50 * K); g.style.scale = new Scale(new Vector3(1, 0.62f, 1)); }

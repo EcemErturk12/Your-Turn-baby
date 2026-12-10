@@ -66,6 +66,7 @@ namespace YourTurnBaby.UI.MiniGames
             if (!duckHit && r.Contains(p))
             {
                 duckHit = true;
+                SoundManager.Sfx("quack");
                 Down = false;
                 Bonus = Mathf.Min(1, Bonus + 1);
                 Pop(new Vector2(r.x + 20, r.y), Txt("bDuck"), true);

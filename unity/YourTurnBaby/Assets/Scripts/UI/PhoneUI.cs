@@ -83,6 +83,7 @@ namespace YourTurnBaby.UI
                 else panelSettings.themeStyleSheet = theme;
             }
 
+            SetupSound(); // sesler (PhoneUI.Sound.cs)
             doc = gameObject.AddComponent<UIDocument>();
             doc.panelSettings = panelSettings;
 
@@ -141,9 +142,11 @@ namespace YourTurnBaby.UI
             // GameClock "Yeni oyun" yaparsa kurallar nesnesi değişir, tekrar dinle
             if (subscribedTo != R)
             {
-                if (subscribedTo != null) subscribedTo.Notified -= OnNotified;
+                if (subscribedTo != null) { subscribedTo.Notified -= OnNotified; subscribedTo.BirthdayReached -= OnBirthday; subscribedTo.SoundCue -= OnSoundCue; }
                 subscribedTo = R;
+                subscribedTo.SoundCue += OnSoundCue;
                 subscribedTo.Notified += OnNotified;
+                subscribedTo.BirthdayReached += OnBirthday; // doğum günü penceresi (PhoneUI.Birthday.cs)
                 if (S.solo) current = ParentId.A;
             }
 
@@ -160,6 +163,9 @@ namespace YourTurnBaby.UI
                 if (game.Closed) game = null;
             }
             TickHomework();
+            TickBirthday(Time.unscaledDeltaTime);
+            TickSound();
+            TickTutorial(Time.unscaledDeltaTime);
             GameClock.Instance.holdForUI = setup != null || adItem != null;
 
             refreshTimer -= Time.deltaTime;
@@ -179,7 +185,7 @@ namespace YourTurnBaby.UI
 
         void OnDestroy()
         {
-            if (subscribedTo != null) subscribedTo.Notified -= OnNotified;
+            if (subscribedTo != null) { subscribedTo.Notified -= OnNotified; subscribedTo.BirthdayReached -= OnBirthday; subscribedTo.SoundCue -= OnSoundCue; }
         }
 
         // iPhone çentiği ve Android kamera deliği için üst/alt boşluk
@@ -268,7 +274,7 @@ namespace YourTurnBaby.UI
         VisualElement cfgBar;
         bool cfgOpen;
         readonly Button[] speedBtns = new Button[3];
-        Button soloBtn, schoolBtn;
+        Button soloBtn, schoolBtn, sndBtn;
 
         void BuildCfgBar()
         {
@@ -314,6 +320,10 @@ namespace YourTurnBaby.UI
             cfgBar.Add(row2);
             var row3 = E("cfg-row");
             row3.Add(schoolBtn);
+            // Ses aç/kapa (JS: #snd butonu)
+            sndBtn = B("", () => { SoundManager.On = !SoundManager.On; RefreshCfgBar(); }, "seg-btn");
+            row3.Add(sndBtn);
+            row3.Add(B(Loc.Get("cg_tutAgain"), OpenTutorial, "seg-btn"));
             cfgBar.Add(row3);
             screen.Add(cfgBar);
         }
@@ -336,9 +346,10 @@ namespace YourTurnBaby.UI
             return null;
         }
 
-        void RunGame(string kind, Action act)
+        void RunGame(string kind, Action act, bool ding = false)
         {
-            if (kind == null || game != null) { act(); refreshTimer = 0; return; }
+            // mini oyunu olmayan görevde "ding" sesi (JS: fire içindeki sfx("ding"))
+            if (kind == null || game != null) { act(); if (ding) SoundManager.Sfx("ding"); refreshTimer = 0; return; }
             var pid = current;
             MiniGame g; string title;
             switch (kind)
@@ -363,6 +374,7 @@ namespace YourTurnBaby.UI
         void OpenSetup()
         {
             if (setup != null) return;
+            setupWasStarted = S.started; // ilk kurulum mu? (rehber için)
             setup = new SetupView(R, CloseSetup);
             root.Add(setup.Root); // her şeyin üstünde, tüm ekranı kaplar
             GameClock.Instance.holdForUI = true;
@@ -373,6 +385,7 @@ namespace YourTurnBaby.UI
             if (setup == null) return;
             setup.Root.RemoveFromHierarchy();
             setup = null;
+            TutorialAfterSetup(); // ilk kez başladıysa rehberi aç (PhoneUI.Tutorial.cs)
             GameClock.Instance.holdForUI = false;
             current = ParentId.A;
             popDismissedFor.Clear();
@@ -385,6 +398,8 @@ namespace YourTurnBaby.UI
             for (int i = 0; i < 3; i++) speedBtns[i].EnableInClassList("on", S.speedIndex == i);
             soloBtn.text = S.solo ? "Tek kişi" : "İki kişi";
             schoolBtn.text = S.stage == 3 ? "Bebeğe dön" : "Okula geç";
+            sndBtn.text = Loc.Get(SoundManager.On ? "sndOn" : "sndOff");
+            sndBtn.EnableInClassList("on", SoundManager.On);
             soloBtn.EnableInClassList("on", S.solo);
         }
 
@@ -514,6 +529,27 @@ namespace YourTurnBaby.UI
             careView.Add(stats);
             BuildSchool(stats); // okul dönemi bölümleri (PhoneUI.School.cs)
 
+            // Ayrılık kartı: çocuk üzgünken görünür (JS: sepHTML)
+            sepCard = E("card", "sep");
+            sepTitle = L("", "card-title");
+            sepCard.Add(sepTitle);
+            sepCard.Add(L(Loc.Get("sepS"), "card-text"));
+            var sepHead = E("sep-head");
+            sepHead.Add(L(Loc.Get("sepHeal")));
+            sepPct = L("");
+            sepHead.Add(sepPct);
+            sepCard.Add(sepHead);
+            var sepBar = E("bar");
+            sepFill = E("bar-fill", "sep-fill");
+            sepBar.Add(sepFill);
+            sepCard.Add(sepBar);
+            var sepRow = E("btn-row");
+            sepTimeBtn = B("", () => { R.SepAct(current, "time"); SoundManager.Sfx("ding"); refreshTimer = 0; }, "pill");
+            sepGiftBtn = B("", () => { R.SepAct(current, "gift"); SoundManager.Sfx("ding"); refreshTimer = 0; }, "pill", "alt");
+            sepRow.Add(sepTimeBtn); sepRow.Add(sepGiftBtn);
+            sepCard.Add(sepRow);
+            careView.Add(sepCard);
+
             // "2 gün sınırsız enerji" kartı (JS: unlHTML)
             unlCard = E("card", "unl");
             unlTitle = L("", "card-title");
@@ -538,8 +574,8 @@ namespace YourTurnBaby.UI
             settleText = L("", "card-text");
             settleCard.Add(settleText);
             var lr = E("btn-row");
-            lullBtn = B(Loc.Get("lull"), () => R.Lullaby(current, false), "pill");
-            storyBtn = B(Loc.Get("storyB"), () => R.Lullaby(current, true), "pill", "alt");
+            lullBtn = B(Loc.Get("lull"), () => DoLullaby(false), "pill");
+            storyBtn = B(Loc.Get("storyB"), () => DoLullaby(true), "pill", "alt");
             lr.Add(lullBtn); lr.Add(storyBtn);
             settleCard.Add(lr);
             careView.Add(settleCard);
@@ -647,7 +683,9 @@ namespace YourTurnBaby.UI
             careView.Add(eventsList);
         }
 
-        Button freezeBtn, unlVidBtn;
+        Button freezeBtn, unlVidBtn, sepTimeBtn, sepGiftBtn;
+        Label sepTitle, sepPct;
+        VisualElement sepCard, sepFill;
         Label frozenTag, unlTitle, unlText;
         VisualElement unlCard, unlRow;
 
@@ -665,6 +703,24 @@ namespace YourTurnBaby.UI
             bool frozen = S.minute < S.frozenUntil;
             Show(frozenTag, frozen);
             if (frozen) frozenTag.text = Loc.T("frozen", ("m", Mathf.CeilToInt(S.frozenUntil - S.minute)));
+
+            // Ayrılık kartı
+            bool sad = R.SepSad();
+            Show(sepCard, sad);
+            if (sad)
+            {
+                int hv = Mathf.RoundToInt(S.sep.heal);
+                sepTitle.text = Loc.T("sepT", ("baby", Baby));
+                sepPct.text = hv + "%";
+                sepFill.style.width = Length.Percent(hv);
+                float tAt = R.SepTimeAt(current);
+                bool wait = tAt > S.minute;
+                sepTimeBtn.text = wait ? Loc.T("sepTimeW", ("t", TimeUtil.Format(tAt))) : Loc.Get("sepTime");
+                sepTimeBtn.SetEnabled(!wait);
+                bool canGift = p.pts >= GameRules.SepGiftCost;
+                sepGiftBtn.text = Loc.T(canGift ? "sepGift" : "sepGiftNo", ("n", GameRules.SepGiftCost));
+                sepGiftBtn.SetEnabled(canGift);
+            }
 
             // Sınırsız enerji kartı
             bool unlOn = R.UnlimitedOn(current), unlOffer = R.UnlimitedOffered(current);
@@ -957,7 +1013,7 @@ namespace YourTurnBaby.UI
             var st = S.Task(id);
             var pid = current;
             if (st.isOpen && (st.owner == current || st.openFor >= GameConstants.StealAfter))
-                RunGame(GameKind("do", id), () => R.DoTask(pid, id));
+                RunGame(GameKind("do", id), () => R.DoTask(pid, id), ding: true);
             else R.RemindPartner(current, id);
             refreshTimer = 0;
         }
@@ -1482,7 +1538,7 @@ namespace YourTurnBaby.UI
             popDo = B("", () =>
             {
                 var pid = current; var id = popTaskId;
-                RunGame(GameKind("do", id), () => R.DoTask(pid, id));
+                RunGame(GameKind("do", id), () => R.DoTask(pid, id), ding: true);
                 refreshTimer = 0;
             }, "pill");
             card.Add(popDo);
@@ -1531,6 +1587,13 @@ namespace YourTurnBaby.UI
         // RefreshPopup'tan sonra: okul pencereleri (PhoneUI.School.cs)
         void RefreshPopups()
         {
+            // Doğum günü penceresi açıkken "Sıra sende" pencereleri çıkmaz (JS: popHTML içinde bd)
+            if (bdRes != null)
+            {
+                Show(pop, false);
+                if (spop != null) { spop.RemoveFromHierarchy(); spop = null; spopKey = null; }
+                return;
+            }
             RefreshPopup();
             RefreshSchoolPopup();
         }

@@ -148,6 +148,7 @@ namespace YourTurnBaby.UI.MiniGames
             if (phase == 3)
             {
                 lastMove = T;
+                SoundManager.DryerOn();
                 ShowDryer(p);
             }
         }
@@ -195,6 +196,7 @@ namespace YourTurnBaby.UI.MiniGames
                 {
                     phase = 4;
                     dryer.style.display = DisplayStyle.None;
+                    SoundManager.DryerOff();
                     Win();
                 }
             }
@@ -205,6 +207,7 @@ namespace YourTurnBaby.UI.MiniGames
             if (drag) { drag = false; HomeTowel(); }
             lastMove = -1;
             dryer.style.display = DisplayStyle.None;
+            SoundManager.DryerOff();
         }
 
         void ShowDryer(Vector2 p)
@@ -213,6 +216,9 @@ namespace YourTurnBaby.UI.MiniGames
             dryer.style.left = p.x - 4 + 2;
             dryer.style.top = p.y - 30 + 6;
         }
+
+        // Oyun kapanınca fön sesi sussun
+        protected override void OnClose() => SoundManager.DryerOff(false);
 
         // Havlu perdeye ulaştı
         void Give()
