@@ -603,3 +603,8 @@ Button {
 .dk .card.unl { background-color: rgb(255, 248, 214); color: rgb(28, 28, 30); }
 .dk .card.sep { background-color: rgb(246, 236, 251); color: rgb(28, 28, 30); }
 .dk .card.unl .card-text, .dk .card.sep .card-text { color: rgb(108, 108, 112); }
+/* Açık zeminli kalan parçalarda yazı koyu kalsın (ayar çubuğu, kamera etiketi,
+   konuşma balonu, mesaj balonu, mini oyun kartları, rehber kartı) */
+.dk .cfg, .dk .cam-badge, .dk .bubble, .dk .circle, .dk .msg,
+.dk .cgok, .dk .cgsb, .dk .cgbubble, .dk .tutc { color: rgb(28, 28, 30); }
+.dk .msg.mine, .dk .circle.selected { color: rgb(255, 255, 255); }
