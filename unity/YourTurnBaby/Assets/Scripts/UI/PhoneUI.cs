@@ -106,6 +106,9 @@ namespace YourTurnBaby.UI
             BuildCare();
             BuildMessages();
             BuildSoon();
+            BuildShop();
+            BuildNap();
+            BuildAd();
             BuildTabs();
             BuildBanner();
             BuildPopup();
@@ -148,6 +151,10 @@ namespace YourTurnBaby.UI
             // Kurulum yapılmamışsa (ilk açılış ya da Sıfırla sonrası) kurulum ekranını aç
             if (!S.started && setup == null) OpenSetup();
 
+            // Reklam sayacı her karede ilerler; kurulum ya da reklam açıkken zaman durur
+            TickAd();
+            GameClock.Instance.holdForUI = setup != null || adItem != null;
+
             refreshTimer -= Time.deltaTime;
             if (refreshTimer > 0) return;
             refreshTimer = 0.2f; // saniyede 5 kez güncellemek yeterli
@@ -155,6 +162,8 @@ namespace YourTurnBaby.UI
             RefreshStatusBar();
             if (tab == "care") RefreshCare();
             if (tab == "msg") RefreshMessages();
+            if (tab == "shop") RefreshShop();
+            RefreshNap();
             RefreshTabs();
             RefreshBanner();
             RefreshPopup();
@@ -338,7 +347,8 @@ namespace YourTurnBaby.UI
         Tile tHappy, tRest, tHunger, tSleep, tHyg, tPts, tBday, tBond;
         VisualElement sickCard, settleCard, giftCard, meCard, workPick, workInfo;
         Label sickText, settleText, giftTitle, giftText, giftPartner, meTitle, meText, meReason, workInfoTitle, workInfoText;
-        Button docBtn, lullBtn, storyBtn, meBtn, hireBtn;
+        Button docBtn, lullBtn, storyBtn, meBtn, hireBtn, hireBuyBtn;
+        VisualElement hireRow;
         VisualElement giftButtons, startCircles, hourCircles;
         readonly List<TaskRow> taskRows = new List<TaskRow>();
         VisualElement eventsList;
@@ -410,7 +420,12 @@ namespace YourTurnBaby.UI
             helloSub = L("", "hello-sub");
             helloRoom = L("", "hello-sub");
             helloTitle = L("", "hello-title");
-            left.Add(helloSub); left.Add(helloRoom); left.Add(helloTitle);
+            // İsim · gün satırı ve yanında "Dondur (n)" butonu (JS: data-a="frz")
+            var subRow = E("sub-row");
+            subRow.Add(helloSub);
+            freezeBtn = B("", () => R.UseFreeze(current), "pill", "alt", "mini-pill");
+            subRow.Add(freezeBtn);
+            left.Add(subRow); left.Add(helloRoom); left.Add(helloTitle);
             moodChip = L("", "chip");
             hello.Add(left); hello.Add(moodChip);
             careView.Add(hello);
@@ -420,6 +435,8 @@ namespace YourTurnBaby.UI
             cam.Add(L(Loc.Get("eyeHome"), "cam-badge"));
             bubble = L("", "bubble");
             cam.Add(bubble);
+            frozenTag = L("", "cam-tag");
+            cam.Add(frozenTag);
             careView.Add(cam);
 
             // İstatistikler
@@ -437,6 +454,17 @@ namespace YourTurnBaby.UI
             tBday = MakeTile(stats, Loc.Get("growL"));
             tBond = MakeTile(stats, "", full: true);
             careView.Add(stats);
+
+            // "2 gün sınırsız enerji" kartı (JS: unlHTML)
+            unlCard = E("card", "unl");
+            unlTitle = L("", "card-title");
+            unlText = L(Loc.Get("unlS"), "card-text");
+            unlRow = E("btn-row");
+            unlVidBtn = B(Loc.Get("unlV"), () => StartAd("unl"), "pill");
+            unlRow.Add(unlVidBtn);
+            unlRow.Add(B(Loc.Get("unlNo"), () => R.DeclineUnlimited(current), "pill", "alt"));
+            unlCard.Add(unlTitle); unlCard.Add(unlText); unlCard.Add(unlRow);
+            careView.Add(unlCard);
 
             // Hasta kartı
             sickCard = E("card", "alert");
@@ -507,8 +535,12 @@ namespace YourTurnBaby.UI
             workInfo = E("card");
             workInfoTitle = L("", "card-title");
             workInfoText = L("", "card-text");
-            hireBtn = B(Loc.Get("hireB"), () => R.HireSitter(current), "pill", "st-btn");
-            workInfo.Add(workInfoTitle); workInfo.Add(workInfoText); workInfo.Add(hireBtn);
+            // Bakıcı: 30 sn video ya da satın al (JS: data-a="vid"/"buy" data-t="hire")
+            hireRow = E("btn-row");
+            hireBtn = B(Loc.Get("hireV"), () => StartAd("hire"), "pill");
+            hireBuyBtn = B("", () => R.Buy(current, "hire"), "pill", "alt");
+            hireRow.Add(hireBtn); hireRow.Add(hireBuyBtn);
+            workInfo.Add(workInfoTitle); workInfo.Add(workInfoText); workInfo.Add(hireRow);
             careView.Add(workInfo);
 
             // Görevler
@@ -553,6 +585,10 @@ namespace YourTurnBaby.UI
             careView.Add(eventsList);
         }
 
+        Button freezeBtn, unlVidBtn;
+        Label frozenTag, unlTitle, unlText;
+        VisualElement unlCard, unlRow;
+
         void RefreshCare()
         {
             var p = S.Parent(current);
@@ -562,6 +598,20 @@ namespace YourTurnBaby.UI
             helloSub.text = NameOf(current) + " · " + Loc.T("dayN", ("n", R.Today + 1));
             helloRoom.text = Loc.T("roomBaby", ("t", R.Night ? 21 : 22));
             helloTitle.text = Loc.T("tt_" + mood, ("baby", Baby));
+            freezeBtn.text = Loc.T("useF", ("n", p.freezes));
+            freezeBtn.SetEnabled(p.freezes > 0);
+            bool frozen = S.minute < S.frozenUntil;
+            Show(frozenTag, frozen);
+            if (frozen) frozenTag.text = Loc.T("frozen", ("m", Mathf.CeilToInt(S.frozenUntil - S.minute)));
+
+            // Sınırsız enerji kartı
+            bool unlOn = R.UnlimitedOn(current), unlOffer = R.UnlimitedOffered(current);
+            Show(unlCard, unlOn || unlOffer);
+            Show(unlText, !unlOn); Show(unlRow, !unlOn);
+            unlTitle.text = unlOn
+                ? Loc.T("unlOn", ("t", Loc.T("dayN", ("n", (int)(p.unlimitedUntil / 1440) + 1)) + " " + TimeUtil.Format(p.unlimitedUntil)))
+                : Loc.Get("unlT");
+            unlVidBtn.SetEnabled(adItem == null && R.AdsLeft(current) > 0);
             moodChip.text = Loc.Get("ch_" + mood);
 
             // Kamera görüntüsü ruh haline göre değişir
@@ -747,7 +797,7 @@ namespace YourTurnBaby.UI
 
             string a = HH(p.workStart), b = HH(p.workStart + p.workHours);
             workInfoTitle.text = Loc.T(R.WorkOn(current) ? "atWork" : "workToday", ("a", a), ("b", b));
-            Show(hireBtn, false);
+            Show(hireRow, false);
             if (S.solo)
             {
                 workInfoText.text = Loc.T("soloSit", ("baby", Baby), ("a", a), ("b", b));
@@ -763,8 +813,10 @@ namespace YourTurnBaby.UI
             else
             {
                 workInfoText.text = Loc.T("bothWork", ("a", HH(s0)), ("b", HH(s1)));
-                Show(hireBtn, true);
-                hireBtn.SetEnabled(R.CanHireSitter());
+                Show(hireRow, true);
+                hireBtn.SetEnabled(R.CanHireSitter() && R.AdsLeft(current) > 0 && adItem == null);
+                hireBuyBtn.SetEnabled(R.CanHireSitter());
+                hireBuyBtn.text = Loc.T("buy", ("p", GameRules.Price("hire")));
             }
         }
 
@@ -956,6 +1008,178 @@ namespace YourTurnBaby.UI
         }
 
         // ---------------------------------------------------------------
+        // MAĞAZA SEKMESİ (JS: shopHTML)
+        // ---------------------------------------------------------------
+        ScrollView shopView;
+        Label shopRest;
+
+        class ShopItem
+        {
+            public string id;
+            public Button video, buy;
+        }
+        readonly List<ShopItem> shopItems = new List<ShopItem>();
+
+        void BuildShop()
+        {
+            shopView = new ScrollView(ScrollViewMode.Vertical);
+            shopView.AddToClassList("app");
+            shopView.verticalScrollerVisibility = ScrollerVisibility.Hidden;
+            var cc = shopView.contentContainer.style;
+            cc.paddingLeft = 16; cc.paddingRight = 16; cc.paddingTop = 14; cc.paddingBottom = 24;
+            shopView.Add(L(Loc.Get("shopT"), "sheet-title"));
+
+            var restCard = E("card");
+            shopRest = L("", "card-title");
+            restCard.Add(shopRest);
+            restCard.Add(L(Loc.Get("restInfo"), "card-text"));
+            shopView.Add(restCard);
+
+            // Ürün kartları: hangisinin videosu var, web'deki sırayla
+            AddShopItem("coffee", true);
+            AddShopItem("sitter", false);
+            AddShopItem("fz", true);
+            AddShopItem("heal", false);
+
+            var prem = E("card");
+            prem.Add(L(Loc.Get("it_prem"), "card-title"));
+            prem.Add(L(Loc.Get("it_prem_d"), "card-text"));
+            var pr = E("btn-row");
+            var soonBtn = B(Loc.Get("soonBtn"), () => { }, "pill");
+            soonBtn.SetEnabled(false);
+            pr.Add(soonBtn);
+            prem.Add(pr);
+            shopView.Add(prem);
+
+            shopView.Add(L(Loc.Get("demo"), "card-text", "muted"));
+            content.Add(shopView);
+        }
+
+        void AddShopItem(string id, bool hasVideo)
+        {
+            var it = new ShopItem { id = id };
+            var card = E("card");
+            card.Add(L(Loc.Get("it_" + id), "card-title"));
+            card.Add(L(Loc.Get("it_" + id + "_d"), "card-text"));
+            var row = E("btn-row");
+            if (hasVideo)
+            {
+                it.video = B("", () => StartAd(id), "pill", "alt");
+                row.Add(it.video);
+            }
+            it.buy = B("", () => R.Buy(current, id), "pill");
+            row.Add(it.buy);
+            card.Add(row);
+            shopView.Add(card);
+            shopItems.Add(it);
+        }
+
+        void RefreshShop()
+        {
+            var p = S.Parent(current);
+            shopRest.text = Loc.Get("restL") + ": " + Mathf.RoundToInt(p.rest) + "/100";
+            int left = R.AdsLeft(current);
+            foreach (var it in shopItems)
+            {
+                bool ok = R.CanBuy(current, it.id);
+                if (it.video != null)
+                {
+                    it.video.text = Loc.T("watch", ("n", left));
+                    it.video.SetEnabled(left > 0 && adItem == null);
+                }
+                it.buy.text = Loc.T("buy", ("p", GameRules.Price(it.id)));
+                it.buy.SetEnabled(ok);
+            }
+        }
+
+        // ---------------------------------------------------------------
+        // UYUYAKALDIN EKRANI (JS: napHTML)
+        // Dinlenmen 0'a inince 90 dk uyursun. Kahveyle hemen uyanabilirsin.
+        // ---------------------------------------------------------------
+        VisualElement napView;
+        Label napText;
+        Button napVid, napBuy, napUnl;
+
+        void BuildNap()
+        {
+            napView = E("nap");
+            napView.Add(L("Zz", "nap-z"));
+            napView.Add(L(Loc.Get("napT"), "nap-title"));
+            napText = L("", "nap-text");
+            napView.Add(napText);
+            napVid = B("", () => StartAd("coffee"), "pill", "nap-btn");
+            napBuy = B("", () => R.Buy(current, "coffee"), "pill", "alt", "nap-btn");
+            napUnl = B(Loc.Get("unlT") + " · " + Loc.Get("unlV"), () => StartAd("unl"), "pill", "nap-btn", "unl-btn");
+            napView.Add(napVid); napView.Add(napBuy); napView.Add(napUnl);
+            screen.Add(napView);
+        }
+
+        void RefreshNap()
+        {
+            var p = S.Parent(current);
+            bool napping = p.napUntil > 0 && adItem == null;
+            Show(napView, napping);
+            if (!napping) return;
+            napText.text = Loc.T("napS", ("m", Mathf.CeilToInt(p.napUntil - S.minute)));
+            int left = R.AdsLeft(current);
+            napVid.text = Loc.Get("napWake") + " · " + Loc.T("watch", ("n", left));
+            napVid.SetEnabled(left > 0);
+            napBuy.text = Loc.Get("napWake") + " · " + GameRules.Price("coffee");
+            Show(napUnl, R.UnlimitedOffered(current));
+            napUnl.SetEnabled(left > 0);
+        }
+
+        // ---------------------------------------------------------------
+        // REKLAM VİDEOSU (JS: watch, vid[pid])
+        // Süre gerçek saniyedir; bu sırada oyun durur. Bitince ödül verilir.
+        // Gerçek reklam (AdMob vb.) Adım 11'de buraya bağlanacak.
+        // ---------------------------------------------------------------
+        VisualElement adView;
+        Label adCount, adSub;
+        string adItem;          // izlenen videonun ödülü (null = video yok)
+        ParentId adFor;
+        float adLeft;           // kalan saniye
+
+        void BuildAd()
+        {
+            adView = E("adv");
+            adView.Add(L(Loc.Get("ad"), "adv-label"));
+            adCount = L("", "adv-count");
+            adView.Add(adCount);
+            adSub = L("", "adv-label");
+            adView.Add(adSub);
+            adView.Add(L(Loc.Get("adP"), "adv-note"));
+            root.Add(adView);
+            Show(adView, false);
+        }
+
+        void StartAd(string item)
+        {
+            if (adItem != null) return;
+            if (!R.StartAd(current, item, out int seconds)) return;
+            adItem = item;
+            adFor = current;
+            adLeft = seconds;
+            refreshTimer = 0;
+        }
+
+        // Her karede çağrılır (saniye sayacı akıcı olsun diye 0.2 sn beklemeden)
+        void TickAd()
+        {
+            Show(adView, adItem != null);
+            if (adItem == null) return;
+            adLeft -= Time.unscaledDeltaTime;
+            int n = Mathf.Max(0, Mathf.CeilToInt(adLeft));
+            adCount.text = n.ToString();
+            adSub.text = Loc.T("adS", ("n", n));
+            if (adLeft > 0) return;
+            R.Reward(adFor, adItem, 1);
+            adItem = null;
+            Show(adView, false);
+            refreshTimer = 0;
+        }
+
+        // ---------------------------------------------------------------
         // ALT SEKME ÇUBUĞU
         // ---------------------------------------------------------------
         readonly Dictionary<string, VisualElement> tabButtons = new Dictionary<string, VisualElement>();
@@ -990,8 +1214,8 @@ namespace YourTurnBaby.UI
             tab = id;
             Show(careView, id == "care");
             Show(msgView, id == "msg");
-            Show(soonView, id == "shop" || id == "fr");
-            if (id == "shop") soonTitle.text = Loc.Get("tabShop");
+            Show(shopView, id == "shop");
+            Show(soonView, id == "fr");
             if (id == "fr") soonTitle.text = Loc.Get("tabFr");
             eventsSig = giftSig = "";
             chatCountShown = -1;

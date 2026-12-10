@@ -358,3 +358,43 @@ Button {
     -unity-font-definition: resource("UI/Fonts/Inter-ExtraBold");
 }
 .m-start:disabled { opacity: 0.45; }
+
+/* ---------- Mağaza, uyuyakaldın, reklam ---------- */
+.sub-row { flex-direction: row; align-items: center; }
+.mini-pill { min-height: 26px; height: 26px; border-radius: 13px; padding: 0 10px; font-size: 12px; margin-left: 8px; }
+.cam-tag {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    background-color: rgba(28, 28, 30, 0.7);
+    color: rgb(255, 255, 255);
+    border-radius: 12px;
+    padding: 4px 10px;
+    font-size: 12px;
+    -unity-font-definition: resource("UI/Fonts/Inter-Bold");
+}
+.unl { border-width: 2px; border-color: rgb(255, 214, 10); background-color: rgb(255, 248, 214); }
+.unl-btn { background-color: rgb(255, 214, 10); color: rgb(28, 28, 30); }
+
+.nap {
+    position: absolute;
+    left: 0; right: 0; top: 54px; bottom: 82px;
+    background-color: rgb(28, 34, 64);
+    align-items: center;
+    padding: 60px 24px 24px 24px;
+}
+.nap-z { font-size: 44px; color: rgb(201, 195, 255); -unity-font-definition: resource("UI/Fonts/Inter-ExtraBold"); }
+.nap-title { font-size: 28px; color: rgb(255, 255, 255); -unity-font-definition: resource("UI/Fonts/Inter-Bold"); margin: 10px 0 6px 0; }
+.nap-text { font-size: 15px; color: rgba(255, 255, 255, 0.85); -unity-text-align: middle-center; white-space: normal; margin-bottom: 20px; }
+.nap-btn { width: 100%; min-height: 44px; border-radius: 22px; margin-top: 8px; }
+
+.adv {
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+    background-color: rgb(0, 0, 0);
+    align-items: center;
+    justify-content: center;
+}
+.adv-label { color: rgba(255, 255, 255, 0.8); font-size: 15px; }
+.adv-count { color: rgb(255, 255, 255); font-size: 64px; -unity-font-definition: resource("UI/Fonts/Inter-ExtraBold"); margin: 8px 0; }
+.adv-note { color: rgba(255, 255, 255, 0.6); font-size: 12px; margin-top: 18px; }

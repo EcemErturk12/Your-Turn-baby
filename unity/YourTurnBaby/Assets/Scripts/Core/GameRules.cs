@@ -304,7 +304,12 @@ namespace YourTurnBaby.Core
                     if (p.napUntil > 0) { p.napUntil = 0; Notify(Other(pid), "nWoke", "", (int)pid); }
                 }
 
-                if (!p.lowEpisode && (p.napUntil > 0 || p.rest < GameConstants.Tired)) p.lowEpisode = true;
+                if (!p.lowEpisode && (p.napUntil > 0 || p.rest < GameConstants.Tired))
+                {
+                    p.lowEpisode = true;
+                    // Yorgunluk dönemi başlayınca %30 ihtimalle 4 saatlik "sınırsız enerji" teklifi
+                    p.offerUnlUntil = rng.NextDouble() < 0.3 ? S.minute + 240 : 0;
+                }
                 else if (p.lowEpisode && p.napUntil == 0 && p.rest >= 60) p.lowEpisode = false;
             }
         }

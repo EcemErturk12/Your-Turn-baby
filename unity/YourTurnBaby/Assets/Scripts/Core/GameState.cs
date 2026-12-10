@@ -62,6 +62,10 @@ namespace YourTurnBaby.Core
         public float unlimitedUntil;  // satın alınan sınırsız enerji (JS: unl)
         public bool lowEpisode;       // yorgunluk dönemi başladı mı (JS: lowEp)
         public int chatRead;          // kaç mesajı okudu (JS: rd)
+        public int freezes = 1;       // elindeki "zaman dondurma" hakkı (JS: frz)
+        public int adDay = -1;        // en son hangi gün reklam izledi (JS: vd)
+        public int adCount;           // o gün kaç reklam izledi, günde 3 hak (JS: vn)
+        public float offerUnlUntil;   // "2 gün sınırsız enerji" teklifi ne zamana kadar açık (JS: offU)
         public List<Notification> inbox = new List<Notification>();
     }
 
