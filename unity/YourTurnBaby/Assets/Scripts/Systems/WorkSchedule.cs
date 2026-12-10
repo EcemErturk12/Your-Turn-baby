@@ -55,7 +55,7 @@ namespace YourTurnBaby.Core
             return end > start;
         }
 
-        public bool CanHireSitter() => S.stage < 3 && S.sitterDay != Today && Overlap(out _, out _);
+        public bool CanHireSitter() => S.sitterDay != Today && Overlap(out _, out _);
 
         public void HireSitter(ParentId pid)
         {

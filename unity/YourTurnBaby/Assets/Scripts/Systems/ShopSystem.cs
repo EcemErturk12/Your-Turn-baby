@@ -88,6 +88,7 @@ namespace YourTurnBaby.Core
         public void Reward(ParentId pid, string item, int n)
         {
             var p = S.Parent(pid);
+            if (SchoolReward(pid, item)) return; // özel ders, ödev yardımı, kantin (SchoolSystem.cs)
             switch (item)
             {
                 case "coffee":
