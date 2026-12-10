@@ -147,6 +147,20 @@ namespace YourTurnBaby.Core
             { "cg_bEye", "Gözüne kaçtı!" },
             { "cg_bDuck", "Vak vak!" },
             { "cg_cgMiss", "Hata: {n}" },
+
+            // Duş (okul çağı, JS: cgShower)
+            { "cg_sT", "Duş zamanı" },
+            { "cg_s1", "{baby} kendi başına yıkanıyor. Havluyu perdeye uzat" },
+            { "cg_s2", "Ne giysin? Saate uygun kıyafeti seç" },
+            { "cg_s3", "Saçını kurut: fön makinesini ıslak yerlerde gezdir, yüzüne tutma" },
+            { "cg_kSay1", "Havlu verir misin?" },
+            { "cg_kSay2", "Ne giyeyim?" },
+            { "cg_sOk", "Teşekkürler!" },
+            { "cg_sNo", "Şimdi bunu giyemem ki" },
+            { "cg_sHot", "Ay, sıcak! Yüzüme tutma" },
+            { "cg_cPj", "Pijama" },
+            { "cg_cOut", "Günlük kıyafet" },
+            { "cg_cSwim", "Mayo" },
             // Bölüm 3b: Kurulum ekranı
             { "setupT", "Bebeğinizi hazırlayın" },
             { "playL", "Nasıl oynayacaksın?" },

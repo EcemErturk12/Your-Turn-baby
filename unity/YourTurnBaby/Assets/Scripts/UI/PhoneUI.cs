@@ -332,7 +332,7 @@ namespace YourTurnBaby.UI
             if ((action == "do" && task == "feed") || (action == "stat" && task == "feed")) return S.stage < 3 ? "feed" : null;
             if (action == "do" && task == "diaper") return "diaper";
             if (action == "do" && task == "play" && S.stage < 3) return "tickle";
-            if (action == "bath") return S.stage < 3 ? "bath" : null; // okul çağında duş oyunu gelecek
+            if (action == "bath") return S.stage < 3 ? "bath" : "shower"; // okul çağında duş
             return null;
         }
 
@@ -346,6 +346,7 @@ namespace YourTurnBaby.UI
                 case "feed": g = new FeedGame(); title = "fT"; break;
                 case "diaper": g = new DiaperGame(); title = "dT"; break;
                 case "tickle": g = new TickleGame(); title = "pT"; break;
+                case "shower": g = new ShowerGame(); title = "sT"; break;
                 default: g = new BathGame(); title = "bT"; break;
             }
             game = g;

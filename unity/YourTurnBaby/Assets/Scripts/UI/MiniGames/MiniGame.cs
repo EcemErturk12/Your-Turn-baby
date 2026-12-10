@@ -274,7 +274,7 @@ namespace YourTurnBaby.UI.MiniGames
             {
                 if (m == cur) return;
                 cur = m;
-                e.style.backgroundImage = new StyleBackground(Img("face_" + m));
+                e.style.backgroundImage = new StyleBackground(Img(g.FacePrefix + m));
             }
 
             // Geçici yüz ifadesi: sec sonra temel ifadeye döner
@@ -293,6 +293,9 @@ namespace YourTurnBaby.UI.MiniGames
         }
 
         protected Face face;
+
+        // Yüz resimlerinin adı: bebek "face_happy", okul çağı çocuğu "face_kid_happy"
+        protected virtual string FacePrefix => "face_";
 
         protected void MakeFace(float x, float y, float size, string mood)
         {
