@@ -401,3 +401,95 @@ Button {
 
 /* ---------- Arkadaşlar ---------- */
 .fr-code { font-size: 28px; letter-spacing: 3px; -unity-font-definition: resource("UI/Fonts/Inter-ExtraBold"); margin: 4px 0; }
+
+/* ---------- Mini oyunlar (web: .cg, .cgh, .cgi, .cgs, .cgp, .cgq, .cgok ...) ---------- */
+.cg {
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+    background-color: rgb(243, 245, 255);
+    padding: 54px 18px 26px 18px;
+}
+.cgh { flex-direction: row; align-items: center; flex-shrink: 0; }
+.cgh-title { font-size: 22px; -unity-font-definition: resource("UI/Fonts/Inter-ExtraBold"); flex-grow: 1; }
+.cgm { font-size: 12px; color: rgb(255, 59, 48); -unity-font-definition: resource("UI/Fonts/Inter-Bold"); margin-right: 10px; }
+.cgx { height: 34px; border-radius: 17px; padding: 0 12px; background-color: rgba(0, 0, 0, 0.06); font-size: 13px; -unity-font-definition: resource("UI/Fonts/Inter-SemiBold"); }
+.cgi { font-size: 17px; -unity-font-definition: resource("UI/Fonts/Inter-Bold"); margin: 10px 0 6px 0; min-height: 44px; white-space: normal; flex-shrink: 0; }
+.cgs {
+    flex-grow: 1;
+    overflow: hidden;
+    border-radius: 24px;
+    background-color: rgba(255, 255, 255, 0.55);
+    border-width: 1px;
+    border-color: rgba(0, 0, 0, 0.05);
+}
+.cgp { height: 8px; border-radius: 4px; background-color: rgba(0, 0, 0, 0.1); margin: 12px 0 10px 0; overflow: hidden; flex-shrink: 0; }
+.cgp-fill { height: 100%; width: 0; background-color: rgb(52, 199, 89); }
+.cgq { align-self: center; color: rgb(142, 142, 147); font-size: 14px; -unity-font-definition: resource("UI/Fonts/Inter-SemiBold"); padding: 6px 12px; flex-shrink: 0; }
+.cgok {
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+    background-color: rgba(255, 255, 255, 0.8);
+    align-items: center;
+    justify-content: center;
+}
+.cgstars { flex-direction: row; }
+.cgstar { width: 52px; height: 52px; margin: 0 3px; -unity-background-image-tint-color: rgb(209, 209, 214); }
+.cgstar.on { -unity-background-image-tint-color: rgb(255, 204, 0); }
+.cgok-title { font-size: 24px; -unity-font-definition: resource("UI/Fonts/Inter-ExtraBold"); margin-top: 12px; }
+.cgok-bonus { font-size: 16px; color: rgb(52, 199, 89); -unity-font-definition: resource("UI/Fonts/Inter-ExtraBold"); margin-top: 4px; }
+.cgpop { position: absolute; font-size: 18px; -unity-font-definition: resource("UI/Fonts/Inter-ExtraBold"); white-space: nowrap; }
+.cgpop.good { color: rgb(52, 199, 89); }
+.cgpop.bad { color: rgb(255, 59, 48); }
+.cgpart { position: absolute; width: 8px; height: 8px; border-radius: 4px; }
+.cgsub { font-size: 13px; color: rgb(142, 142, 147); -unity-text-align: middle-center; }
+.cgsb {
+    background-color: rgb(255, 255, 255);
+    border-radius: 14px;
+    padding: 4px 10px;
+    font-size: 13px;
+    -unity-font-definition: resource("UI/Fonts/Inter-Bold");
+    -unity-text-align: middle-center;
+}
+.cgtherm {
+    position: absolute;
+    left: 29px; width: 306px; top: 287px; height: 26px;
+    flex-direction: row;
+    border-radius: 13px;
+    overflow: visible;
+    border-width: 2px;
+    border-color: rgb(255, 255, 255);
+}
+.cgneedle {
+    position: absolute;
+    top: -8px; width: 6px; height: 42px; margin-left: -3px;
+    border-radius: 3px;
+    background-color: rgb(28, 28, 30);
+    border-width: 2px;
+    border-color: rgb(255, 255, 255);
+}
+.cgring { position: absolute; left: 107px; top: 249px; width: 150px; height: 150px; }
+.cgring-target {
+    position: absolute; left: 50px; top: 50px; width: 50px; height: 50px;
+    border-radius: 25px;
+    background-color: rgba(52, 199, 89, 0.2);
+    border-width: 3px;
+    border-color: rgb(52, 199, 89);
+}
+.cgring-outer {
+    position: absolute; left: 0; top: 0; width: 150px; height: 150px;
+    border-radius: 75px;
+    border-width: 5px;
+    border-color: rgb(255, 159, 10);
+}
+.cgdirt { position: absolute; border-radius: 12px; background-color: rgb(185, 139, 85); opacity: 0.85; }
+.cg-cur { border-width: 3px; border-color: rgb(255, 159, 10); border-radius: 10px; }
+.cgkick { font-size: 30px; color: rgb(255, 159, 10); -unity-font-definition: resource("UI/Fonts/Inter-ExtraBold"); }
+.cgfoot { position: absolute; border-radius: 40px; border-width: 3px; border-color: rgb(255, 159, 10); }
+.cgfinger { position: absolute; width: 20px; height: 20px; border-radius: 10px; background-color: rgba(255, 159, 10, 0.6); }
+.cgbubble {
+    position: absolute;
+    background-color: rgb(245, 250, 255);
+    border-width: 1px;
+    border-color: rgb(207, 227, 247);
+}
+.cgdrop { position: absolute; width: 5px; height: 12px; border-radius: 3px; background-color: rgb(95, 180, 240); }

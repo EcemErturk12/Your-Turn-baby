@@ -29,6 +29,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 using YourTurnBaby.Core;
+using YourTurnBaby.UI.MiniGames;
 
 namespace YourTurnBaby.UI
 {
@@ -151,8 +152,13 @@ namespace YourTurnBaby.UI
             // Kurulum yapılmamışsa (ilk açılış ya da Sıfırla sonrası) kurulum ekranını aç
             if (!S.started && setup == null) OpenSetup();
 
-            // Reklam sayacı her karede ilerler; kurulum ya da reklam açıkken zaman durur
+            // Reklam sayacı ve mini oyun her karede ilerler; kurulum ya da reklam açıkken zaman durur
             TickAd();
+            if (game != null)
+            {
+                game.Update(Time.unscaledDeltaTime);
+                if (game.Closed) game = null;
+            }
             GameClock.Instance.holdForUI = setup != null || adItem != null;
 
             refreshTimer -= Time.deltaTime;
@@ -297,6 +303,42 @@ namespace YourTurnBaby.UI
             }, "seg-btn"));
             cfgBar.Add(row2);
             screen.Add(cfgBar);
+        }
+
+        // ---------------------------------------------------------------
+        // MİNİ OYUNLAR (MiniGames klasörü). JS: cgKind, cgOpen
+        // Görev ya da durum butonuna basınca önce mini oyun açılır,
+        // bitince asıl iş yapılır. Mini oyunu olmayan işler direkt yapılır.
+        // ---------------------------------------------------------------
+        MiniGame game;
+
+        // Hangi işin mini oyunu var? (JS: cgKind)
+        string GameKind(string action, string task)
+        {
+            if (!S.started) return null;
+            if ((action == "do" && task == "feed") || (action == "stat" && task == "feed")) return S.stage < 3 ? "feed" : null;
+            if (action == "do" && task == "diaper") return "diaper";
+            if (action == "do" && task == "play" && S.stage < 3) return "tickle";
+            if (action == "bath") return S.stage < 3 ? "bath" : null; // okul çağında duş oyunu gelecek
+            return null;
+        }
+
+        void RunGame(string kind, Action act)
+        {
+            if (kind == null || game != null) { act(); refreshTimer = 0; return; }
+            var pid = current;
+            MiniGame g; string title;
+            switch (kind)
+            {
+                case "feed": g = new FeedGame(); title = "fT"; break;
+                case "diaper": g = new DiaperGame(); title = "dT"; break;
+                case "tickle": g = new TickleGame(); title = "pT"; break;
+                default: g = new BathGame(); title = "bT"; break;
+            }
+            game = g;
+            g.Open(screen, S, title,
+                () => { act(); refreshTimer = 0; },
+                stars => R.AddPoints(pid, stars));
         }
 
         // ---------------------------------------------------------------
@@ -701,9 +743,11 @@ namespace YourTurnBaby.UI
 
         void StatAction(string kind)
         {
-            if (kind == "feed") { if (S.Task("feed").isOpen) R.DoTask(current, "feed"); else R.FeedExtra(current); }
-            if (kind == "sleep") { if (S.Task("sleep").isOpen) R.DoTask(current, "sleep"); else R.SleepExtra(current); }
-            if (kind == "bath") R.DoBath(current);
+            var pid = current;
+            if (kind == "feed")
+                RunGame(GameKind("stat", "feed"), () => { if (S.Task("feed").isOpen) R.DoTask(pid, "feed"); else R.FeedExtra(pid); });
+            if (kind == "sleep") { if (S.Task("sleep").isOpen) R.DoTask(pid, "sleep"); else R.SleepExtra(pid); }
+            if (kind == "bath") RunGame(GameKind("bath", ""), () => R.DoBath(pid));
             refreshTimer = 0;
         }
 
@@ -886,7 +930,9 @@ namespace YourTurnBaby.UI
         void TaskButton(string id)
         {
             var st = S.Task(id);
-            if (st.isOpen && (st.owner == current || st.openFor >= GameConstants.StealAfter)) R.DoTask(current, id);
+            var pid = current;
+            if (st.isOpen && (st.owner == current || st.openFor >= GameConstants.StealAfter))
+                RunGame(GameKind("do", id), () => R.DoTask(pid, id));
             else R.RemindPartner(current, id);
             refreshTimer = 0;
         }
@@ -1396,7 +1442,12 @@ namespace YourTurnBaby.UI
             card.Add(popTitle);
             popText = L("", "pcard-text");
             card.Add(popText);
-            popDo = B("", () => { R.DoTask(current, popTaskId); refreshTimer = 0; }, "pill");
+            popDo = B("", () =>
+            {
+                var pid = current; var id = popTaskId;
+                RunGame(GameKind("do", id), () => R.DoTask(pid, id));
+                refreshTimer = 0;
+            }, "pill");
             card.Add(popDo);
             card.Add(B(Loc.Get("later"), () => { popDismissedFor.Add(PopKey(popTaskId)); refreshTimer = 0; }, "pill", "alt"));
             pop.Add(card);
