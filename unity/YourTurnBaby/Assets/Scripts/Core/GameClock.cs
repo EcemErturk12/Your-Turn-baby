@@ -23,7 +23,7 @@ namespace YourTurnBaby.Core
         public GameRules Rules { get; private set; }
 
         // [SerializeField] private alanı Inspector'da gösterir.
-        // Play'e basmadan önce bu isimleri Inspector'dan değiştirebilirsin.
+        // Yeni oyunun varsayılan isimleri. Asıl isimler artık oyundaki kurulum ekranında seçiliyor.
         [SerializeField] string babyName = "Minik";
         [SerializeField] string parentAName = "Sen";
         [SerializeField] string parentBName = "Partner";
@@ -31,6 +31,9 @@ namespace YourTurnBaby.Core
 
         [Tooltip("Oyun durursa (örn. bir pencere açıkken) true yap")]
         public bool paused;
+
+        // Kurulum ekranı açıkken zaman akmasın (kod tarafından açılıp kapanır, Inspector'da görünmez)
+        [System.NonSerialized] public bool holdForUI;
 
         float acc;        // biriken oyun dakikası
         float saveTimer;  // kaydetmek için sayaç
@@ -42,10 +45,7 @@ namespace YourTurnBaby.Core
             var loaded = SaveSystem.Load();
             var state = loaded ?? GameState.CreateNew(babyName, parentAName, parentBName, soloMode);
             // "??" şu demek: soldaki null ise sağdakini kullan
-            // Inspector'daki isimler kayıttakinin yerine geçer (isim değiştirmek için sıfırlamak gerekmesin)
-            state.babyName = babyName;
-            state.parentA.name = parentAName;
-            if (!state.solo) state.parentB.name = parentBName;
+            state.Repair(); // eski kayıtta olmayan yeni alanları doldur
             Rules = new GameRules(state);
 
             // Bildirimleri Console'a da yaz, ne olduğunu görmek için
@@ -54,7 +54,7 @@ namespace YourTurnBaby.Core
 
         void Update()
         {
-            if (paused) return;
+            if (paused || holdForUI) return;
 
             var s = Rules.S;
             acc += Time.deltaTime * GameConstants.Speeds[s.speedIndex];

@@ -33,10 +33,38 @@ namespace YourTurnBaby.Core
         public float at;        // oyun dakikası
     }
 
+    // Ebeveynin görünüşü (JS: look = {r, sk, hc, hs})
+    [Serializable]
+    public class Look
+    {
+        public string r = "n"; // çocuk nasıl seslensin: m = Anne, f = Baba, n = ismiyle
+        public int sk;         // ten rengi (GameConstants.Skin sırası)
+        public int hc;         // saç rengi (GameConstants.Hair sırası)
+        public int hs;         // saç şekli 0-5 (boy + düz/kıvırcık, bkz. GameConstants.HairLen)
+
+        public Look Copy() => (Look)MemberwiseClone();
+    }
+
+    // Arkadaş aile (JS: S.friends[] öğesi)
+    [Serializable]
+    public class FriendFamily
+    {
+        public string id;       // ailenin kodu, ör. "K7M-42Q"
+        public string a, b;     // ebeveynlerin adları
+        public string kid;      // çocuğun adı
+        public int age;         // çocuğun yaşı
+        public Look look = new Look();
+        public int sleepovers;  // kaç kez yatıya kaldılar (JS: n)
+        public float pendUntil; // 0 değilse istek bekliyor, bu dakikada kabul edilir (JS: pend)
+
+        public string FamilyName => a + " & " + b; // JS: famN
+    }
+
     [Serializable]
     public class ParentState
     {
         public string name;
+        public Look look = new Look();
         public int pts;               // puan
         public float rest = 100;      // dinlenmişlik 0-100
         public float napUntil;        // uyuyakaldıysa ne zamana kadar (0 = uyumuyor)  JS: nap
@@ -49,6 +77,10 @@ namespace YourTurnBaby.Core
         public float unlimitedUntil;  // satın alınan sınırsız enerji (JS: unl)
         public bool lowEpisode;       // yorgunluk dönemi başladı mı (JS: lowEp)
         public int chatRead;          // kaç mesajı okudu (JS: rd)
+        public int freezes = 1;       // elindeki "zaman dondurma" hakkı (JS: frz)
+        public int adDay = -1;        // en son hangi gün reklam izledi (JS: vd)
+        public int adCount;           // o gün kaç reklam izledi, günde 3 hak (JS: vn)
+        public float offerUnlUntil;   // "2 gün sınırsız enerji" teklifi ne zamana kadar açık (JS: offU)
         public List<Notification> inbox = new List<Notification>();
     }
 
@@ -123,6 +155,13 @@ namespace YourTurnBaby.Core
         public int speedIndex = 1;   // GameConstants.Speeds içindeki sıra
         public float frozenUntil = -1; // satın alınan "zamanı dondur" (JS: fz)
 
+        // Kurulum ekranı (JS: started, cfg, fam)
+        public bool started;         // ilk kurulum bitti mi
+        public string gender = "s";  // f = kız, m = erkek, s = sürpriz (JS: cfg.g)
+        public string theme = "bulut"; // oda teması (JS: cfg.th)
+        public string famCode = "";  // aile kodu, ör. "K7M-2QX" (JS: fam.code)
+        public bool paired;          // partner bağlandı mı (JS: fam.paired)
+
         // Aile
         public bool solo;            // tek ebeveyn modu
         public int sitterDay = -1;   // hangi gün bakıcı tutuldu (JS: sit)
@@ -130,11 +169,23 @@ namespace YourTurnBaby.Core
         public ParentState parentB = new ParentState();
         public List<TaskState> tasks = new List<TaskState>();
         public List<ChatMessage> chat = new List<ChatMessage>();
+        public List<FriendFamily> friends = new List<FriendFamily>();
 
         // ---- Kolaylık metotları (veriyi değiştirmez, sadece bulur) ----
         public ParentState Parent(ParentId id)
         {
             return id == ParentId.A ? parentA : parentB;
+        }
+
+        // Eski kayıtlarda olmayan alanları doldurur (yeni alan ekledikçe buraya yaz)
+        public void Repair()
+        {
+            if (parentA.look == null) parentA.look = new Look { sk = 0, hc = 1, hs = 1 };
+            if (parentB.look == null) parentB.look = new Look { sk = 1, hc = 0, hs = 0 };
+            if (string.IsNullOrEmpty(gender)) gender = "s";
+            if (string.IsNullOrEmpty(theme)) theme = "bulut";
+            if (string.IsNullOrEmpty(famCode)) famCode = GameConstants.NewFamilyCode();
+            if (friends == null) friends = new List<FriendFamily>();
         }
 
         public TaskState Task(string id)
@@ -152,6 +203,10 @@ namespace YourTurnBaby.Core
             s.solo = solo;
             s.parentA.name = nameA;
             s.parentB.name = nameB;
+            // Varsayılan görünüşler (JS: LOOK0)
+            s.parentA.look = new Look { r = "n", sk = 0, hc = 1, hs = 1 };
+            s.parentB.look = new Look { r = "n", sk = 1, hc = 0, hs = 0 };
+            s.famCode = GameConstants.NewFamilyCode();
 
             // Bebeğin sevdiği 3 şeyi rastgele seç (JS: likes)
             var pool = new List<string>(GameConstants.Interests);
