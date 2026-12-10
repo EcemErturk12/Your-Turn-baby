@@ -33,7 +33,7 @@ using YourTurnBaby.UI.MiniGames;
 
 namespace YourTurnBaby.UI
 {
-    public class PhoneUI : MonoBehaviour
+    public partial class PhoneUI : MonoBehaviour
     {
         [Tooltip("Boş bırakabilirsin, kod kendisi oluşturur.")]
         [SerializeField] PanelSettings panelSettings;
@@ -159,6 +159,7 @@ namespace YourTurnBaby.UI
                 game.Update(Time.unscaledDeltaTime);
                 if (game.Closed) game = null;
             }
+            TickHomework();
             GameClock.Instance.holdForUI = setup != null || adItem != null;
 
             refreshTimer -= Time.deltaTime;
@@ -173,7 +174,7 @@ namespace YourTurnBaby.UI
             RefreshNap();
             RefreshTabs();
             RefreshBanner();
-            RefreshPopup();
+            RefreshPopups();
         }
 
         void OnDestroy()
@@ -267,7 +268,7 @@ namespace YourTurnBaby.UI
         VisualElement cfgBar;
         bool cfgOpen;
         readonly Button[] speedBtns = new Button[3];
-        Button soloBtn;
+        Button soloBtn, schoolBtn;
 
         void BuildCfgBar()
         {
@@ -294,6 +295,15 @@ namespace YourTurnBaby.UI
             }, "seg-btn");
             row2.Add(soloBtn);
             row2.Add(B("Kurulum", OpenSetup, "seg-btn"));
+            // Okul çağına geç (deneme) / Bebeğe dön (JS: #school butonu)
+            schoolBtn = B("", () =>
+            {
+                if (S.stage == 3) R.LeaveSchoolDemo(); else R.EnterSchool(false);
+                CloseHomework();
+                ShowTab("care");
+                refreshTimer = 0;
+            }, "seg-btn");
+
             row2.Add(B("Sıfırla", () =>
             {
                 GameClock.Instance.NewGame();
@@ -302,6 +312,9 @@ namespace YourTurnBaby.UI
                 refreshTimer = 0;
             }, "seg-btn"));
             cfgBar.Add(row2);
+            var row3 = E("cfg-row");
+            row3.Add(schoolBtn);
+            cfgBar.Add(row3);
             screen.Add(cfgBar);
         }
 
@@ -370,6 +383,7 @@ namespace YourTurnBaby.UI
         {
             for (int i = 0; i < 3; i++) speedBtns[i].EnableInClassList("on", S.speedIndex == i);
             soloBtn.text = S.solo ? "Tek kişi" : "İki kişi";
+            schoolBtn.text = S.stage == 3 ? "Bebeğe dön" : "Okula geç";
             soloBtn.EnableInClassList("on", S.solo);
         }
 
@@ -497,6 +511,7 @@ namespace YourTurnBaby.UI
             tBday = MakeTile(stats, Loc.Get("growL"));
             tBond = MakeTile(stats, "", full: true);
             careView.Add(stats);
+            BuildSchool(stats); // okul dönemi bölümleri (PhoneUI.School.cs)
 
             // "2 gün sınırsız enerji" kartı (JS: unlHTML)
             unlCard = E("card", "unl");
@@ -586,9 +601,11 @@ namespace YourTurnBaby.UI
             workInfo.Add(workInfoTitle); workInfo.Add(workInfoText); workInfo.Add(hireRow);
             careView.Add(workInfo);
 
-            // Görevler
-            careView.Add(L(Loc.Get("tasks"), "sect"));
+            // Görevler (okulda yerine haftalık program görünür)
+            tasksSect = L(Loc.Get("tasks"), "sect");
+            careView.Add(tasksSect);
             var list = E("list");
+            tasksList = list;
             foreach (var k in GameConstants.Tasks)
             {
                 var row = new TaskRow { id = k.id, root = E("it") };
@@ -621,6 +638,7 @@ namespace YourTurnBaby.UI
                 taskRows.Add(row);
             }
             careView.Add(list);
+            careView.Add(schoolBox);
 
             // Son olaylar
             careView.Add(L(Loc.Get("recent"), "sect"));
@@ -718,6 +736,7 @@ namespace YourTurnBaby.UI
             RefreshWork();
             foreach (var row in taskRows) RefreshTask(row);
             RefreshEvents();
+            RefreshSchoolCare();
         }
 
         static string LevelColor(float v, string good) => v >= 50 ? good : v >= 25 ? "#ff9f0a" : "#ff3b30";
@@ -850,6 +869,11 @@ namespace YourTurnBaby.UI
             else if (!R.Overlap(out float s0, out float s1))
             {
                 workInfoText.text = Loc.Get("handInfo");
+            }
+            else if (S.stage == 3 && S.school.care2.on && S.school.care2.kind == "work")
+            {
+                var f = R.FindFriend(S.school.care2.fr.f);
+                workInfoText.text = Loc.T("careWorkS", ("fam", f != null ? f.FamilyName : ""));
             }
             else if (S.sitterDay == R.Today)
             {
@@ -1126,6 +1150,7 @@ namespace YourTurnBaby.UI
             // Liste sadece değişince baştan çizilir (her 0.2 sn'de değil)
             var sig = new System.Text.StringBuilder();
             foreach (var f in S.friends) sig.Append(f.id).Append(f.pendUntil > 0).Append(f.sleepovers).Append('|');
+            sig.Append(FriendCareSig()).Append(current);
             if (sig.ToString() == frSig) return;
             frSig = sig.ToString();
 
@@ -1152,6 +1177,8 @@ namespace YourTurnBaby.UI
                 row.Add(body);
                 string id = f.id;
                 row.Add(B(Loc.Get("frRm"), () => { R.RemoveFriend(id); frSig = null; refreshTimer = 0; }, "pill", "alt"));
+                row.style.flexWrap = Wrap.Wrap;
+                AddFriendCare(row, f); // okulda: "İşteyken bakar mısınız?" / "Yemeğe çıkıyoruz"
                 frList.Add(row);
             }
         }
@@ -1332,6 +1359,7 @@ namespace YourTurnBaby.UI
         // ALT SEKME ÇUBUĞU
         // ---------------------------------------------------------------
         readonly Dictionary<string, VisualElement> tabButtons = new Dictionary<string, VisualElement>();
+        bool careTabSchool;
         Label msgTabLabel;
 
         void BuildTabs()
@@ -1374,6 +1402,14 @@ namespace YourTurnBaby.UI
         void RefreshTabs()
         {
             foreach (var kv in tabButtons) kv.Value.EnableInClassList("current", kv.Key == tab);
+            // Okulda ilk sekme "Okul" olur
+            bool sch = S.stage == 3;
+            if (sch != careTabSchool)
+            {
+                careTabSchool = sch;
+                tabButtons["care"].Q<Label>(className: "tab-label").text = Loc.Get(sch ? "tabSchool" : "tabCare");
+                tabButtons["care"].Q(className: "tab-icon").style.backgroundImage = new StyleBackground(Img(sch ? "tab_school" : "tab_care"));
+            }
             Show(tabButtons["msg"], !S.solo);
             int unread = R.UnreadCount(current);
             msgTabLabel.text = Loc.Get("tabMsg") + (unread > 0 && tab != "msg" ? " (" + unread + ")" : "");
@@ -1489,6 +1525,13 @@ namespace YourTurnBaby.UI
             if (S.Parent(current).rest < GameConstants.Tired) pts /= 2;
             popText.text = e < 30 ? Loc.Get("popFast") : Loc.Get(e < 60 ? "late" : "late2");
             popDo.text = Loc.T("do", ("p", Mathf.RoundToInt(pts)));
+        }
+
+        // RefreshPopup'tan sonra: okul pencereleri (PhoneUI.School.cs)
+        void RefreshPopups()
+        {
+            RefreshPopup();
+            RefreshSchoolPopup();
         }
     }
 }

@@ -28,6 +28,7 @@ namespace YourTurnBaby.Core
         public string giftA = "", giftB = "";  // boş = unuttu
         public bool lovedA, lovedB;
         public string newLike;                 // bu yıl yeni sevmeye başladığı şey
+        public bool demo;                      // Ayarlar'dan "Okula geç" ile (hediye yok)
     }
 
     public partial class GameRules
@@ -45,6 +46,7 @@ namespace YourTurnBaby.Core
                 S.gift.giftA = S.gift.giftB = "";
                 S.gift.options = GiftOptions(S.age + 1);
                 NotifyBoth("nBdTom", "", -1, S.age + 1);
+                KidSay("kBdTom", 600);
             }
 
             if (AgeNow > S.age) Birthday(AgeNow);
@@ -79,7 +81,8 @@ namespace YourTurnBaby.Core
             }
 
             int d = forgot ? -15 : loved * 5;
-            S.happy = Math.Max(0, Math.Min(100, S.happy + d));
+            if (S.stage == 3) S.school.kh = Math.Max(0, Math.Min(100, S.school.kh + d));
+            else S.happy = Math.Max(0, Math.Min(100, S.happy + d));
 
             // Her yıl sevdiği şeylerden biri değişir
             var pool = new List<string>();
@@ -94,12 +97,18 @@ namespace YourTurnBaby.Core
 
             // Evre: 1 yaş emekleme, 2 yaş konuşma, 6 yaş okul
             int newStage = n >= 6 ? 3 : n >= 2 ? 2 : n >= 1 ? 1 : 0;
-            if (newStage > S.stage) S.stage = newStage;
-            // Okul evresine geçiş (enterSchool) Bölüm 5'te gelecek
+            if (newStage == 3 && S.stage < 3)
+            {
+                EnterSchool(true); // okula başlıyor (bildirim EnterSchool içinde)
+            }
+            else
+            {
+                if (newStage > S.stage) S.stage = newStage;
+                NotifyBoth("nBday", "", -1, n);
+                if (res.fromStage < 2 && S.stage == 2) NotifyBoth("nUnlock");
+            }
             res.toStage = S.stage;
-
-            NotifyBoth("nBday", "", -1, n);
-            if (res.fromStage < 2 && S.stage == 2) NotifyBoth("nUnlock");
+            if (S.stage == 3) KidSay(forgot ? "kForgotBd" : loved > 0 ? "kLoveG" : "kMehG", 480);
             BirthdayReached?.Invoke(res);
         }
 
@@ -138,10 +147,18 @@ namespace YourTurnBaby.Core
         }
 
         // Çocukla bağı değiştir, 0-100 arasında tut (JS: bond)
-        public void Bond(ParentId pid, int n)
+        public void Bond(ParentId pid, float n)
         {
             var p = S.Parent(pid);
             p.bond = Math.Max(0, Math.Min(100, p.bond + n));
+            // Bağ 30'un altına düşünce bir kez uyar (okul döneminde)
+            if (p.bond < 30 && !p.lowBond)
+            {
+                p.lowBond = true;
+                Notify(pid, "nDistant");
+                KidSay("kDistant", 180, (int)pid);
+            }
+            if (p.bond >= 40) p.lowBond = false;
         }
 
         // Listeyi karıştırır (Fisher-Yates). JS'teki sort(()=>Math.random()-.5) yerine.

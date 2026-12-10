@@ -48,6 +48,7 @@ namespace YourTurnBaby.Core
         public GameRules(GameState state)
         {
             S = state;
+            Loc.Custom = state.school != null ? state.school.cust ?? "" : "";
         }
 
         // ---------------------------------------------------------------
@@ -73,6 +74,10 @@ namespace YourTurnBaby.Core
             if (!solo) return;
             foreach (var t in S.tasks)
                 if (t.owner == ParentId.B) t.owner = ParentId.A;
+            // Okulda B'nin üstlendiği işler de A'ya geçer
+            if (S.school != null)
+                foreach (var it in S.school.items)
+                    if (it.owner == (int)ParentId.B) it.owner = (int)ParentId.A;
         }
 
         // Oyundaki ebeveynler (JS: PIDS)
@@ -99,6 +104,7 @@ namespace YourTurnBaby.Core
         // Bakıcı bugün devrede mi (JS: sitOn, okul kısmı hariç)
         public bool SitterOn()
         {
+            if (CareOn()) return true; // okulda arkadaş aile bakıyorsa bakıcı gibi sayılır
             if (S.solo) return AtWork(ParentId.A);
             return S.sitterDay == Today && AtWork(ParentId.A) && AtWork(ParentId.B);
         }
@@ -176,7 +182,8 @@ namespace YourTurnBaby.Core
 
             if (S.stage == 3)
             {
-                // Okul dönemi sonraki bölümde gelecek (SchoolSystem)
+                // Okul dönemi: bakım görevleri yok, haftalık program var (SchoolSystem.cs)
+                SchoolStep(dg);
                 return;
             }
 
@@ -293,7 +300,7 @@ namespace YourTurnBaby.Core
                 if (p.meUntil > 0 && S.minute >= p.meUntil) MeTimeEnd(pid);
 
                 float gain = p.napUntil > 0 ? 1f
-                           : MeOn(pid) ? 1.2f
+                           : MeOn(pid) || DateOn() ? 1.2f
                            : WorkOn(pid) ? 0f
                            : night ? 0.5f
                            : 0.04f;
@@ -342,9 +349,14 @@ namespace YourTurnBaby.Core
         // Temizlik (JS: hygStep, okul kısmı hariç)
         void HygieneStep(float dg)
         {
-            float drop = Night ? 0.03f : S.stage < 3 ? 0.07f : 0.06f;
+            // Okulda dışarıdayken (park, bisiklet) daha hızlı kirlenir
+            float drop = S.stage == 3 && CamMode() == "out" ? 0.12f : Night ? 0.03f : S.stage < 3 ? 0.07f : 0.06f;
             S.hygiene = Math.Max(0, S.hygiene - drop * dg);
-            if (S.hygiene < 25) S.happy = Math.Max(0, S.happy - 0.03f * dg);
+            if (S.hygiene < 25)
+            {
+                if (S.stage == 3) S.school.kh = Math.Max(0, S.school.kh - 0.03f * dg);
+                else S.happy = Math.Max(0, S.happy - 0.03f * dg);
+            }
 
             if (S.hygiene < 50 && !S.hygieneNotified)
             {
@@ -470,15 +482,23 @@ namespace YourTurnBaby.Core
 
         // Banyo (JS: bathOK + doBath)
         public bool CanBathe(ParentId pid) =>
-            S.hygiene < 50 && (S.solo || !AtWork(pid)) && !(S.stage < 3 && S.sick);
+            S.hygiene < 50 && KidHome() && (S.solo || !AtWork(pid)) && !(S.stage < 3 && S.sick);
 
         public void DoBath(ParentId pid)
         {
             if (!CanBathe(pid)) return;
             S.hygiene = 100;
             Tire(pid, 8);
-            AddPoints(pid, 5);
-            S.happy = Math.Min(100, S.happy + 5);
+            if (S.stage < 3)
+            {
+                AddPoints(pid, 5);
+                S.happy = Math.Min(100, S.happy + 5);
+            }
+            else
+            {
+                Bond(pid, 3);
+                S.school.kh = Math.Min(100, S.school.kh + 4);
+            }
             Notify(Other(pid), "nBath", "", (int)pid);
             TaskCompleted?.Invoke("bath");
         }
@@ -584,6 +604,7 @@ namespace YourTurnBaby.Core
         // Tasarımcının çizdiği göz/ağız çizimleri bu değere göre seçilecek.
         public string Mood()
         {
+            if (S.stage == 3) return SchoolMood();
             bool night = Night;
             bool anyOpen = false, open30 = false, open60 = false;
             foreach (var t in S.tasks)

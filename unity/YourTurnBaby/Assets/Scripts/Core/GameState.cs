@@ -31,6 +31,22 @@ namespace YourTurnBaby.Core
         public int n;           // ek sayı (yaş, kelime sırası, saat vb.)
         public string text;     // ek metin (mesaj, hediye adı vb.)
         public float at;        // oyun dakikası
+        // Okul döneminde bildirimlerde daha çok bilgi var ({item}, {fr}, {fam}, {back}...).
+        // Sözlük JSON'a kaydedilemediği için anahtar/değer çiftlerini liste olarak tutuyoruz.
+        public List<NVar> v = new List<NVar>();
+
+        public string Var(string key)
+        {
+            if (v != null) foreach (var x in v) if (x.k == key) return x.val;
+            return null;
+        }
+    }
+
+    // Bildirimdeki tek bir değişken, ör. k="fr", val="Ela"
+    [Serializable]
+    public class NVar
+    {
+        public string k, val;
     }
 
     // Ebeveynin görünüşü (JS: look = {r, sk, hc, hs})
@@ -56,6 +72,7 @@ namespace YourTurnBaby.Core
         public Look look = new Look();
         public int sleepovers;  // kaç kez yatıya kaldılar (JS: n)
         public float pendUntil; // 0 değilse istek bekliyor, bu dakikada kabul edilir (JS: pend)
+        public float fav;       // ne kadar iyilik borcu var: yardım edince +, rica edince - (JS: fav)
 
         public string FamilyName => a + " & " + b; // JS: famN
     }
@@ -68,7 +85,10 @@ namespace YourTurnBaby.Core
         public int pts;               // puan
         public float rest = 100;      // dinlenmişlik 0-100
         public float napUntil;        // uyuyakaldıysa ne zamana kadar (0 = uyumuyor)  JS: nap
-        public int bond = 70;         // çocukla bağ (okul döneminde kullanılacak)
+        public float bond = 70;       // çocukla bağ 0-100 (okulda her gün biraz düşer)
+        public bool lowBond;          // "aranız açılıyor" bildirimi gitti mi (JS: lowN)
+        public int qtDay = -1;        // en son hangi gün birlikte vakit geçirdi (JS: qt)
+        public float lullAt = -100000; // en son ne zaman ninni/masal (JS: lull)
         public int workDay = -1;      // hangi gün çalışıyor (JS: wd)
         public float workHours;       // kaç saat (JS: wh)
         public float workStart = 9;   // kaçta başlıyor (JS: ws)
@@ -171,6 +191,10 @@ namespace YourTurnBaby.Core
         public List<ChatMessage> chat = new List<ChatMessage>();
         public List<FriendFamily> friends = new List<FriendFamily>();
 
+        // Okul dönemi (stage 3). Web'de S.sch; stage 3 değilse kullanılmaz.
+        public SchoolState school = new SchoolState();
+        public bool lamp;            // gece lambası (JS: S.lamp)
+
         // ---- Kolaylık metotları (veriyi değiştirmez, sadece bulur) ----
         public ParentState Parent(ParentId id)
         {
@@ -186,6 +210,7 @@ namespace YourTurnBaby.Core
             if (string.IsNullOrEmpty(theme)) theme = "bulut";
             if (string.IsNullOrEmpty(famCode)) famCode = GameConstants.NewFamilyCode();
             if (friends == null) friends = new List<FriendFamily>();
+            if (school == null) school = new SchoolState();
         }
 
         public TaskState Task(string id)

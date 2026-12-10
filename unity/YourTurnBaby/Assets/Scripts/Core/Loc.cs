@@ -13,7 +13,7 @@ using System.Collections.Generic;
 
 namespace YourTurnBaby.Core
 {
-    public static class Loc
+    public static partial class Loc
     {
         static readonly Dictionary<string, string> tr = new Dictionary<string, string>
         {
@@ -269,8 +269,17 @@ namespace YourTurnBaby.Core
         // Anahtarın metnini verir. Yoksa anahtarın kendisini döner (JS'teki gibi).
         public static string Get(string key)
         {
+            // Oyuncunun kendi yazdığı kurs adı (JS: applyCustom)
+            if (Custom != "")
+            {
+                if (key == "c_custom" || key == "i_custom") return Custom;
+                if (key == "sh_custom") return Custom + Get("shSuf");
+            }
             return tr.TryGetValue(key, out var s) ? s : key;
         }
+
+        // Kendi yazılan kursun adı. GameRules kurs eklenince ve oyun açılınca doldurur.
+        public static string Custom = "";
 
         // Anahtarın metnini verir ve {isim} yerlerine değer koyar.
         // Kullanımı: Loc.T("next", ("name", "Ecem"), ("time", "08:30"))
@@ -286,6 +295,18 @@ namespace YourTurnBaby.Core
         public static string Format(Notification e, GameState s)
         {
             string text = Get(e.key);
+            // Okul bildirimlerindeki değişkenler. item/sub/m dil anahtarıdır, çevrilir.
+            if (e.v != null && e.v.Count > 0)
+            {
+                string item = e.Var("item");
+                foreach (var x in e.v)
+                {
+                    string val = x.val ?? "";
+                    if (x.k == "item" || x.k == "sub" || x.k == "m") val = val == "" ? "" : Get(val);
+                    text = text.Replace("{" + x.k + "}", val);
+                }
+                if (item != null) text = text.Replace("{sub}", Get(item));
+            }
             text = text.Replace("{task}", Get("t_" + e.task));
             text = text.Replace("{baby}", s.babyName);
             if (e.from >= 0) text = text.Replace("{name}", s.Parent((ParentId)e.from).name);
