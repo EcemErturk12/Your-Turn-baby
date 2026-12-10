@@ -49,6 +49,7 @@ Button {
 
 /* ---------- Üst durum çubuğu (saat, partner değiştir) ---------- */
 .sbar {
+    flex-shrink: 0;
     height: 54px;
     flex-direction: row;
     align-items: center;
@@ -60,9 +61,9 @@ Button {
 .cfg-btn { font-size: 13px; height: 30px; padding: 0 10px; border-radius: 15px; background-color: rgb(233, 233, 238); color: rgb(28, 28, 30); -unity-font-definition: resource("UI/Fonts/Inter-Bold"); }
 
 /* Test çubuğu (web: .top .seg) */
-.cfg { padding: 4px 12px 8px 12px; background-color: rgb(236, 231, 225); }
-.cfg-row { flex-direction: row; background-color: rgb(220, 213, 205); border-radius: 10px; padding: 3px; margin-top: 6px; }
-.seg-btn { flex-grow: 1; min-height: 34px; border-radius: 8px; font-size: 13px; padding: 0 6px; }
+.cfg { flex-shrink: 0; padding: 4px 12px 8px 12px; background-color: rgb(236, 231, 225); }
+.cfg-row { flex-shrink: 0; flex-direction: row; background-color: rgb(220, 213, 205); border-radius: 10px; padding: 3px; margin-top: 6px; }
+.seg-btn { flex-grow: 1; flex-shrink: 0; flex-basis: 0; min-height: 34px; border-radius: 8px; font-size: 13px; padding: 0 6px; }
 .seg-btn.on { background-color: rgb(255, 255, 255); -unity-font-definition: resource("UI/Fonts/Inter-Bold"); }
 .switch-btn {
     background-color: rgb(28, 28, 30);
@@ -209,6 +210,7 @@ Button {
 
 /* ---------- Alt sekme çubuğu ---------- */
 .tabs {
+    flex-shrink: 0;
     height: 82px;
     flex-direction: row;
     justify-content: space-around;
