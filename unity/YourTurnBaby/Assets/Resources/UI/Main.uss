@@ -57,7 +57,7 @@ Button {
 }
 .sbar-time { font-size: 16px; -unity-font-definition: resource("UI/Fonts/Inter-SemiBold"); width: 70px; }
 .sbar-right { width: 70px; align-items: flex-end; }
-.cfg-btn { font-size: 13px; color: rgb(63, 111, 138); -unity-font-definition: resource("UI/Fonts/Inter-Bold"); }
+.cfg-btn { font-size: 13px; height: 30px; padding: 0 10px; border-radius: 15px; background-color: rgb(233, 233, 238); color: rgb(28, 28, 30); -unity-font-definition: resource("UI/Fonts/Inter-Bold"); }
 
 /* Test çubuğu (web: .top .seg) */
 .cfg { padding: 4px 12px 8px 12px; background-color: rgb(236, 231, 225); }

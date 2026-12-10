@@ -42,6 +42,10 @@ namespace YourTurnBaby.Core
             var loaded = SaveSystem.Load();
             var state = loaded ?? GameState.CreateNew(babyName, parentAName, parentBName, soloMode);
             // "??" şu demek: soldaki null ise sağdakini kullan
+            // Inspector'daki isimler kayıttakinin yerine geçer (isim değiştirmek için sıfırlamak gerekmesin)
+            state.babyName = babyName;
+            state.parentA.name = parentAName;
+            if (!state.solo) state.parentB.name = parentBName;
             Rules = new GameRules(state);
 
             // Bildirimleri Console'a da yaz, ne olduğunu görmek için
@@ -67,8 +71,11 @@ namespace YourTurnBaby.Core
             Rules.S.speedIndex = Mathf.Clamp(index, 0, GameConstants.Speeds.Length - 1);
         }
 
+        // Inspector'da bileşenin sağındaki ⋮ menüsünden de çalıştırılabilir
+        [ContextMenu("Yeni oyun (Sıfırla)")]
         public void NewGame()
         {
+            if (Rules == null) { SaveSystem.Delete(); Debug.Log("Kayıt silindi. Play'e basınca yeni oyun başlar."); return; }
             SaveSystem.Delete();
             var state = GameState.CreateNew(babyName, parentAName, parentBName, soloMode);
             Rules = new GameRules(state);
