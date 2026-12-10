@@ -45,6 +45,21 @@ namespace YourTurnBaby.Core
         public Look Copy() => (Look)MemberwiseClone();
     }
 
+    // Arkadaş aile (JS: S.friends[] öğesi)
+    [Serializable]
+    public class FriendFamily
+    {
+        public string id;       // ailenin kodu, ör. "K7M-42Q"
+        public string a, b;     // ebeveynlerin adları
+        public string kid;      // çocuğun adı
+        public int age;         // çocuğun yaşı
+        public Look look = new Look();
+        public int sleepovers;  // kaç kez yatıya kaldılar (JS: n)
+        public float pendUntil; // 0 değilse istek bekliyor, bu dakikada kabul edilir (JS: pend)
+
+        public string FamilyName => a + " & " + b; // JS: famN
+    }
+
     [Serializable]
     public class ParentState
     {
@@ -154,6 +169,7 @@ namespace YourTurnBaby.Core
         public ParentState parentB = new ParentState();
         public List<TaskState> tasks = new List<TaskState>();
         public List<ChatMessage> chat = new List<ChatMessage>();
+        public List<FriendFamily> friends = new List<FriendFamily>();
 
         // ---- Kolaylık metotları (veriyi değiştirmez, sadece bulur) ----
         public ParentState Parent(ParentId id)
@@ -169,6 +185,7 @@ namespace YourTurnBaby.Core
             if (string.IsNullOrEmpty(gender)) gender = "s";
             if (string.IsNullOrEmpty(theme)) theme = "bulut";
             if (string.IsNullOrEmpty(famCode)) famCode = GameConstants.NewFamilyCode();
+            if (friends == null) friends = new List<FriendFamily>();
         }
 
         public TaskState Task(string id)

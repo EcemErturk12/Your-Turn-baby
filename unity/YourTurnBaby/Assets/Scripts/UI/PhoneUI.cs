@@ -105,8 +105,8 @@ namespace YourTurnBaby.UI
             screen.Add(content);
             BuildCare();
             BuildMessages();
-            BuildSoon();
             BuildShop();
+            BuildFriends();
             BuildNap();
             BuildAd();
             BuildTabs();
@@ -163,6 +163,7 @@ namespace YourTurnBaby.UI
             if (tab == "care") RefreshCare();
             if (tab == "msg") RefreshMessages();
             if (tab == "shop") RefreshShop();
+            if (tab == "fr") RefreshFriends();
             RefreshNap();
             RefreshTabs();
             RefreshBanner();
@@ -991,20 +992,122 @@ namespace YourTurnBaby.UI
         }
 
         // ---------------------------------------------------------------
-        // Henüz taşınmamış sekmeler (Mağaza, Arkadaşlar)
+        // ARKADAŞLAR SEKMESİ (JS: frHTML)
         // ---------------------------------------------------------------
-        VisualElement soonView;
-        Label soonTitle;
+        ScrollView frView;
+        Label frCode, frErr;
+        Button frShareBtn, frDemoBtn;
+        TextField frInput;
+        VisualElement frList;
+        bool frCopied;
+        string frSig; // liste değişmediyse baştan çizme
 
-        void BuildSoon()
+        void BuildFriends()
         {
-            soonView = E("sheet");
-            soonTitle = L("", "sheet-title");
-            soonView.Add(soonTitle);
-            var mid = E("soon");
-            mid.Add(L(Loc.Get("soon"), "soon-text"));
-            soonView.Add(mid);
-            content.Add(soonView);
+            frView = new ScrollView(ScrollViewMode.Vertical);
+            frView.AddToClassList("app");
+            frView.verticalScrollerVisibility = ScrollerVisibility.Hidden;
+            var cc = frView.contentContainer.style;
+            cc.paddingLeft = 16; cc.paddingRight = 16; cc.paddingTop = 14; cc.paddingBottom = 24;
+            frView.Add(L(Loc.Get("frT"), "sheet-title"));
+
+            // Aile kodumuz
+            var codeCard = E("card");
+            codeCard.Add(L(Loc.Get("famCode"), "card-label"));
+            frCode = L("", "fr-code");
+            codeCard.Add(frCode);
+            codeCard.Add(L(Loc.Get("frCodeS"), "card-text"));
+            var r1 = E("btn-row");
+            frShareBtn = B("", () =>
+            {
+                GUIUtility.systemCopyBuffer = S.famCode;
+                frCopied = true;
+                refreshTimer = 0;
+            }, "pill", "alt");
+            r1.Add(frShareBtn);
+            codeCard.Add(r1);
+            frView.Add(codeCard);
+
+            // Kodla aile ekle
+            var addCard = E("card");
+            addCard.Add(L(Loc.Get("frAddL"), "card-title"));
+            var typ = E("typ");
+            frInput = new TextField { maxLength = 8 };
+            frInput.AddToClassList("typ-input");
+            frInput.textEdition.placeholder = Loc.Get("frAddPh");
+            typ.Add(frInput);
+            typ.Add(B(Loc.Get("frAdd"), () =>
+            {
+                bool ok = R.AddFriendByCode(current, frInput.value);
+                if (ok) frInput.value = "";
+                Show(frErr, !ok);
+                frSig = null; refreshTimer = 0;
+            }, "pill"));
+            addCard.Add(typ);
+            frErr = L(Loc.Get("joinBad"), "it-sub", "warn");
+            Show(frErr, false);
+            addCard.Add(frErr);
+            var r2 = E("btn-row");
+            frDemoBtn = B(Loc.Get("frDemo"), () =>
+            {
+                Show(frErr, false);
+                R.AddDemoFriend(current);
+                frSig = null; refreshTimer = 0;
+            }, "pill", "alt");
+            r2.Add(frDemoBtn);
+            addCard.Add(r2);
+            frView.Add(addCard);
+
+            // Liste
+            frList = E("list");
+            frList.style.marginTop = 10;
+            frView.Add(frList);
+
+            var info = L("", "card-text", "muted");
+            info.name = "fr-info";
+            info.style.marginTop = 10;
+            frView.Add(info);
+            content.Add(frView);
+        }
+
+        void RefreshFriends()
+        {
+            frCode.text = S.famCode;
+            frShareBtn.text = Loc.Get(frCopied ? "copied" : "frShare");
+            frDemoBtn.SetEnabled(R.CanAddDemoFriend);
+            frView.Q<Label>("fr-info").text = Loc.T("frInfo", ("baby", Baby));
+
+            // Liste sadece değişince baştan çizilir (her 0.2 sn'de değil)
+            var sig = new System.Text.StringBuilder();
+            foreach (var f in S.friends) sig.Append(f.id).Append(f.pendUntil > 0).Append(f.sleepovers).Append('|');
+            if (sig.ToString() == frSig) return;
+            frSig = sig.ToString();
+
+            frList.Clear();
+            if (S.friends.Count == 0)
+            {
+                var empty = E("it");
+                empty.Add(L(Loc.Get("frNone"), "it-sub"));
+                frList.Add(empty);
+                return;
+            }
+            foreach (var f in S.friends)
+            {
+                var row = E("it");
+                row.Add(SetupView.Avatar(f.look, 40));
+                var body = E("it-body");
+                body.style.marginLeft = 12;
+                body.Add(L(f.FamilyName, "it-title"));
+                string sub = Loc.T("frKid", ("kid", f.kid), ("age", f.age));
+                var subL = L(sub, "it-sub");
+                body.Add(subL);
+                if (f.pendUntil > 0) body.Add(L(Loc.Get("frPend"), "it-sub", "warn"));
+                else if (f.sleepovers > 0) body.Add(L(Loc.T("frSleeps", ("n", f.sleepovers)), "it-sub"));
+                row.Add(body);
+                string id = f.id;
+                row.Add(B(Loc.Get("frRm"), () => { R.RemoveFriend(id); frSig = null; refreshTimer = 0; }, "pill", "alt"));
+                frList.Add(row);
+            }
         }
 
         // ---------------------------------------------------------------
@@ -1215,8 +1318,8 @@ namespace YourTurnBaby.UI
             Show(careView, id == "care");
             Show(msgView, id == "msg");
             Show(shopView, id == "shop");
-            Show(soonView, id == "fr");
-            if (id == "fr") soonTitle.text = Loc.Get("tabFr");
+            Show(frView, id == "fr");
+            frSig = null;
             eventsSig = giftSig = "";
             chatCountShown = -1;
             refreshTimer = 0;

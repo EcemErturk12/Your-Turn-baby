@@ -398,3 +398,6 @@ Button {
 .adv-label { color: rgba(255, 255, 255, 0.8); font-size: 15px; }
 .adv-count { color: rgb(255, 255, 255); font-size: 64px; -unity-font-definition: resource("UI/Fonts/Inter-ExtraBold"); margin: 8px 0; }
 .adv-note { color: rgba(255, 255, 255, 0.6); font-size: 12px; margin-top: 18px; }
+
+/* ---------- Arkadaşlar ---------- */
+.fr-code { font-size: 28px; letter-spacing: 3px; -unity-font-definition: resource("UI/Fonts/Inter-ExtraBold"); margin: 4px 0; }

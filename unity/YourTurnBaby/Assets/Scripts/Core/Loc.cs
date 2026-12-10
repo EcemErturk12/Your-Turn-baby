@@ -86,6 +86,23 @@ namespace YourTurnBaby.Core
             { "napS", "Dinlenmen bitti. {m} dk sonra uyanacaksın; bu sürede görevlerin partnerine kalabilir." },
             { "napWake", "Kahveyle hemen uyan" },
             { "hireV", "Bakıcı tut · 30 sn video" },
+
+            // Bölüm 3d: Arkadaşlar
+            { "frT", "Arkadaş aileler" },
+            { "frCodeS", "Bu kodu arkadaş ailelerle paylaşın, siz de onların kodunu ekleyin." },
+            { "frShare", "Kodu paylaş" },
+            { "frAddL", "Arkadaş aile ekle" },
+            { "frAddPh", "Ailenin kodu (ör. K7M-42Q)" },
+            { "frAdd", "Ekle" },
+            { "frDemo", "Örnek aile ekle (demo)" },
+            { "frKid", "{kid} · {age} yaş" },
+            { "frPend", "İstek gönderildi, onay bekleniyor" },
+            { "frSleeps", "{n} kez yatıya kaldılar" },
+            { "frRm", "Kaldır" },
+            { "frNone", "Henüz arkadaş aileniz yok." },
+            { "frInfo", "Arkadaş ailelerin çocukları {baby}'i yatıya davet edebilir, onların çocukları da size gelebilir. {baby} sınıftan başka arkadaşlarında da kalmaya devam eder." },
+            { "nFrReq", "{name}, {fam} ailesine arkadaşlık isteği gönderdi" },
+            { "nFrOk", "{fam} ailesi arkadaşlık isteğinizi kabul etti" },
             // Bölüm 3b: Kurulum ekranı
             { "setupT", "Bebeğinizi hazırlayın" },
             { "playL", "Nasıl oynayacaksın?" },
@@ -232,6 +249,7 @@ namespace YourTurnBaby.Core
             text = text.Replace("{w}", e.n >= 0 && e.n < GameConstants.Words.Length ? GameConstants.Words[e.n] : "");
             text = text.Replace("{m}", Get("sm_" + e.task));
             text = text.Replace("{txt}", e.text ?? "");
+            text = text.Replace("{fam}", e.text ?? "");
             text = text.Replace("{item}", Get(e.text ?? ""));
             return text;
         }

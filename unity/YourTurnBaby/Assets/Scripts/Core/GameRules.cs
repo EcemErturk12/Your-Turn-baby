@@ -170,6 +170,7 @@ namespace YourTurnBaby.Core
             bool night = Night;
 
             ParentStep(dg, night);
+            FriendStep();
             AgeStep();
             HygieneStep(dg);
 
