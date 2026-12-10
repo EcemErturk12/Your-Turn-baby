@@ -64,6 +64,52 @@ namespace YourTurnBaby.Core
         public const float RestSteal = 20f;
         public const float RestTalk = 8f;
 
+        // ---- Kurulum ekranı verileri (JS: SKIN, HAIR, TH, HSLEN, HSCU, HSOF) ----
+        // Ten renkleri: [açık, orta, gölge]. Avatarda orta ton kullanılır.
+        public static readonly string[][] Skin =
+        {
+            new[] { "#ffe6d2", "#f6c7a6", "#e7a985" },
+            new[] { "#f3cfae", "#e0a87c", "#c98b5e" },
+            new[] { "#d9a67a", "#b97f52", "#9c6641" },
+            new[] { "#a8754f", "#83563a", "#65402a" },
+        };
+        // Saç renkleri: [ana, koyu]
+        public static readonly string[][] Hair =
+        {
+            new[] { "#3a3a3a", "#1f1f1f" },
+            new[] { "#8a5a3c", "#5b3a26" },
+            new[] { "#b88a5a", "#8a6238" },
+            new[] { "#f2d38a", "#c9a24f" },
+            new[] { "#d26b3a", "#9d4422" },
+        };
+        // Saç şekli (hs, 0-5) = boy (0 kısa, 1 uzun, 2 topuz) + düz/kıvırcık (0/1)
+        public static readonly int[] HairLen = { 0, 1, 0, 2, 1, 2 };   // JS: HSLEN
+        public static readonly int[] HairCurl = { 0, 0, 1, 0, 1, 1 };  // JS: HSCU
+        public static readonly int[,] HairOf = { { 0, 2 }, { 1, 4 }, { 3, 5 } }; // JS: HSOF[boy][kıvırcık]
+
+        // Oda temaları: id, vurgu rengi (butonlar), duvar, zemin, mobilya
+        public static readonly ThemeDef[] Themes =
+        {
+            new ThemeDef("bulut",   "#5b8ec9", "#d9e5f0", "#cdb193", "#e8d7bf"),
+            new ThemeDef("orman",   "#5f8f50", "#dfe7d2", "#c49d76", "#b8885c"),
+            new ThemeDef("seftali", "#d9745a", "#f6dccd", "#dcc0a2", "#f1e7dc"),
+        };
+        public static ThemeDef FindTheme(string id)
+        {
+            foreach (var t in Themes) if (t.id == id) return t;
+            return Themes[0];
+        }
+
+        // 6 karakterlik aile kodu, ör. "K7M-2QX" (JS: gcode). Karışan harfler (I, L, O, 0, 1) yok.
+        public static string NewFamilyCode()
+        {
+            const string c = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+            var rnd = new System.Random();
+            var x = new char[6];
+            for (int i = 0; i < 6; i++) x[i] = c[rnd.Next(c.Length)];
+            return new string(x, 0, 3) + "-" + new string(x, 3, 3);
+        }
+
         // Oyun hızları: gerçek 1 saniye = kaç oyun dakikası (JS: SPEEDS)
         public static readonly float[] Speeds = { 1f / 60f, 1f, 10f };
 
@@ -165,6 +211,15 @@ namespace YourTurnBaby.Core
         public static float HourOfDay(float minute)
         {
             return (minute / 60f) % 24f;
+        }
+    }
+
+    public class ThemeDef
+    {
+        public readonly string id, accent, wall, floor, wood;
+        public ThemeDef(string id, string accent, string wall, string floor, string wood)
+        {
+            this.id = id; this.accent = accent; this.wall = wall; this.floor = floor; this.wood = wood;
         }
     }
 }

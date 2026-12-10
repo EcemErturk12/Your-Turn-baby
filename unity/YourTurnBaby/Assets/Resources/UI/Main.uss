@@ -300,3 +300,61 @@ Button {
 .pcard-title { font-size: 24px; -unity-font-definition: resource("UI/Fonts/Inter-ExtraBold"); margin: 4px 0 6px 0; }
 .pcard-text { font-size: 15px; margin-bottom: 14px; -unity-text-align: middle-center; white-space: normal; }
 .pcard > .pill { border-radius: 26px; width: 100%; min-height: 52px; font-size: 17px; margin-top: 8px; }
+
+/* ---------- Kurulum ekranı "Bebeğinizi hazırlayın" (web: .modal, .mcard, .field, .ops, .op, .start) ---------- */
+.modal {
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.44);
+    padding: 16px;
+}
+.modal-scroll { flex-grow: 1; }
+.mcard {
+    flex-shrink: 0;
+    background-color: rgb(255, 255, 255);
+    border-radius: 20px;
+    padding: 22px;
+    margin: 30px 0;
+}
+.mcard > * { flex-shrink: 0; }
+.m-title { font-size: 22px; -unity-font-definition: resource("UI/Fonts/Inter-ExtraBold"); white-space: normal; }
+.m-field { flex-shrink: 0; margin-top: 14px; }
+.m-label { font-size: 14px; -unity-font-definition: resource("UI/Fonts/Inter-Bold"); margin-bottom: 6px; white-space: normal; }
+.m-ops { flex-direction: row; flex-shrink: 0; }
+.m-op {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    min-height: 44px;
+    padding: 10px 6px;
+    border-radius: 12px;
+    border-width: 2.5px;
+    border-color: rgba(0, 0, 0, 0);
+    background-color: rgb(242, 242, 247);
+    align-items: center;
+    justify-content: center;
+}
+.m-op.on { background-color: rgb(255, 255, 255); }
+.m-op-text { font-size: 14px; -unity-font-definition: resource("UI/Fonts/Inter-SemiBold"); -unity-text-align: middle-center; white-space: normal; }
+.m-note { font-size: 12px; color: rgb(108, 108, 112); white-space: normal; }
+.m-center { -unity-text-align: middle-center; }
+.m-gap { margin-top: 10px; }
+.m-gap6 { margin-top: 6px; }
+.m-err { color: rgb(215, 0, 21); margin-top: 4px; }
+.m-code { font-size: 32px; letter-spacing: 4px; -unity-font-definition: resource("UI/Fonts/Inter-ExtraBold"); -unity-text-align: middle-center; }
+.m-ok { background-color: rgb(232, 248, 236); border-radius: 12px; padding: 12px; }
+.m-dot { width: 24px; height: 24px; border-radius: 12px; }
+.m-room { width: 60px; height: 32px; border-radius: 6px; overflow: hidden; margin-bottom: 6px; }
+.m-room-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 25%; }
+.m-room-crib { position: absolute; left: 33%; width: 37%; top: 34%; height: 44%; border-radius: 3px; }
+.m-parent { border-top-width: 1px; border-color: rgb(229, 229, 234); padding-top: 12px; }
+.m-ptop { flex-direction: row; align-items: center; }
+.m-start {
+    min-height: 50px;
+    margin-top: 18px;
+    border-radius: 12px;
+    color: rgb(255, 255, 255);
+    font-size: 17px;
+    -unity-font-definition: resource("UI/Fonts/Inter-ExtraBold");
+}
+.m-start:disabled { opacity: 0.45; }

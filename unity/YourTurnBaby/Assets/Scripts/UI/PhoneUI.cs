@@ -145,6 +145,9 @@ namespace YourTurnBaby.UI
 
             ApplySafeArea();
 
+            // Kurulum yapılmamışsa (ilk açılış ya da Sıfırla sonrası) kurulum ekranını aç
+            if (!S.started && setup == null) OpenSetup();
+
             refreshTimer -= Time.deltaTime;
             if (refreshTimer > 0) return;
             refreshTimer = 0.2f; // saniyede 5 kez güncellemek yeterli
@@ -274,6 +277,7 @@ namespace YourTurnBaby.UI
                 refreshTimer = 0;
             }, "seg-btn");
             row2.Add(soloBtn);
+            row2.Add(B("Kurulum", OpenSetup, "seg-btn"));
             row2.Add(B("Sıfırla", () =>
             {
                 GameClock.Instance.NewGame();
@@ -283,6 +287,31 @@ namespace YourTurnBaby.UI
             }, "seg-btn"));
             cfgBar.Add(row2);
             screen.Add(cfgBar);
+        }
+
+        // ---------------------------------------------------------------
+        // KURULUM EKRANI (SetupView.cs). Açıkken zaman durur.
+        // ---------------------------------------------------------------
+        SetupView setup;
+
+        void OpenSetup()
+        {
+            if (setup != null) return;
+            setup = new SetupView(R, CloseSetup);
+            root.Add(setup.Root); // her şeyin üstünde, tüm ekranı kaplar
+            GameClock.Instance.holdForUI = true;
+        }
+
+        void CloseSetup()
+        {
+            if (setup == null) return;
+            setup.Root.RemoveFromHierarchy();
+            setup = null;
+            GameClock.Instance.holdForUI = false;
+            current = ParentId.A;
+            popDismissedFor.Clear();
+            ShowTab("care");
+            refreshTimer = 0;
         }
 
         void RefreshCfgBar()
