@@ -422,7 +422,7 @@ namespace YourTurnBaby.Core
 
             if (id == "talk")
             {
-                int w = S.words % GameConstants.Words.Length;
+                int w = S.words % Loc.Words.Length;
                 S.words++;
                 S.lastWord = w;
                 S.wordBubbleUntil = S.minute + 90;

@@ -90,7 +90,7 @@ namespace YourTurnBaby.UI
         {
             if (SpeechInput.Listening) { SpeechInput.Stop(); refreshTimer = 0; return; }
             heardText = ""; heardWrong = heardNoMic = false;
-            SpeechInput.Start("tr-TR");
+            SpeechInput.Start(Loc.SpeechLocale);
             refreshTimer = 0;
         }
 

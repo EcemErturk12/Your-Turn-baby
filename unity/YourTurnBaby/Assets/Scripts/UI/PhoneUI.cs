@@ -98,23 +98,8 @@ namespace YourTurnBaby.UI
             root.style.left = 0; root.style.right = 0; root.style.top = 0; root.style.bottom = 0;
             top.Add(root);
 
-            screen = E("screen");
-            root.Add(screen);
-
-            BuildStatusBar();
-            content = E();
-            content.style.flexGrow = 1;
-            screen.Add(content);
-            BuildCare();
-            BuildMessages();
-            BuildShop();
-            BuildFriends();
-            BuildNap();
-            BuildAd();
-            BuildTabs();
-            BuildBanner();
-            BuildPopup();
-            ShowTab("care");
+            Loc.SetLang(PlayerPrefs.GetString("ytb-lang", "tr")); // kayıtlı dil
+            BuildScreen("care");
 
             // Tanı (geçici): tıklamalar arayüze ulaşıyor mu? Console'da görünür.
             string input = "";
@@ -131,6 +116,79 @@ namespace YourTurnBaby.UI
                 string what = hit is Button b ? "buton '" + b.text + "'" : hit is TextElement t ? "yazı '" + t.text + "'" : (hit?.GetType().Name ?? "?");
                 Debug.Log("PhoneUI tıklama aldı: " + ev.position + " -> " + what);
             }, TrickleDown.TrickleDown);
+        }
+
+        // Telefon ekranının tamamını kurar. Dil değişince baştan kurulur.
+        void BuildScreen(string startTab)
+        {
+            screen = E("screen");
+            root.Add(screen);
+
+            BuildStatusBar();
+            content = E();
+            content.style.flexGrow = 1;
+            screen.Add(content);
+            BuildCare();
+            BuildMessages();
+            BuildShop();
+            BuildFriends();
+            BuildNap();
+            BuildAd();
+            BuildTabs();
+            BuildBanner();
+            BuildPopup();
+            ShowTab(startTab);
+        }
+
+        // Dil değişti: bütün yazılar yeni dilde olsun diye ekranı yeniden kur (JS: lang + render)
+        void ChangeLanguage(string lang)
+        {
+            if (lang == Loc.Lang) return;
+            Loc.SetLang(lang);
+            PlayerPrefs.SetString("ytb-lang", Loc.Lang);
+            PlayerPrefs.Save();
+
+            // Açık pencereleri kapat, listeleri boşalt
+            if (game != null) { game.Close(); game = null; }
+            CloseHomework();
+            if (tutBox != null) { tutBox.RemoveFromHierarchy(); tutBox = null; }
+            SpeechInput.Stop();
+            speakFor = -1;
+            taskRows.Clear();
+            shopItems.Clear();
+            tabButtons.Clear();
+            schSections.Clear();
+            spop = null; spopKey = null;
+            frSig = null; eventsSig = giftSig = "";
+
+            string keepTab = tab;
+            bool keepCfg = cfgOpen;
+            root.Clear();
+            BuildScreen(keepTab);
+            cfgOpen = keepCfg;
+            cfgBar.style.display = cfgOpen ? DisplayStyle.Flex : DisplayStyle.None;
+            if (bdRes != null) BuildBirthday();
+            refreshTimer = 0;
+        }
+
+        // Koyu tema: Açık ("l"), Koyu ("d"), Otomatik ("a": 21:00-07:00 arası koyu)  (JS: mode)
+        string viewMode;
+
+        void ApplyDarkMode()
+        {
+            if (viewMode == null) viewMode = PlayerPrefs.GetString("ytb-mode", "a");
+            int h = (int)(S.minute / 60) % 24;
+            bool dark = viewMode == "d" || (viewMode == "a" && (h >= 21 || h < 7));
+            root.EnableInClassList("dk", dark);
+        }
+
+        void SetViewMode(string m)
+        {
+            viewMode = m;
+            PlayerPrefs.SetString("ytb-mode", m);
+            PlayerPrefs.Save();
+            ApplyDarkMode();
+            RefreshCfgBar();
         }
 
         float refreshTimer;
@@ -173,6 +231,7 @@ namespace YourTurnBaby.UI
             if (refreshTimer > 0) return;
             refreshTimer = 0.2f; // saniyede 5 kez güncellemek yeterli
 
+            ApplyDarkMode();
             RefreshStatusBar();
             if (tab == "care") RefreshCare();
             if (tab == "msg") RefreshMessages();
@@ -258,7 +317,7 @@ namespace YourTurnBaby.UI
             bar.Add(sbarTime);
             bar.Add(switchBtn);
             var right = E("sbar-right");
-            right.Add(B("Ayarlar", () =>
+            right.Add(B(Loc.Get("settings"), () =>
             {
                 cfgOpen = !cfgOpen;
                 cfgBar.style.display = cfgOpen ? DisplayStyle.Flex : DisplayStyle.None;
@@ -277,13 +336,15 @@ namespace YourTurnBaby.UI
         bool cfgOpen;
         readonly Button[] speedBtns = new Button[3];
         Button soloBtn, schoolBtn, sndBtn;
+        readonly Button[] modeBtns = new Button[3];
+        readonly Button[] langBtns = new Button[3];
 
         void BuildCfgBar()
         {
             cfgBar = E("cfg");
             cfgBar.style.display = DisplayStyle.None;
             var row1 = E("cfg-row");
-            string[] names = { "Gerçek", "1 sn = 1 dk", "1 sn = 10 dk" };
+            string[] names = { Loc.Get("sp0"), Loc.Get("sp1"), Loc.Get("sp2") };
             for (int i = 0; i < 3; i++)
             {
                 int idx = i; // döngü değişkenini kopyala, yoksa hepsi 3 olur
@@ -293,8 +354,8 @@ namespace YourTurnBaby.UI
             cfgBar.Add(row1);
 
             var row2 = E("cfg-row");
-            row2.Add(B("+30 dk", () => { for (int i = 0; i < 30; i++) R.Step(1f); refreshTimer = 0; }, "seg-btn"));
-            row2.Add(B("+1 gün", () => { for (int i = 0; i < 1440; i++) R.Step(1f); refreshTimer = 0; }, "seg-btn"));
+            row2.Add(B(Loc.Get("skip"), () => { for (int i = 0; i < 30; i++) R.Step(1f); refreshTimer = 0; }, "seg-btn"));
+            row2.Add(B(Loc.Get("skipd"), () => { for (int i = 0; i < 1440; i++) R.Step(1f); refreshTimer = 0; }, "seg-btn"));
             soloBtn = B("", () =>
             {
                 R.SetSolo(!S.solo);
@@ -302,7 +363,7 @@ namespace YourTurnBaby.UI
                 refreshTimer = 0;
             }, "seg-btn");
             row2.Add(soloBtn);
-            row2.Add(B("Kurulum", OpenSetup, "seg-btn"));
+            row2.Add(B(Loc.Get("u_setup"), OpenSetup, "seg-btn"));
             // Okul çağına geç (deneme) / Bebeğe dön (JS: #school butonu)
             schoolBtn = B("", () =>
             {
@@ -312,7 +373,7 @@ namespace YourTurnBaby.UI
                 refreshTimer = 0;
             }, "seg-btn");
 
-            row2.Add(B("Sıfırla", () =>
+            row2.Add(B(Loc.Get("reset"), () =>
             {
                 GameClock.Instance.NewGame();
                 current = ParentId.A;
@@ -326,6 +387,24 @@ namespace YourTurnBaby.UI
             sndBtn = B("", () => { SoundManager.On = !SoundManager.On; RefreshCfgBar(); }, "seg-btn");
             row3.Add(sndBtn);
             row3.Add(B(Loc.Get("cg_tutAgain"), OpenTutorial, "seg-btn"));
+            // Görünüm: Açık / Koyu / Otomatik ve dil: TR / EN / DE (JS: #mode, #lang)
+            var row4 = E("cfg-row");
+            string[] modes = { "l", "d", "a" };
+            for (int i = 0; i < 3; i++)
+            {
+                string m = modes[i];
+                modeBtns[i] = B(Loc.Get("mode_" + m), () => SetViewMode(m), "seg-btn");
+                row4.Add(modeBtns[i]);
+            }
+            cfgBar.Add(row4);
+            var row5 = E("cfg-row");
+            for (int i = 0; i < 3; i++)
+            {
+                string lg = Loc.Langs[i];
+                langBtns[i] = B(lg.ToUpperInvariant(), () => ChangeLanguage(lg), "seg-btn");
+                row5.Add(langBtns[i]);
+            }
+            cfgBar.Add(row5);
             cfgBar.Add(row3);
             screen.Add(cfgBar);
         }
@@ -398,8 +477,12 @@ namespace YourTurnBaby.UI
         void RefreshCfgBar()
         {
             for (int i = 0; i < 3; i++) speedBtns[i].EnableInClassList("on", S.speedIndex == i);
-            soloBtn.text = S.solo ? "Tek kişi" : "İki kişi";
-            schoolBtn.text = S.stage == 3 ? "Bebeğe dön" : "Okula geç";
+            soloBtn.text = Loc.Get(S.solo ? "u_solo" : "u_duo");
+            schoolBtn.text = Loc.Get(S.stage == 3 ? "babyDemo" : "schoolDemo");
+            string vm = viewMode ?? PlayerPrefs.GetString("ytb-mode", "a");
+            string[] modes = { "l", "d", "a" };
+            for (int i = 0; i < 3; i++) modeBtns[i].EnableInClassList("on", vm == modes[i]);
+            for (int i = 0; i < 3; i++) langBtns[i].EnableInClassList("on", Loc.Lang == Loc.Langs[i]);
             sndBtn.text = Loc.Get(SoundManager.On ? "sndOn" : "sndOff");
             sndBtn.EnableInClassList("on", SoundManager.On);
             soloBtn.EnableInClassList("on", S.solo);
@@ -742,7 +825,7 @@ namespace YourTurnBaby.UI
             cam.style.backgroundImage = new StyleBackground(Img("baby_" + mood));
             bool talking = S.wordBubbleUntil > S.minute && S.lastWord >= 0;
             Show(bubble, talking);
-            if (talking) bubble.text = GameConstants.Words[S.lastWord] + "!";
+            if (talking) bubble.text = Loc.Words[S.lastWord] + "!";
 
             // İstatistikler
             tHappy.value.text = Mathf.RoundToInt(S.happy) + "%";
@@ -1074,7 +1157,7 @@ namespace YourTurnBaby.UI
             for (int i = 0; i < GameConstants.QuickMessages.Length; i++)
             {
                 int idx = i;
-                quick.Add(B(GameConstants.QuickMessages[i], () => R.SendQuickMessage(current, idx), "pill", "alt"));
+                quick.Add(B(Loc.Get("mq" + (i + 1)), () => R.SendQuickMessage(current, idx), "pill", "alt"));
             }
             msgView.Add(quick);
 
